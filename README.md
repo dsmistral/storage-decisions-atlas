@@ -14,19 +14,19 @@ The corpus covers ten database families: 66 documented cases (C01–C66), 30
 documented inter-family transitions (T01–T30), and 12 failure post-mortems
 (F01–F12), with multiple compared cases per topic.
 
-## Status (updated 2026-12-03, session 47)
+## Status (updated 2026-12-03, session 48)
 
-**Chapters 1-22 are complete and all reviewed. Ch. 22 "The migration
-playbook" (P19 + P20) passed its Phase 3 review session 47 with 6 findings
-fixed: the §2 face-table family counts rebuilt on register rows, the
-InnoDB-rollback-replicas attribution moved to the P-index's P20 faces cell,
-the Slack cutover answer corrected to channel-ID online splits, and the
-Cockroach Labs "lossless reversion" span re-verified live at source (the
-page recovered from its authoring-session stub); battery 51/51 quote
-fragments verbatim, census green, 8/8 register URLs; chapter parity md5
-fa5fceb8.
-Next unit: Ch. 23 (the decision framework, seven rules), then
-appendices.**
+**Chapters 1-22 are complete and all reviewed. Ch. 23 "The decision
+framework" (the seven rules; P-index whole) is AUTHORED + AUTHOR-CHECKED
+session 48: the seven-rule table with all 20 pattern rows covered and two
+rules carrying registered failure faces (F10 on rule 3, T13/F09 on rule 7),
+the rules verified at the sources (Craver, GitHub, Slack, Twitter, InfoQ,
+Cockroach Labs live again), the P-index-whole mapping rule by rule in §5,
+and the appendix rows' pre-R6 scope cells flagged rather than obeyed;
+battery 50/50 quote fragments verbatim, census green, 6/6 register URLs;
+chapter parity md5 f91be2a1.
+Next unit: Phase 3 review of Ch. 23, then the appendices (the book's final
+unit).**
 The R6 fold-in of SURVEY dossiers proceeds at authoring time
 (Ch. 1's C56/C61 done as dossiers 22a/22b). This repo remains self-sufficient
 for a cold resume from GitHub alone.
