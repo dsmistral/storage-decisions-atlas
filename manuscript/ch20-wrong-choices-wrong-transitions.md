@@ -160,7 +160,8 @@ words. Adrian Cockcroft, on the topology: "We had a single data center, which
 meant we had a single point of failure", and on the pressure, "We were
 approaching limits on traffic and capacity". The decision sentence is the
 chapter's thesis in miniature: "We knew we had to get out of the data center,
-so we could keep running and keep growing." The anti-pattern, stated by the
+so we could keep running and keep growing", the comma the source keeps as the
+sentence continues. The anti-pattern, stated by the
 same voice from the other side: "which is only convenient until it fails", and
 "And because these databases are expensive, you tend to put everything in
 there. Then everything fails at once." The repair's shape is the sentence the
