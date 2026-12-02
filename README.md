@@ -14,17 +14,15 @@ The corpus covers ten database families: 66 documented cases (C01–C66), 30
 documented inter-family transitions (T01–T30), and 12 failure post-mortems
 (F01–F12), with multiple compared cases per topic.
 
-## Status (updated 2026-11-26, session 39)
+## Status (updated 2026-12-02, session 40)
 
-**Chapters 1-17 are complete and all reviewed; Ch. 18 Distribution's own failure
-modes now REVIEWED too (session 39): review passed with 2 findings fixed (the
-F10 Year cell rebuilt on verbatim anchors as "2017-2020 (3-year correction)";
-the mongodb-user thread characterized per its own record: the post-mortem
-posted by 10gen's Eliot Horowitz with Foursquare's permission). Fresh battery
-on src_r39_* snapshots (byte-identical to src_r38): 29/29 quote targets
-verbatim, 16/16 corpus fragments, census green, 7/7 register URLs byte-exact.
-Chapter commits e03f7ce7 -> 365590a2, parity md5 22e8f4f6.
-Next unit: Ch. 19 (Wrong choice: F07, F08; FC3, FC4), then its review.**
+**Chapters 1-18 are complete and all reviewed. Part III's process-and-
+verification chapter is now authored: Ch. 19 (F07 AWS S3, F08 Cloudflare;
+FC3, FC4) AUTHORED + AUTHOR-CHECKED session 40 (0d19acda; plan and map AGREE
+exactly; battery 24/24 verbatim, 12/12 corpus fragments, census green, 3/3
+register URLs, parity md5 93c2196c; the Ch. 5 F08 teaser contract honored).
+Next unit: Phase 3 review of Ch. 19, then Ch. 20 (F09-F12; FC5, P8, P20),
+then its review.**
 The R6 fold-in of SURVEY dossiers proceeds at authoring time
 (Ch. 1's C56/C61 done as dossiers 22a/22b). This repo remains self-sufficient
 for a cold resume from GitHub alone.
