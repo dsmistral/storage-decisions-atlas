@@ -14,16 +14,18 @@ The corpus covers ten database families: 66 documented cases (C01–C66), 30
 documented inter-family transitions (T01–T30), and 12 failure post-mortems
 (F01–F12), with multiple compared cases per topic.
 
-## Status (updated 2026-12-03, session 46)
+## Status (updated 2026-12-03, session 47)
 
-**Chapters 1-21 are complete and all reviewed. Ch. 22 "The migration
-playbook" (P19 + P20) was authored session 46: the five-stage playbook (dual-
-write, backfill, shadow-read diff, incremental cutover, warm rollback) with
-registered faces per stage, SRC-verified mechanics quotes from eight fresh
-fetches, the Part III rung debt paid, and the day-60 reversibility gate as
-the one unskippable step; battery 51/51 quote fragments verbatim, census
-green, 8/8 register URLs; chapter parity md5 5420a8d3.
-Next unit: Phase 3 review of Ch. 22, then Ch. 23 (seven rules), then
+**Chapters 1-22 are complete and all reviewed. Ch. 22 "The migration
+playbook" (P19 + P20) passed its Phase 3 review session 47 with 6 findings
+fixed: the §2 face-table family counts rebuilt on register rows, the
+InnoDB-rollback-replicas attribution moved to the P-index's P20 faces cell,
+the Slack cutover answer corrected to channel-ID online splits, and the
+Cockroach Labs "lossless reversion" span re-verified live at source (the
+page recovered from its authoring-session stub); battery 51/51 quote
+fragments verbatim, census green, 8/8 register URLs; chapter parity md5
+fa5fceb8.
+Next unit: Ch. 23 (the decision framework, seven rules), then
 appendices.**
 The R6 fold-in of SURVEY dossiers proceeds at authoring time
 (Ch. 1's C56/C61 done as dossiers 22a/22b). This repo remains self-sufficient
