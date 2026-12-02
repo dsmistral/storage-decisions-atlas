@@ -151,3 +151,11 @@
 - Change: Server-side work reduction: rendering strategy changes, caching layers, and data-fetching fixes.
 - Measured result: TTFB reduced from ~800 ms to under 100 ms (per the write-up).
 - Transferable rule: TTFB is the gate metric for every LCP win; fix server work first, because client-side optimization cannot compensate for a slow first byte.
+
+## WEB-20: AVIF versus WebP on real photos
+- Source: [Stop shipping WebP as your default in 2026: AVIF was 12-43% smaller on every photo we tested](https://dev.to/dev-sahadat/stop-shipping-webp-as-your-default-in-2026-avif-was-12-43-smaller-on-every-photo-we-tested-53h0) (secondary); companion: [AVIF vs WebP vs JPEG in 2026: one photo, same width, real bytes](https://dev.to/dev-sahadat/avif-vs-webp-vs-jpeg-in-2026-one-photo-same-width-real-bytes-35b6) (secondary)
+- Context: Systematic re-encoding tests of the same photos across formats at equal visual quality.
+- Problem: WebP had become the reflex default; newer formats may do better per byte.
+- Change: Measure, don't assume: re-encode a photo corpus to WebP and AVIF and compare bytes at matched quality.
+- Measured result: AVIF 12-43% smaller than WebP on every tested photo (per the write-up).
+- Transferable rule: Defaults age; re-benchmark the "obvious" choice (here, WebP) against the current state of the art periodically, and let `<picture>` serve the winner per browser (extends WEB-10).

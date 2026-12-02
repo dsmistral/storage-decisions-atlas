@@ -79,3 +79,11 @@
 - Change: Compile-time instrumentation plus a shadow-memory runtime that checks every memory access at modest overhead.
 - Measured result: The paper reports hundreds of previously unknown bugs found in Chromium and other large projects during evaluation; the MS post catalogs recurring bug patterns found across OSS.
 - Transferable rule: Sanitizer builds find real bugs at a rate review never matches; make an ASan build part of CI for all C/C++ (pairs with C-06 fuzzing).
+
+## C-11: OpenSSL 3.0: the provider refactor
+- Source: [OpenSSL 3.0 update on architecture, FIPS, OpenSSL Blog](https://openssl.org/blog/blog/2019/11/07/3.0-update) (primary); [OpenSSL in Red Hat Enterprise Linux 10: From engines to providers, Red Hat](https://www.redhat.com/en/blog/openssl-3-providers-rhel-10) (primary)
+- Context: The world's most widely used TLS/crypto library, a very large C codebase with decades of API history.
+- Problem: The legacy "engine" architecture made algorithm implementations hard to swap, audit, and keep FIPS-compliant.
+- Change: Refactor to a provider architecture: algorithm implementations live behind a stable core API and can be loaded at runtime.
+- Measured result: Shipping since 3.0 (2021) and adopted in RHEL 10's crypto stack; the refactor's value is modularity and compliance rather than raw speed.
+- Transferable rule: Not every improvement is a speedup: re-architecting the extension points of a huge C library (stable core, swappable modules) is how you make security audits and compliance tractable.

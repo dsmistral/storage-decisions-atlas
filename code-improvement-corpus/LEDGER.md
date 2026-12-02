@@ -99,13 +99,21 @@
 | CPP-11 | C++ | performance | Restructuring code so auto-vectorization engages | primary |
 | DG-11 | cross | method | Continuous performance tracking (rustc-perf as the model) | primary |
 
+| PY-10 | Python | method | py-spy attached to a live FastAPI service found the real hot path | secondary |
+| C-11 | C | architecture | OpenSSL 3.0 provider refactor: swappable crypto modules | primary |
+| WEB-20 | HTML/CSS | performance/data | AVIF 12-43% smaller than WebP on tested photos | secondary |
+| JV-08 | Java | performance | Virtual threads two years in: war stories, JDK 25 fixes | secondary |
+| CPP-12 | C++ | method | Game optimization harness: 3 days of setup beat a month of tweaks | secondary |
+| DG-12 | cross | decision/database | Index war stories: 120ms to 4.8s missing; 31x faster but production slower | secondary |
+| DG-13 | cross | decision | Go vs Rust: the GC-profile question and counterpoints | mixed |
+
 ## To hunt (next sessions)
 
 - Python: py-spy-at-scale first-party stories (still open); measured multiprocessing-to-asyncio migrations.
-- JS: real-site Astro islands numbers (still open); signals adoption case studies from major apps.
-- Java: virtual threads adoption follow-ups after JDK 24 (still open).
-- Cross: "cost per request" first-party posts (still open); database-index real cases (e.g., "we added an index and cut p99 100x").
-- C: API-retirement programs beyond Linux (e.g., OpenSSL 3 refactor stories).
-- C++: game-engine frame-time case studies with measured numbers (still open).
-- Rust: more Go-to-Rust GC-pressure stories (Beyond Discord/InfluxDB); AWS/Cloudflare deeper dives.
-- Web: AVIF/WebP first-party adoption posts (per-title image pipelines); edge-rendering numbers.
+- JS: real-site Astro islands numbers (still open); signals adoption from major apps (still open).
+- Cross: "cost per request" first-party posts (still open); caching-layer case studies (CDN/Redis) with measured numbers.
+- C: post-refactor security metrics for OpenSSL 3 (did providers move the bug curve?).
+- C++: measured frame-time case studies from named studios (still open); exception-free/RTTI-off builds data.
+- Java: GC decision data beyond JV-07 (first-party posts).
+- Rust: tokio-in-anger production tuning stories; embedded follow-ups (Embassy 1.0 era).
+- Web: Core Web Vitals post-2024 INP threshold-change data; long-task attribution case studies.

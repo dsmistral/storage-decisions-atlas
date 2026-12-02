@@ -73,3 +73,11 @@
 - Change: Rewrote the IO layer on asyncio (concurrent non-blocking IO instead of thread pools).
 - Measured result: ~15x throughput improvement reported for this workload class.
 - Transferable rule: For IO-bound Python, the concurrency model (async vs threads vs processes) is a bigger lever than code micro-optimization; match the model to the bottleneck.
+
+## PY-10: py-spy on a production FastAPI service
+- Source: [Profiling FastAPI with Py-Spy: Finding the Bottleneck That's Costing You Seconds](https://uradical.io/latest-news/profiling-fastapi-with-py-spy-finding-the-bottleneck-that-s-costing-you-seconds) (secondary)
+- Context: A production Python web service with unexplained latency.
+- Problem: Latency that request logs could not explain; the slow code was not where the team assumed.
+- Change: Attached py-spy (sampling profiler, no code changes) to the live process and read the flame graph.
+- Measured result: The actual hot path was identified from seconds-level latency down to its source; see the post.
+- Transferable rule: A sampling profiler that attaches to a running process (py-spy) is the lowest-friction entry point to measure-first debugging in Python (fills DG-06's Python slot with a worked example).

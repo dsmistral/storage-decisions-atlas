@@ -87,3 +87,11 @@
 - Change: Restructure the function so the compiler can vectorize: restrict aliasing assumptions, adjust loops and layouts, verify with vectorizer reports.
 - Measured result: Substantial speedup of the function from source-level changes alone (figures in the post).
 - Transferable rule: Auto-vectorization is a contract between data layout and code shape; read the vectorizer's report before writing intrinsics (pairs with CPP-10 and DG-08).
+
+## CPP-12: A game optimization harness before optimizations
+- Source: [Game Optimization Methodology, or How 3 Days of Building a Test Harness Gave Me More FPS Than a Month of Writing Code](https://dev.to/illarn/game-optimization-methodology-or-how-3-days-of-building-a-test-harness-gave-me-more-fps-than-a-4j1l) (secondary)
+- Context: Game development (frame-time budgets), a common blind spot for optimization effort.
+- Problem: A month of scattered optimization produced less improvement than expected, because changes were made without a stable measurement setup.
+- Change: Build a repeatable frame-time test harness first (fixed scenarios, deterministic inputs, per-system timings), then optimize against it.
+- Measured result: Three days of harness work yielded more FPS improvement than the prior month of unplanned optimizing (per the write-up).
+- Transferable rule: In frame-budget software, the measurement harness is the optimization; without deterministic scenarios, every "improvement" is anecdote (instantiate DG-11 for games).

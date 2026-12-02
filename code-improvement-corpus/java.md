@@ -55,3 +55,11 @@
 - Change: Systematic comparison of pause distributions (not averages) across the three collectors.
 - Measured result: Collector-dependent pause profiles across 847 production pauses; details in the write-up.
 - Transferable rule: Judge GC collectors by tail pause distributions from your own workload (ties to JV-01, JV-04), never by defaults or vendor claims; averages hide exactly what latency-sensitive services care about.
+
+## JV-08: Virtual threads two years in: production war stories
+- Source: [Virtual Threads Two Years In: Production War Stories, the Pinning Edge Cases, and What JDK 25 Fixed](https://www.javacodegeeks.com/2026/05/virtual-threads-two-years-in-production-war-stories-the-pinning-edge-cases-and-what-jdk-25-fixed.html) (secondary); counterpoint: [Our Java 21 Virtual Threads Handled 100,000 Requests. Production Collapsed at 8,000](https://medium.com/javarevisited/our-java-21-virtual-threads-handled-100-000-requests-production-collapsed-at-8-000-5f28c61c37de) (secondary)
+- Context: Follow-up to JV-02/JV-05: what happened after wide industry adoption.
+- Problem: Virtual threads change throughput characteristics but introduce new failure modes (pinning edge cases, pool sizing assumptions, CPU-bound workloads).
+- Change: Accumulated production experience across many teams, plus fixes landing in JDK 25.
+- Measured result: War-story level: where virtual threads delivered, where they collapsed, and which fixes resolved the rest; figures in the posts.
+- Transferable rule: New concurrency primitives need an adoption maturity curve; budget for the second year of production lessons before declaring a migration done.
