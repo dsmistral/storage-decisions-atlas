@@ -14,19 +14,16 @@ The corpus covers ten database families: 66 documented cases (C01–C66), 30
 documented inter-family transitions (T01–T30), and 12 failure post-mortems
 (F01–F12), with multiple compared cases per topic.
 
-## Status (updated 2026-12-02, session 45)
+## Status (updated 2026-12-03, session 46)
 
-**Chapters 1-21 are complete and all reviewed. Ch. 21 "The five real
-drivers" passed its Phase 3 adversarial review session 45 with ZERO findings
-(the first zero-fix review since Ch. 12, session 27): all 4 sources
-re-fetched fresh (char-match src_r44 exactly), 81 quote fragments verified
-verbatim under the corrected newline-inclusive extractor (8 SRC spans on the
-fresh fetches, the rest on the corpus files; 2 escaped-nested-quote harness
-artifacts), census green, 4/4 register URLs, and the census mapping verified
-row by row against the survey Case index (21 rows -> 4/4/3/4/4 + 2 residual,
-all three mapping judgments verified). Chapter stands at dae25474, parity
-md5 0c4d8a6b.
-Next unit: Ch. 22 (playbook, P19 + P20), then Ch. 23 (seven rules), then
+**Chapters 1-21 are complete and all reviewed. Ch. 22 "The migration
+playbook" (P19 + P20) was authored session 46: the five-stage playbook (dual-
+write, backfill, shadow-read diff, incremental cutover, warm rollback) with
+registered faces per stage, SRC-verified mechanics quotes from eight fresh
+fetches, the Part III rung debt paid, and the day-60 reversibility gate as
+the one unskippable step; battery 51/51 quote fragments verbatim, census
+green, 8/8 register URLs; chapter parity md5 5420a8d3.
+Next unit: Phase 3 review of Ch. 22, then Ch. 23 (seven rules), then
 appendices.**
 The R6 fold-in of SURVEY dossiers proceeds at authoring time
 (Ch. 1's C56/C61 done as dossiers 22a/22b). This repo remains self-sufficient
