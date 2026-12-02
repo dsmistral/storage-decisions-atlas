@@ -14,19 +14,18 @@ The corpus covers ten database families: 66 documented cases (C01–C66), 30
 documented inter-family transitions (T01–T30), and 12 failure post-mortems
 (F01–F12), with multiple compared cases per topic.
 
-## Status (updated 2026-12-03, session 48)
+## Status (updated 2026-12-03, session 49)
 
-**Chapters 1-22 are complete and all reviewed. Ch. 23 "The decision
-framework" (the seven rules; P-index whole) is AUTHORED + AUTHOR-CHECKED
-session 48: the seven-rule table with all 20 pattern rows covered and two
-rules carrying registered failure faces (F10 on rule 3, T13/F09 on rule 7),
-the rules verified at the sources (Craver, GitHub, Slack, Twitter, InfoQ,
-Cockroach Labs live again), the P-index-whole mapping rule by rule in §5,
-and the appendix rows' pre-R6 scope cells flagged rather than obeyed;
-battery 50/50 quote fragments verbatim, census green, 6/6 register URLs;
-chapter parity md5 f91be2a1.
-Next unit: Phase 3 review of Ch. 23, then the appendices (the book's final
-unit).**
+**Chapters 1-23 are complete and all reviewed. Ch. 23 "The decision
+framework" passed its Phase 3 adversarial review session 49 with 2 findings
+fixed: §5's rule-1 account now carries P3 (boundary) and P15 (contrast) from
+§2's rule-1 column, with P15's doubling from rule 6's cluster recorded, and
+the ●●○ answer's P8 regime claim rephrased to "sits inside P8's territory";
+battery 50/50 quote fragments verbatim (the two long glyph spans verified
+in-sandbox), census green, 6/6 register URLs; chapter parity md5 55ddc4b1.
+Next unit: the appendices (A case register, B methodology, C open
+questions), the book's final unit, with the stale appendix scope cells
+corrected at authoring.**
 The R6 fold-in of SURVEY dossiers proceeds at authoring time
 (Ch. 1's C56/C61 done as dossiers 22a/22b). This repo remains self-sufficient
 for a cold resume from GitHub alone.
