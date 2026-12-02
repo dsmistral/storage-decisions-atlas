@@ -1,0 +1,73 @@
+# HTML/CSS/Web platform cases
+
+## WEB-01: Vodafone: 31% better LCP, 8% more sales
+- Source: [Vodafone: A 31% improvement in LCP increased sales by 8%](https://web.dev/case-studies/vodafone) (primary)
+- Context: Vodafone's e-commerce site, A/B tested.
+- Problem: Slow Largest Contentful Paint on landing pages.
+- Change: Core Web Vitals program: optimized images, resource loading order, server response; measured with lab and field data.
+- Measured result: 31% LCP improvement, 8% more sales (A/B tested), plus visit-rate gains.
+- Transferable rule: LCP improvements have directly measurable revenue effects; treat web performance as a conversion project with A/B tests.
+
+## WEB-02: Rakuten 24: Core Web Vitals and revenue
+- Source: [How Rakuten 24's investment in Core Web Vitals increased revenue per visitor by 53.37% and conversion rate by 33.13%](https://web.dev/case-studies/rakuten) (primary)
+- Context: Rakuten 24 (e-commerce), post-CWV-rollout measurement.
+- Problem: Poor Core Web Vitals.
+- Change: CWV optimization across LCP/INP/CLS.
+- Measured result: +53.37% revenue per visitor, +33.13% conversion rate for visitors with good CWVs (per the study's methodology).
+- Transferable rule: The business case for web performance is quantified in first-party studies; use these when arguing for performance work.
+
+## WEB-03: Telegraph: fixing CLS from ads and embeds
+- Source: [Improving Cumulative Layout Shift at Telegraph Media Group](https://web.dev/case-studies/telegraph) (primary)
+- Context: News publisher where ad slots and embeds inject content late.
+- Problem: Late-loading ads and iframe content shifted the page (CLS).
+- Change: Reserve space for dynamic content up front (fixed-size slots), set dimensions on media.
+- Measured result: Substantial CLS improvement without losing ad revenue; figures in the case study.
+- Transferable rule: Most CLS comes from unreserved space for late content; fix by reserving geometry, not by delaying content.
+
+## WEB-04: Browser-level image lazy loading
+- Source: [Browser-level image lazy loading for the web](https://web.dev/articles/browser-level-image-lazy-loading) (primary); follow-up on over-use: [The performance effects of too much lazy loading](https://web.dev/articles/lcp-lazy-loading) (primary)
+- Context: Chrome's built-in `loading="lazy"` for images and frames.
+- Problem: Pages shipped JS-based lazy-loading libraries for behavior browsers now do natively; also, lazy-loading the LCP image delays it.
+- Change: Use native `loading="lazy"` below the fold; never lazy-load the LCP element.
+- Measured result: Chrome measured meaningful data savings for users on constrained networks (figures in the article); the follow-up quantifies the LCP damage of over-lazy-loading.
+- Transferable rule: Prefer platform features over JS reimplementations, and know the failure mode: lazy loading helps bandwidth, hurts LCP when applied to the hero image.
+
+## WEB-05: Web font loading measured
+- Source: [Case Study - Analyzing Web Font Performance](https://www.keycdn.com/blog/web-font-performance) (secondary); guide: [Optimize web fonts](https://web.dev/learn/performance/optimize-web-fonts) (primary)
+- Context: Any site using web fonts.
+- Problem: Fonts block text rendering; every font file delays first paint of styled text.
+- Change: `font-display: swap` / `optional`, subsetting, WOFF2, preload of critical fonts.
+- Measured result: Case study shows per-change effects on render timing.
+- Transferable rule: Fonts are a rendering-blocker class of their own; the fix set is small and standard (subset, WOFF2, preload, font-display).
+
+## WEB-06: `content-visibility` for cheap rendering
+- Source: [content-visibility (CSS-Tricks explainer)](https://css-tricks.com/almanac/properties/c/content-visibility/) (secondary); guide: [Optimize rendering with content-visibility](https://joanleon.dev/en/content-visibility/) (secondary)
+- Context: Long pages (feeds, comment threads, documentation).
+- Problem: Browsers lay out and paint the whole document even offscreen.
+- Change: `content-visibility: auto` plus `contain-intrinsic-size` on offscreen sections so the engine skips rendering work until needed.
+- Measured result: Large rendering-work reductions on long pages; figures in the linked analyses.
+- Transferable rule: CSS containment lets you opt sections out of rendering cost with two lines; the cheapest performance fix in this corpus.
+
+## WEB-07: Figma: WebAssembly cut load time 3x
+- Source: [WebAssembly cut Figma's load time by 3x](https://www.figma.com/blog/webassembly-cut-figmas-load-time-by-3x/) (primary)
+- Context: Figma's C++ graphics engine running in the browser.
+- Problem: Shipping the engine as asm.js downloads was parse/compile-heavy and slow to load.
+- Change: Compile the C++ core to WebAssembly with streaming compilation, benefiting from caching and faster decode.
+- Measured result: ~3x faster load times.
+- Transferable rule: For compute-heavy web apps, WASM is a load-and-runtime win when the code is already C++; it removed Figma's biggest performance wall.
+
+## WEB-08: Figma faster: interaction performance
+- Source: [Figma faster](https://www.figma.com/blog/figma-faster/) (primary)
+- Context: Follow-up optimization program at Figma.
+- Problem: Loading, dragging, and zooming were slow on large files.
+- Change: Sustained program of profiling and targeted fixes across the WASM/JS/rendering layers.
+- Measured result: Up to 3x faster on those interactions.
+- Transferable rule: Big web-app speedups come in campaigns (measure, fix the top cost, repeat), not single fixes.
+
+## WEB-09: Pinterest PWA rebuild
+- Source: [A Pinterest Progressive Web App Performance Case Study](https://medium.com/dev-channel/a-pinterest-progressive-web-app-performance-case-study-3bd6ed2e6154) (primary)
+- Context: Pinterest rebuilt their mobile web experience as a PWA.
+- Problem: Slow, heavy mobile web experience compared to native.
+- Change: PWA rebuild with performance budgets, code-splitting, image optimization, and server-side rendering.
+- Measured result: Reported increases in engagement and ad revenue (figures in the post).
+- Transferable rule: Sometimes the biggest "optimization" is a rebuild of the front-end architecture against a performance budget, with business metrics tracked from day one.
