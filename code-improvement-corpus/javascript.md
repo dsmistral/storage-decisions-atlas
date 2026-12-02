@@ -47,3 +47,19 @@
 - Change: Code-splitting, dependency audit, tree-shaking, replacing heavy libraries.
 - Measured result: 1.83 MB to 165 KB (about a 91% reduction, per the write-up).
 - Transferable rule: Bundle-size work is dependency-first: the biggest wins are removing or replacing libraries, not build-flag tuning.
+
+## JS-07: React Compiler: automatic memoization
+- Source: [Meta's React Compiler 1.0 brings automatic memoization to production, InfoQ](https://www.infoq.com/news/2025/12/react-compiler-meta/) (primary); measurement write-up: [How React Compiler performs on real code](https://www.developerway.com/posts/how-react-compiler-performs-on-real-code) (secondary)
+- Context: React's compiler that memoizes components automatically at build time.
+- Problem: Manual memoization (`useMemo`/`memo`/`useCallback`) is error-prone, incomplete, and clutters code; missed memoization causes wasted re-renders.
+- Change: Let the compiler insert memoization automatically; teams adopt it instead of hand-tuning.
+- Measured result: Real-code measurements show re-render reductions on typical apps, with caveats (the write-up benchmarks where it helps and where it does not).
+- Transferable rule: When a compiler can apply an optimization uniformly, hand-written micro-optimizations become maintenance burden; move optimization from human review to build tooling.
+
+## JS-08: Modular rendering and adaptive hydration in React
+- Source: [Improving Front-end Performance through Modular Rendering and Adaptive Hydration (MRAH) in React Applications (arXiv:2504.03884)](https://arxiv.org/html/2504.03884v1) (primary paper)
+- Context: Academic study of islands-style partial hydration applied to React applications.
+- Problem: Hydrating an entire page wastes main-thread time on regions that never become interactive.
+- Change: Modular rendering with adaptive hydration decisions per region.
+- Measured result: Measured improvement in interactivity metrics versus full hydration (figures in the paper).
+- Transferable rule: Ship less JavaScript per region and hydrate only interactive islands; the technique generalizes across frameworks even when the framework lacks native islands support.

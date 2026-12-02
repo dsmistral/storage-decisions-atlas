@@ -57,3 +57,8 @@ Rule: every optimization claim in this corpus comes with a number produced by on
 - Source cases: CPP-06, CPP-03, CPP-04, RS-02.
 - Across game engines, server C++, and planet-scale caches, the recurring win is reorganizing data for cache locality and per-element overhead, not rewriting logic.
 - Transferable rule: Before rewriting code, redesign the data. Ask: how big is one element, where does it live, and how many cache lines does the hot loop touch? (RS-02's 100 TB came from exactly this question.)
+
+## DG-09: Profile-guided optimization as a repeatable program
+- Source cases: CPP-01, CPP-02; [Profile-guided optimization: a case study, Canonical](https://canonical.com/blog/2024/11/18/profile-guided-optimization-a-case-study) (primary); [Automating efficiency of Go programs with Profile-Guided Optimizations, Uber](https://www.uber.com/us/en/blog/automating-efficiency-of-go-programs-with-pgo/) (primary)
+- Beyond Chromium: Canonical measured PGO wins for Ubuntu packages, and Uber wired PGO into automated builds of Go microservices so every service gets compiler-level optimization from production profiles.
+- Transferable rule: PGO is not a one-off experiment; once profile collection is automated, compiler-level optimization becomes a standing, fleet-wide efficiency program with near-zero code risk. The Go toolchain shipping first-class PGO support shows the pattern spreading beyond C++.

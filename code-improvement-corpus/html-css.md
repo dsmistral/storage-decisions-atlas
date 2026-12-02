@@ -87,3 +87,35 @@
 - Change: Systematic timing instrumentation layer by layer until the offending work was found and fixed.
 - Measured result: Cause identified and fixed; see the post for the method.
 - Transferable rule: Performance debugging is archaeology with timestamps: instrument before theorizing, and bisect the timeline, not the codebase.
+
+## WEB-12: Trendyol: INP cut by 50%, +1% click-through rate
+- Source: [How Trendyol reduced INP by 50%, resulting in a 1% uplift on click-through rate](https://web.dev/case-studies/trendyol-inp) (primary)
+- Context: Trendyol, a large e-commerce platform, front-end INP program.
+- Problem: Poor Interaction to Next Paint on search/listing interactions.
+- Change: Main-thread work reduction: breaking up long tasks, yielding to the input channel, minimizing re-renders.
+- Measured result: 50% INP reduction and a 1% uplift on click-through rate (A/B measurement, per the study).
+- Transferable rule: Responsiveness (INP) has its own measured revenue effect, separate from LCP; long-task breakup is the standard fix.
+
+## WEB-13: QuintoAndar: INP cut by 80%, +36% conversions
+- Source: [How QuintoAndar reduced INP by 80%, increasing conversions by 36%](https://web.dev/case-studies/quintoandar-inp) (primary)
+- Context: QuintoAndar (Brazilian property marketplace), INP program.
+- Problem: Sluggish interactions on key funnels.
+- Change: INP-focused optimization of the main conversion paths.
+- Measured result: 80% INP reduction, 36% more conversions (per the study).
+- Transferable rule: The largest INP wins to date come from removing main-thread blocking on conversion-critical pages; measure INP per funnel, not site-wide.
+
+## WEB-14: Netflix per-title encode optimization
+- Source: [Per-Title Encode Optimization, Netflix Tech Blog](http://techblog.netflix.com/2015/12/per-title-encode-optimization.html) (primary)
+- Context: Netflix's entire video catalog, streaming bandwidth.
+- Problem: One-size-fits-all encoding ladders waste bits on easy content and starve complex content.
+- Change: Analyze each title's complexity and produce a per-title encoding ladder.
+- Measured result: Same or better perceived quality at lower bitrate per title; figures in the post.
+- Transferable rule: Uniform default settings are the enemy of bandwidth budgets; tune per workload unit when volume is high enough to amortize the analysis.
+
+## WEB-15: Netflix dynamic optimizer and shot-based encodes
+- Source: [Dynamic optimizer: a perceptual video encoding optimization framework](https://netflixtechblog.com/dynamic-optimizer-a-perceptual-video-encoding-optimization-framework-e19f1e3a277f) (primary); [Optimized shot-based encodes: Now Streaming](https://netflixtechblog.com/optimized-shot-based-encodes-now-streaming-4b9464204830) (primary)
+- Context: Netflix encoding pipeline, successor to per-title optimization (WEB-14).
+- Problem: Even per-title ladders waste bits within shots: static scenes need far fewer bits than action.
+- Change: Shot-level analysis with a closed-loop optimizer that re-encodes shots until perceptual quality targets are met with minimal bits.
+- Measured result: Additional bitrate savings at equal or better perceptual quality; figures in the posts.
+- Transferable rule: Refine the unit of optimization one level down when the coarse unit stops yielding (title → shot); the same cascade pattern applies to caches, encodes, and batching.

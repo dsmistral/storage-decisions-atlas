@@ -47,3 +47,19 @@
 - Change: Coverage-guided fuzzing with sanitizer builds run continuously for hundreds of projects; AI-assisted bug triage added later.
 - Measured result: Thousands of bugs found across hundreds of projects over the program's life; a single late-2024 AI run reported 26 new vulnerabilities (figures in the linked sources).
 - Transferable rule: Fuzzing finds the bug classes humans miss; wire it into CI as permanent infrastructure, not as a one-off audit.
+
+## C-07: Linux kernel retires strlcpy for strscpy
+- Source: [strscpy() and the hazards of improved interfaces, LWN](https://lwn.net/Articles/659214/) (primary); [Ushering out strlcpy, LWN](https://lwn.net/Articles/905777/) (primary); removal patch: [string: Remove strlcpy(), LKML](https://lkml.iu.edu/2401.2/03617.html) (primary)
+- Context: The Linux kernel's string handling API surface.
+- Problem: `strlcpy` reads the source buffer to compute its return value even when truncating, and its API hides overflows, inviting subtle bugs.
+- Change: Introduce `strscpy` (bounded, returns negative errno on truncation, never reads past the bound) and mechanically convert callers, then delete `strlcpy` from the kernel entirely (2024).
+- Measured result: `strlcpy` no longer exists in mainline; hundreds of call sites migrated to the safer API.
+- Transferable rule: Fixing a dangerous-but-ubiquitous API is a two-step program: ship the safe replacement first, convert mechanically, then delete the old one. An API you keep "for compatibility" keeps producing bugs.
+
+## C-08: Chromium's memory-safety program and mitigation data
+- Source: [Memory safety, Chromium security pages](https://www.chromium.org/Home/chromium-security/memory-safety/) (primary)
+- Context: Chromium's security team, one of the largest C++ deployments.
+- Problem: Memory safety bugs dominated severe security bugs (around 70% of severe security bugs, per the page).
+- Change: A layered strategy: mitigations in existing C++ (MiraclePtr/backup-ref_ptr, CFI, sandboxing), plus new code in memory-safe languages (Rust), with public tracking of the numbers.
+- Measured result: The page tracks the fraction of severe bugs that are memory-safety issues and the mitigation coverage; see current figures there.
+- Transferable rule: For an existing C++ estate you cannot rewrite, mitigations (safer pointers, sandboxing, CFI) are measurable, deployable wins while safe-language adoption proceeds.

@@ -65,13 +65,29 @@
 | DG-07 | cross | decision | Strangler fig: incremental migration behind a facade | primary |
 | DG-08 | cross | decision | Data layout beats object design | mixed |
 
+| WEB-12 | HTML/CSS | performance/business | Trendyol: INP -50%, +1% CTR | primary |
+| WEB-13 | HTML/CSS | performance/business | QuintoAndar: INP -80%, +36% conversions | primary |
+| WEB-14 | video/media | performance | Netflix per-title encode optimization | primary |
+| WEB-15 | video/media | performance | Netflix dynamic optimizer / shot-based encodes | primary |
+| JV-06 | Java | performance | LMAX Disruptor: single-thread hot path, mechanical sympathy | primary |
+| C-07 | C | security/API | Linux kernel retires strlcpy for strscpy | primary |
+| C-08 | C/C++ | security/mitigations | Chromium memory-safety program and mitigation data | primary |
+| CPP-08 | C++ | memory | jemalloc adopted fleet-wide at Facebook | primary |
+| CPP-09 | C++ | memory | mimalloc: allocator design as research (MSR) | primary |
+| RS-10 | Rust | security/performance | AWS Firecracker: Rust microVMs behind Lambda | primary |
+| RS-11 | Rust | memory | Meilisearch allocator swap investigation | primary |
+| RS-12 | Rust | performance | Tokio scheduler 10x redesign | primary |
+| JS-07 | JavaScript | performance | React Compiler: automatic memoization measured | primary/secondary |
+| JS-08 | JavaScript | performance | Adaptive hydration (MRAH) measured in React | primary paper |
+| DG-09 | cross | decision | PGO as a repeatable, automated program (Canonical, Uber) | mixed |
+
 ## To hunt (next sessions)
 
-- HTML/CSS: INP/CLS case studies beyond Telegraph; video/media optimization (Netflix encoding).
-- Java: first-party low-latency trading GC case studies.
-- Cross: "cost per request" engineering posts; big-bang vs strangler outcomes compared on real projects.
-- C: bounded string API adoption data; updated MSRC/Chromium mitigation statistics.
-- C++: allocator case studies (jemalloc/mimalloc adoptions); PGO case studies beyond Chromium.
-- Python: py-spy adoption stories at scale; thread-to-asyncio migrations with measured numbers.
-- JS: React Compiler / partial-hydration measurements on real sites.
-- Rust: tokio-vs-sync rewrites; embedded (no_std) case studies.
+- HTML/CSS: CLS case studies beyond Telegraph (still open); first-party font-loading numbers.
+- Python: py-spy adoption stories at scale (still open); profiling-driven follow-ups from Instagram/Dropbox.
+- JS: signals/fine-grained reactivity performance measurements; real-site Astro islands numbers.
+- Java: virtual threads adoption follow-ups; ZGC vs Shenandoah head-to-head cases.
+- C: sanitizer-found bug statistics outside Google; compiler mitigation adoption beyond Chromium.
+- C++: game-engine case studies with measured frame times; SIMD adoption case studies.
+- Rust: first-party no_std/embedded case studies (still open); more Cloudflare/AWS Rust posts.
+- Cross: "cost per request" engineering posts (still open); big-bang vs strangler outcomes compared.

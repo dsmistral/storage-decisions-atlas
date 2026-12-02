@@ -39,3 +39,11 @@
 - Change: JDK 24 removed the `synchronized` pinning limitation; the article surveys what this changes for production adoption.
 - Measured result: See article for the production implications and remaining caveats.
 - Transferable rule: Platform evolution invalidates earlier optimization decisions; re-measure after every runtime upgrade (ties to DG-04).
+
+## JV-06: LMAX: mechanical sympathy and the Disruptor
+- Source: [The LMAX Architecture, Martin Fowler](https://martinfowler.com/articles/lmax.html) (primary); [LMAX Disruptor: High performance alternative to bounded queues for exchanging data between concurrent threads](https://lmax-exchange.github.io/disruptor/disruptor.html) (primary paper)
+- Context: LMAX, a retail financial exchange built on the JVM.
+- Problem: Conventional designs (queues, locks, databases in the critical path) could not reach the required throughput and latency.
+- Change: Keep business logic single-threaded and in-memory, and replace bounded queues with the Disruptor ring buffer: pre-allocated entries, sequence counters, cache-friendly access.
+- Measured result: On the order of six million orders per second processed on a single thread (figures in the article and paper).
+- Transferable rule: The fastest concurrency design is often less concurrency in the hot path: one cache-friendly thread with wait-free handoff beats a maze of queues and locks.

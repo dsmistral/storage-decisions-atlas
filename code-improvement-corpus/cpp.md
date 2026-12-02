@@ -55,3 +55,19 @@
 - Change: Pre-serialize tab state ("freeze dry") and rebuild the UI first from a lightweight representation, deferring the rest.
 - Measured result: Faster startup on Android; figures in the post.
 - Transferable rule: Startup optimization usually means removing work from the critical path (defer, pre-serialize, presume), not making the remaining work faster.
+
+## CPP-08: jemalloc at Facebook
+- Source: [Scalable memory allocation using jemalloc, Engineering at Meta](https://engineering.fb.com/2011/01/03/core-infra/scalable-memory-allocation-using-jemalloc/) (primary)
+- Context: Facebook's production C/C++ (and other) services.
+- Problem: The system allocator's fragmentation and scaling limits wasted large amounts of memory and CPU under multithreaded load.
+- Change: Adopt jemalloc across the fleet and contribute fixes back.
+- Measured result: Meaningful memory-footprint reductions in production; figures in the post.
+- Transferable rule: Swapping the allocator is one of the cheapest whole-program performance/memory interventions in C/C++; it needs no code changes and its wins are fleet-wide.
+
+## CPP-09: mimalloc: allocator design as a research problem
+- Source: [mimalloc: A new, high-performance, scalable memory allocator for the modern era, Microsoft Research](https://www.microsoft.com/en-us/research/blog/mimalloc-a-high-performance-scalable-memory-allocator-for-the-modern-era/) (primary)
+- Context: Microsoft Research's redesign of malloc from first principles.
+- Problem: Existing allocators compromise between free-list simplicity and thread contention.
+- Change: Free-list sharding per page, bounded deterministic structures, and techniques that keep the fast path allocation-light.
+- Measured result: Outperforms leading allocators across benchmark suites (figures and technical report MSR-TR-2019-18 linked from the post).
+- Transferable rule: Allocator choice is a measured decision with real headroom; when allocation is hot, test mimalloc/jemalloc/tcmalloc against your baseline rather than assuming the default is fine.

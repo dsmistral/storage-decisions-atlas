@@ -71,3 +71,27 @@
 - Change: Rust support merged into mainline (6.1, 2022) and later formally moved out of experimental status.
 - Measured result: Rust is officially a non-experimental part of the kernel; see the LWN articles.
 - Transferable rule: When the most conservative systems project on earth adopts a safe language incrementally, incumbency is not a permanent defense for C; plan migrations as coexistence.
+
+## RS-10: AWS Firecracker: Rust microVMs for serverless
+- Source: [Announcing the Firecracker Open Source Technology, AWS Open Source Blog](https://aws.amazon.com/blogs/opensource/firecracker-open-source-secure-fast-microvm-serverless/) (primary)
+- Context: The virtualization layer behind AWS Lambda and Fargate.
+- Problem: Traditional VMs and containers were too heavy (startup time, memory overhead, attack surface) for multi-tenant serverless at scale.
+- Change: Built Firecracker in Rust: minimal device model, microVMs with tiny memory footprint and very fast startup.
+- Measured result: MicroVM startup in about 125 ms and a small per-VM memory overhead (figures in the announcement); it now underpins Lambda and Fargate.
+- Transferable rule: Rust's safety plus small runtime makes it a fit for the security-critical, latency-sensitive layer of infrastructure; the security benefit and the performance benefit came from the same rewrite.
+
+## RS-11: Meilisearch: allocator swap as an incident investigation
+- Source: [The good, the bad, and the leaky: jemalloc, bumpalo, and mimalloc in Meilisearch](https://www.meilisearch.com/blog/memory-leak-investigation) (primary)
+- Context: Meilisearch, a Rust search engine.
+- Problem: Apparent memory leaks and allocator trade-offs in production profiles.
+- Change: Systematic comparison of system, jemalloc, bumpalo, and mimalloc allocators, then deliberately overriding the default allocator.
+- Measured result: Improved, more predictable memory behavior after choosing the right allocator for their workload; details in the post.
+- Transferable rule: Even in a memory-safe language, the allocator is part of your memory story; profile allocations before blaming your code.
+
+## RS-12: Tokio: making the scheduler 10x faster
+- Source: [Making the Tokio scheduler 10x faster, Tokio blog](https://tokio.rs/blog/2019-10-scheduler) (primary)
+- Context: Tokio, the dominant async runtime for Rust, scheduler redesign in 2019.
+- Problem: The original work-stealing scheduler had overhead (cross-thread stealing, atomic contention, wasted wake-ups) that dominated latency for small tasks.
+- Change: Scheduler redesign: per-core local run queues with a backup injector, LIFO slot for message-passing wake-ups, and other cache-conscious choices.
+- Measured result: Around 10x faster on affected benchmarks (per the post).
+- Transferable rule: Runtime internals decide async performance; when tasks are small, scheduling overhead is the program. The fix pattern (local queues + LIFO slot + fewer atomics) is mechanical sympathy (JV-06) applied to a runtime.
