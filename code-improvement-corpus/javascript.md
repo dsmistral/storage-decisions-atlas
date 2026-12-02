@@ -79,3 +79,19 @@
 - Change: First-party architecture guidance and implementation: streaming SSR, aggressive caching, preloading, and careful client hydration budgets.
 - Measured result: The post documents the techniques and their performance rationale on real storefronts.
 - Transferable rule: For commerce, treat each rendering decision (stream, cache, preload, hydrate) as a measured lever; the platform team's defaults become every merchant's ceiling or floor.
+
+## JS-11: Chrome's Speedometer 3.1 record: a whole-stack optimization campaign
+- Source: [Chrome achieves highest score ever on Speedometer 3.1, saving users millions of hours, Chromium Blog](https://blog.chromium.org/2025/06/chrome-achieves-highest-score-ever-on.html) (primary); [A Double Victory for Web Speed: Speedometer 3.1 and JetStream 3, Google blog](https://blog.google/chromium/a-double-victory-for-web-speed-chrome-breaks-records-again-on-speedometer-31-and-jetstream-3/) (primary)
+- Context: Chrome's V8, rendering, and browser teams, measured by the Speedometer 3 and JetStream 3 suites (real-world workload proxies).
+- Problem: Sustained browser responsiveness on modern web-app workloads.
+- Change: A long-running cross-team campaign of engine and rendering optimizations, tracked against public benchmarks (instantiate DG-11 at browser scale).
+- Measured result: Record benchmark scores, with Google framing the aggregate effect as "millions of hours" of user time saved per year.
+- Transferable rule: Choose benchmarks that proxy real workloads (Speedometer runs real web-app patterns), make them public, and let many teams optimize against the same scoreboard; the sum of small wins becomes a headline number.
+
+## JS-12: SolidStart in production: a signals-first app experience report
+- Source: [Shipping our first production app with SolidStart](https://servorien.com/blog/solidstart-first-production-app/) (secondary)
+- Context: A team shipping a production app on SolidJS/SolidStart (fine-grained signals, cf. JS-09).
+- Problem: Evaluating whether the signals model holds up outside benchmarks, in real product development.
+- Change: Built and shipped with SolidStart; documented ergonomics, performance, and ecosystem gaps versus React.
+- Measured result: Experience-level: the fine-grained model delivered the expected update efficiency; costs were ecosystem and hiring familiarity. See the post.
+- Transferable rule: Reactivity granularity (JS-09) is only half the decision; the other half is ecosystem depth. Adopt the newer model where change-frequency pays for the thinner ecosystem.

@@ -119,3 +119,11 @@
 - Change: Teams adopted Rust with embedded-hal, RTIC/Embassy async frameworks, and careful `no_std` trade-offs.
 - Measured result: Experience-level: both reports describe what worked, what tooling still lacks, and where Rust beats C in practice on small hardware.
 - Transferable rule: The safe-language migration wave now reaches bare-metal; the deciding factors are ecosystem maturity (HALs, RTIC/Embassy) and CI-hardware testing, not language risk.
+
+## RS-16: Tuning async Rust for production
+- Source: [Performance and Debugging: Tuning Async Rust for Production, RantAI](https://www.rantai.dev/blog/performance-and-debugging-tuning-async-rust-for-production) (secondary)
+- Context: Production Tokio services, post-adoption tuning (complements RS-12's scheduler redesign).
+- Problem: Default runtime settings and accidental blocking calls degrade async services in ways that do not show in code review.
+- Change: Runtime configuration (worker counts, blocking pools), blocking-call auditing, and tracing-based debugging.
+- Measured result: Experience-level; the post catalogs the recurring misconfigurations and their fixes.
+- Transferable rule: Async runtimes need production tuning like JVMs do (cf. JV-03/JV-04): audit for accidental blocking, size the runtime to the workload, and verify with tracing rather than assumptions.

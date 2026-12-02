@@ -95,3 +95,11 @@
 - Change: Build a repeatable frame-time test harness first (fixed scenarios, deterministic inputs, per-system timings), then optimize against it.
 - Measured result: Three days of harness work yielded more FPS improvement than the prior month of unplanned optimizing (per the write-up).
 - Transferable rule: In frame-budget software, the measurement harness is the optimization; without deterministic scenarios, every "improvement" is anecdote (instantiate DG-11 for games).
+
+## CPP-13: Life without RTTI: game-dev alternatives to dynamic_cast
+- Source: [Is there life without RTTI, or How we wrote our own dynamic_cast, PVS-Studio](https://pvs-studio.com/en/blog/posts/cpp/0998/) (primary)
+- Context: Game-industry practice: many studios build with exceptions and RTTI disabled.
+- Problem: RTTI and exceptions add binary size and runtime overhead, and are banned in many codebases and consoles; yet code still needs safe downcasts.
+- Change: Implement a custom RTTI/type-id scheme and a replacement for `dynamic_cast` that fits the engine's data model.
+- Measured result: The article walks the implementation and its trade-offs; the practice is standard across the games industry.
+- Transferable rule: Compiler feature flags (exceptions/RTTI off) are a real performance/binary-size lever in C++, but they create API obligations: plan the replacement facilities (error codes, custom RTTI) before flipping the switch.

@@ -107,13 +107,20 @@
 | DG-12 | cross | decision/database | Index war stories: 120ms to 4.8s missing; 31x faster but production slower | secondary |
 | DG-13 | cross | decision | Go vs Rust: the GC-profile question and counterpoints | mixed |
 
+| JS-11 | JavaScript | performance | Chrome's Speedometer 3.1 record: whole-stack campaign, public benchmarks | primary |
+| JS-12 | JavaScript | adoption | SolidStart (signals) in production: experience report | secondary |
+| CPP-13 | C++ | performance | Life without RTTI: custom dynamic_cast in game builds | primary |
+| RS-16 | Rust | performance | Tuning async Rust/Tokio for production | secondary |
+| DG-14 | cross | decision/caching | Caching is not free: Redis war stories | secondary |
+
 ## To hunt (next sessions)
 
-- Python: py-spy-at-scale first-party stories (still open); measured multiprocessing-to-asyncio migrations.
-- JS: real-site Astro islands numbers (still open); signals adoption from major apps (still open).
-- Cross: "cost per request" first-party posts (still open); caching-layer case studies (CDN/Redis) with measured numbers.
-- C: post-refactor security metrics for OpenSSL 3 (did providers move the bug curve?).
-- C++: measured frame-time case studies from named studios (still open); exception-free/RTTI-off builds data.
-- Java: GC decision data beyond JV-07 (first-party posts).
-- Rust: tokio-in-anger production tuning stories; embedded follow-ups (Embassy 1.0 era).
-- Web: Core Web Vitals post-2024 INP threshold-change data; long-task attribution case studies.
+- Python: py-spy first-party at scale (still open); measured multiprocessing-to-asyncio migrations.
+- JS: real-site Astro islands numbers (still open); signals adoption from major apps beyond JS-12.
+- Cross: "cost per request" first-party posts (still open); first-party CDN rollout numbers.
+- C: post-refactor OpenSSL security metrics; API-retirement programs beyond Linux.
+- C++: named-studio frame-time case studies (still open); engine build-flag data beyond CPP-13.
+- Java: first-party GC decision posts beyond JV-07.
+- Rust: embedded follow-ups (Embassy 1.0 era); more GC-pressure Go-to-Rust stories.
+- Web: INP threshold-change (March 2024) impact data; long-task attribution case studies.
+- Video/media: more encoder-side cases beyond Netflix (YouTube VP9/AV1 adoption posts).
