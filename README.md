@@ -14,20 +14,18 @@ The corpus covers ten database families: 66 documented cases (C01–C66), 30
 documented inter-family transitions (T01–T30), and 12 failure post-mortems
 (F01–F12), with multiple compared cases per topic.
 
-## Status (updated 2026-12-03, session 50)
+## Status (updated 2026-12-03, session 51)
 
-**The book's units are done: Chapters 1-23 are complete and all reviewed,
-and the appendices are AUTHORED (session 50). The appendices
-(`manuscript/appendices.md`) compress the whole corpus: A the case
-register (C01-C66, T01-T30, F01-F12, one row each), B the evidence ladder
-and the gathering method (FP/VP/PR/SR, the six gather rounds, the survey's
-reading rules), C the deferrals D1-D8, the watch-list W1-W5 and the
-survey's open questions. The plan's stale appendix scope cells were
-flagged and corrected; battery all in-sandbox (121/121 IDs, family and
-evidence cells register-exact, every gist figure traced, census green);
-appendix parity md5 47664ddb.
-Next unit: Phase 3 review of the appendices, then the book's close-out
-protocol.**
+**The book is review-complete: Chapters 1-23 and the appendices are all
+authored AND adversarially reviewed (appendices REVIEWED session 51 with 2
+findings fixed: D7's item restored the STATE scope word "production", and
+§1's compression rule now names the corpus row actually checked, register
+for cases/transitions/failures, survey ledger for deferrals/watch-lists).
+Fresh engine with must-fail self-tests (all caught): 121/121 IDs, family
+and evidence cells register-exact, every gist figure traced, census green;
+appendix parity md5 45630177.
+Next unit: the book's close-out protocol (manuscript-tree census, errata
+ledger re-confirmed, charter fence restated).**
 The R6 fold-in of SURVEY dossiers proceeds at authoring time
 (Ch. 1's C56/C61 done as dossiers 22a/22b). This repo remains self-sufficient
 for a cold resume from GitHub alone.
