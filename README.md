@@ -14,18 +14,20 @@ The corpus covers ten database families: 66 documented cases (C01–C66), 30
 documented inter-family transitions (T01–T30), and 12 failure post-mortems
 (F01–F12), with multiple compared cases per topic.
 
-## Status (updated 2026-12-03, session 49)
+## Status (updated 2026-12-03, session 50)
 
-**Chapters 1-23 are complete and all reviewed. Ch. 23 "The decision
-framework" passed its Phase 3 adversarial review session 49 with 2 findings
-fixed: §5's rule-1 account now carries P3 (boundary) and P15 (contrast) from
-§2's rule-1 column, with P15's doubling from rule 6's cluster recorded, and
-the ●●○ answer's P8 regime claim rephrased to "sits inside P8's territory";
-battery 50/50 quote fragments verbatim (the two long glyph spans verified
-in-sandbox), census green, 6/6 register URLs; chapter parity md5 55ddc4b1.
-Next unit: the appendices (A case register, B methodology, C open
-questions), the book's final unit, with the stale appendix scope cells
-corrected at authoring.**
+**The book's units are done: Chapters 1-23 are complete and all reviewed,
+and the appendices are AUTHORED (session 50). The appendices
+(`manuscript/appendices.md`) compress the whole corpus: A the case
+register (C01-C66, T01-T30, F01-F12, one row each), B the evidence ladder
+and the gathering method (FP/VP/PR/SR, the six gather rounds, the survey's
+reading rules), C the deferrals D1-D8, the watch-list W1-W5 and the
+survey's open questions. The plan's stale appendix scope cells were
+flagged and corrected; battery all in-sandbox (121/121 IDs, family and
+evidence cells register-exact, every gist figure traced, census green);
+appendix parity md5 47664ddb.
+Next unit: Phase 3 review of the appendices, then the book's close-out
+protocol.**
 The R6 fold-in of SURVEY dossiers proceeds at authoring time
 (Ch. 1's C56/C61 done as dossiers 22a/22b). This repo remains self-sufficient
 for a cold resume from GitHub alone.
