@@ -14,18 +14,23 @@ The corpus covers ten database families: 66 documented cases (C01–C66), 30
 documented inter-family transitions (T01–T30), and 12 failure post-mortems
 (F01–F12), with multiple compared cases per topic.
 
-## Status (updated 2026-12-03, session 51)
+## Status (updated 2026-12-03, session 52)
 
-**The book is review-complete: Chapters 1-23 and the appendices are all
-authored AND adversarially reviewed (appendices REVIEWED session 51 with 2
-findings fixed: D7's item restored the STATE scope word "production", and
-§1's compression rule now names the corpus row actually checked, register
-for cases/transitions/failures, survey ledger for deferrals/watch-lists).
-Fresh engine with must-fail self-tests (all caught): 121/121 IDs, family
-and evidence cells register-exact, every gist figure traced, census green;
-appendix parity md5 45630177.
-Next unit: the book's close-out protocol (manuscript-tree census, errata
-ledger re-confirmed, charter fence restated).**
+**THE BOOK IS COMPLETE (close-out protocol run, session 52). The Storage
+Decisions Atlas: 23 chapters in four parts (ten families, the transitions,
+the failures, the synthesis) plus three appendices (the case register, the
+methodology and evidence ladder, the open questions), built from a corpus
+of 66 cases, 30 documented transitions and 12 failures, every unit
+authored and adversarially reviewed. The close-out census verified the
+session log (authoring + review pair per unit, all DONE), the manuscript
+tree (26 files, canvas parity rebuilt 24/24 from the repo masters), the
+standing-errata ledger (re-confirmed without folding) and the charter
+fence (scope as approved at the session-1 gate; register-first evidence;
+the deferral ledger D1-D8 and the watch-list W1-W5 mark what the book does
+not know). The one recorded open item is the front matter, still its
+bootstrap draft (v0).
+Next: the book stands complete; any further work is reader-driven
+revision via the expansion-pass protocol.**
 The R6 fold-in of SURVEY dossiers proceeds at authoring time
 (Ch. 1's C56/C61 done as dossiers 22a/22b). This repo remains self-sufficient
 for a cold resume from GitHub alone.
