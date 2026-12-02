@@ -39,3 +39,11 @@
 - Change: Statistical measurement, then strategy: prefer memory-safe languages for new code, and memory-safety tooling for existing C/C++.
 - Measured result: ~70% of CVEs MSRC patched in a sampled period were memory safety issues.
 - Transferable rule: This number is the baseline argument for the whole "safe rewrite vs harden C" decision; see DG-03.
+
+## C-06: OSS-Fuzz: continuous fuzzing as infrastructure
+- Source: [OSS-Fuzz documentation](https://google.github.io/oss-fuzz/) (primary); news: [Google's AI-powered OSS-Fuzz tool finds 26 vulnerabilities in open-source projects](https://thehackernews.com/2024/11/googles-ai-powered-oss-fuzz-tool-finds.html) (secondary)
+- Context: Google's continuous fuzzing service for critical open source (curl, OpenSSL, SQLite among its targets).
+- Problem: Memory-safety bugs in widely deployed C/C++ code (see C-01, C-04).
+- Change: Coverage-guided fuzzing with sanitizer builds run continuously for hundreds of projects; AI-assisted bug triage added later.
+- Measured result: Thousands of bugs found across hundreds of projects over the program's life; a single late-2024 AI run reported 26 new vulnerabilities (figures in the linked sources).
+- Transferable rule: Fuzzing finds the bug classes humans miss; wire it into CI as permanent infrastructure, not as a one-off audit.

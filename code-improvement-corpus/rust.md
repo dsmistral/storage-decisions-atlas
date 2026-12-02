@@ -47,3 +47,27 @@
 - Change: Rewrote the module in Rust against the NGINX C API.
 - Measured result: Safer, more maintainable module at the same performance envelope; see the post.
 - Transferable rule: Module-level rewrites (not whole-system) are a cheap, low-risk way to eat memory-safety risk incrementally.
+
+## RS-07: Fish shell 4.0: the C++ to Rust port
+- Source: [Fish 4.0: The Fish Of Theseus](https://fishshell.com/blog/rustport/) (primary)
+- Context: fish, a widely used interactive shell, ported from C++ to Rust and shipped as 4.0.
+- Problem: Long-term maintainability and memory safety of a large C++ codebase.
+- Change: Incremental component-by-component port (the Theseus-ship approach) with no user-facing feature freeze; released as Rust 4.0.
+- Measured result: Shipped; the post documents the porting strategy and outcome.
+- Transferable rule: Even a mature, user-facing interactive program can be ported incrementally without stopping development; big-bang is a choice, not a requirement.
+
+## RS-08: Rust in Windows drivers
+- Source: [Towards Rust in Windows Drivers, Microsoft Community Hub](https://techcommunity.microsoft.com/blog/windowsdriverdev/towards-rust-in-windows-drivers/4449718) (primary)
+- Context: Microsoft's Windows driver ecosystem, kernel-adjacent C code.
+- Problem: Memory safety in kernel-adjacent code (see C-05).
+- Change: Tooling and APIs enabling Windows drivers to be written in Rust.
+- Measured result: Program stage; see the post.
+- Transferable rule: Even ABI-frozen, conservative ecosystems can admit a safe language incrementally when the tooling respects the boundary.
+
+## RS-09: Rust in the Linux kernel
+- Source: [The state of the kernel Rust experiment, LWN](https://lwn.net/Articles/1050174/) (primary); [rust: conclude the Rust experiment, LWN](https://lwn.net/Articles/1050308/) (primary)
+- Context: The Linux kernel, the most conservative large C codebase in production.
+- Problem: Memory safety at kernel level.
+- Change: Rust support merged into mainline (6.1, 2022) and later formally moved out of experimental status.
+- Measured result: Rust is officially a non-experimental part of the kernel; see the LWN articles.
+- Transferable rule: When the most conservative systems project on earth adopts a safe language incrementally, incumbency is not a permanent defense for C; plan migrations as coexistence.

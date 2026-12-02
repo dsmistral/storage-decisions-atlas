@@ -20,14 +20,14 @@ Source types: engineering blogs, conference talks, official release notes, post-
 | File | Contents |
 | --- | --- |
 | LEDGER.md | Index of all case IDs with one-line summaries |
-| python.md | PY-01 .. PY-06 |
-| c.md | C-01 .. C-05 |
-| cpp.md | CPP-01 .. CPP-05 |
-| javascript.md | JS-01 .. JS-03 |
-| html-css.md | WEB-01 .. WEB-09 |
-| java.md | JV-01 .. JV-04 |
-| rust.md | RS-01 .. RS-06 |
-| decision-guides.md | DG-01 .. DG-06, cross-cutting "which way and when" material |
+| python.md | PY-01 .. PY-09 |
+| c.md | C-01 .. C-06 |
+| cpp.md | CPP-01 .. CPP-07 |
+| javascript.md | JS-01 .. JS-06 (JS-04/05 are TypeScript cases) |
+| html-css.md | WEB-01 .. WEB-11 |
+| java.md | JV-01 .. JV-05 |
+| rust.md | RS-01 .. RS-09 |
+| decision-guides.md | DG-01 .. DG-08, cross-cutting "which way and when" material |
 
 ## Entry format
 
@@ -44,4 +44,4 @@ Source types: engineering blogs, conference talks, official release notes, post-
 
 ## Status
 
-Seed set gathered 2026-12-02 (about 40 cases). The goal is exhaustiveness; the ledger tracks what exists and what to hunt for next (see the "To hunt" section in LEDGER.md).
+Seed set gathered 2026-12-02 (~40 cases); second sweep the same day brought the total past 50. The goal is exhaustiveness; the ledger tracks what exists and what to hunt for next (see the "To hunt" section in LEDGER.md).

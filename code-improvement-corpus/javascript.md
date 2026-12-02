@@ -23,3 +23,27 @@
 - Change: Render only visible rows plus a window, with stable scroll geometry.
 - Measured result: Technique-level; the article analyzes the rendering-cost model.
 - Transferable rule: DOM node count, not JS speed, is usually the binding constraint in heavy UIs; virtualization is the standard fix.
+
+## JS-04: TypeScript at Slack
+- Source: [TypeScript at Slack](https://slack.engineering/typescript-at-slack/) (primary)
+- Context: Slack's desktop app codebase.
+- Problem: A large JavaScript codebase made refactoring risky and bugs hard to catch before release.
+- Change: Adopted TypeScript for new code with a path for existing code, plus shared conventions and tooling.
+- Measured result: Qualitative reliability and maintainability gains; details in the post.
+- Transferable rule: Gradual typing is to JS what mypy was to Dropbox (PY-05); the payoff grows with codebase size and team turnover.
+
+## JS-05: Airbnb ts-migrate: tooling the migration itself
+- Source: [ts-migrate: A Tool for Migrating to TypeScript at Scale](https://medium.com/airbnb-engineering/ts-migrate-a-tool-for-migrating-to-typescript-at-scale-cd23bfeb5cc) (primary)
+- Context: Airbnb's large frontend JavaScript estate.
+- Problem: Hand-migrating a huge JS codebase to TypeScript was impractical file by file.
+- Change: Built codemod tooling (ts-migrate) that converts projects wholesale in progressively stricter phases.
+- Measured result: Large-scale TS adoption achieved with the tool; details in the post.
+- Transferable rule: At scale, write the migration tool, not the migration; codemods turn a years-long project into weeks.
+
+## JS-06: Bundle size: 1.83 MB to 165 KB
+- Source: [How we cut our JS bundle from 1.83 MB to 165 KB, and what actually moved the needle](https://medium.com/@pratyushkumarchakra/how-we-cut-our-js-bundle-from-1-83-mb-to-165-kb-and-what-actually-moved-the-needle-cbbe49078745) (secondary)
+- Context: Production web application.
+- Problem: Bloated JavaScript bundle slowed loading.
+- Change: Code-splitting, dependency audit, tree-shaking, replacing heavy libraries.
+- Measured result: 1.83 MB to 165 KB (about a 91% reduction, per the write-up).
+- Transferable rule: Bundle-size work is dependency-first: the biggest wins are removing or replacing libraries, not build-flag tuning.

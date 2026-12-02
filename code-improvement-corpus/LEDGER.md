@@ -47,13 +47,31 @@
 | DG-05 | cross | decision | Architecture: Prime Video serverless-to-monolith ~90% cost cut | primary |
 | DG-06 | cross | method | Measure first: the profiler toolchain per language | mixed |
 
+| PY-07 | Python | migration | Instagram migrated fully to Python 3 with tooling | primary |
+| PY-08 | Python | method | Instagram ran efficiency as a named measurement-driven program | primary |
+| PY-09 | Python | performance | asyncio rewrite for IO-bound crawler, ~15x | secondary |
+| C-06 | C | security/process | OSS-Fuzz: continuous fuzzing found thousands of bugs | primary |
+| CPP-06 | C++ | performance | Data-oriented design: cache locality beats OOP (Acton, CppCon 2014) | primary talk |
+| CPP-07 | C++ | performance | Freeze Dried Tabs: Chrome Android startup via pre-serialized state | primary |
+| JS-04 | TypeScript | reliability | TypeScript adoption at Slack | primary |
+| JS-05 | TypeScript | migration | Airbnb ts-migrate: codemod-driven TS migration at scale | primary |
+| JS-06 | JavaScript | performance | JS bundle cut 1.83 MB to 165 KB, dependency-first | secondary |
+| WEB-10 | HTML/CSS | performance/data | Image formats measured cross-browser (arXiv): WebP/AVIF savings | primary paper |
+| WEB-11 | method | performance | Snapcraft: timing instrumentation solved Chromium snap startup | primary |
+| JV-05 | Java | performance | Virtual threads after JDK 24: pinning limitation removed | primary |
+| RS-07 | Rust | migration | Fish 4.0: incremental C++ to Rust port shipped | primary |
+| RS-08 | Rust | security | Rust in Windows drivers | primary |
+| RS-09 | Rust | security/migration | Rust out of experimental status in the Linux kernel | primary |
+| DG-07 | cross | decision | Strangler fig: incremental migration behind a facade | primary |
+| DG-08 | cross | decision | Data layout beats object design | mixed |
+
 ## To hunt (next sessions)
 
-- Python: Instagram's move to Python 3; profiler-at-scale posts (py-spy); asyncio rewrite cases.
-- C: bounded `memcpy`/`strlcpy` adoption; fuzzing-found CVE case studies (OSS-Fuzz).
-- C++: Chromium media/startup optimization posts; game engine optimization talks (CppCon).
-- JS/TS: TypeScript migration case studies (Airbnb, Slack); bundle-size reduction case studies.
-- HTML/CSS: CLS case studies beyond Telegraph; image format (AVIF/WebP) adoption numbers.
-- Java: low-latency trading GC case studies; Loom follow-ups after JDK 24.
-- Rust: Microsoft Windows kernel Rust rewrites; Fish shell C++ to Rust migration.
-- Cross: "cost per request" engineering posts; big-bang vs strangler migration patterns.
+- HTML/CSS: INP/CLS case studies beyond Telegraph; video/media optimization (Netflix encoding).
+- Java: first-party low-latency trading GC case studies.
+- Cross: "cost per request" engineering posts; big-bang vs strangler outcomes compared on real projects.
+- C: bounded string API adoption data; updated MSRC/Chromium mitigation statistics.
+- C++: allocator case studies (jemalloc/mimalloc adoptions); PGO case studies beyond Chromium.
+- Python: py-spy adoption stories at scale; thread-to-asyncio migrations with measured numbers.
+- JS: React Compiler / partial-hydration measurements on real sites.
+- Rust: tokio-vs-sync rewrites; embedded (no_std) case studies.

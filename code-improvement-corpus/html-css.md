@@ -71,3 +71,19 @@
 - Change: PWA rebuild with performance budgets, code-splitting, image optimization, and server-side rendering.
 - Measured result: Reported increases in engagement and ad revenue (figures in the post).
 - Transferable rule: Sometimes the biggest "optimization" is a rebuild of the front-end architecture against a performance budget, with business metrics tracked from day one.
+
+## WEB-10: Modern image formats measured across browsers
+- Source: [Web Image Formats: Assessment of Their Real-World Usage and Performance across Popular Web Browsers (arXiv:2310.00788)](https://ar5iv.labs.arxiv.org/html/2310.00788) (primary paper)
+- Context: Empirical cross-browser study of JPEG, WebP, AVIF and related formats on real-world image distributions.
+- Problem: Which image format actually saves bytes at acceptable quality, per browser.
+- Change: Systematic measurement rather than vendor claims.
+- Measured result: WebP/AVIF give substantial byte savings versus JPEG at comparable quality; exact percentages per format and browser are in the paper.
+- Transferable rule: Image format choice is the largest single bandwidth lever on image-heavy pages; measure at your own quality targets.
+
+## WEB-11: The Hunt for Rogue Time (startup debugging method)
+- Source: [The Hunt for Rogue Time: How we investigated and solved the Chromium snap slow startup problem, Snapcraft](https://snapcraft.io/blog/the-hunt-for-rogue-time-how-we-investigated-and-solved-the-chromium-snap-slow-startup-problem) (primary)
+- Context: Chromium packaged as a snap; users reported slow startup.
+- Problem: A startup regression with no obvious cause across packaging layers.
+- Change: Systematic timing instrumentation layer by layer until the offending work was found and fixed.
+- Measured result: Cause identified and fixed; see the post for the method.
+- Transferable rule: Performance debugging is archaeology with timestamps: instrument before theorizing, and bisect the timeline, not the codebase.

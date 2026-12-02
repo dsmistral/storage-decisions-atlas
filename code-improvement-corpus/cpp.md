@@ -39,3 +39,19 @@
 - Change: A stack of design decisions: connection reuse, the move from pipelining to multiplexing, prioritization, preconnect, and how the stack schedules requests.
 - Measured result: The chapter explains each mechanism's measured motivation (for example, why multiplexing beat pipelining).
 - Transferable rule: For networked apps, the biggest wins come from protocol and architecture (fewer round trips, prioritization), not micro-optimizations; read this to see how a stack reasons about latency budgets.
+
+## CPP-06: Data-oriented design (Mike Acton, CppCon 2014)
+- Source: [CppCon 2014: Data-Oriented Design and C++, Mike Acton](https://isocpp.org/blog/2015/01/cppcon-2014-data-oriented-design-and-c-mike-acton) (primary talk)
+- Context: Insomniac Games; console/game software where every cycle counts.
+- Problem: OOP-style abstractions (pointer-chasing, virtual dispatch, scattered allocations) destroy cache locality; cache misses dominate runtime.
+- Change: Organize code around data transformations and memory layout (arrays of hot data, batch processing), not object hierarchies.
+- Measured result: Talk-level doctrine backed by concrete hardware numbers (cache-miss costs) in the slides.
+- Transferable rule: In performance-critical C++, memory layout and access patterns beat class design; reason in cache misses, not operations.
+
+## CPP-07: Chrome on Android: Freeze Dried Tabs
+- Source: [Chromium Blog: Speeding up Chrome on Android Startup with Freeze Dried Tabs](https://blog.chromium.org/2022/09/speeding-up-chrome-on-android-startup.html) (primary)
+- Context: Chrome for Android startup path.
+- Problem: Restoring tabs required heavy deserialization and bootstrap work on the startup critical path.
+- Change: Pre-serialize tab state ("freeze dry") and rebuild the UI first from a lightweight representation, deferring the rest.
+- Measured result: Faster startup on Android; figures in the post.
+- Transferable rule: Startup optimization usually means removing work from the critical path (defer, pre-serialize, presume), not making the remaining work faster.

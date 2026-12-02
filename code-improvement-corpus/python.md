@@ -49,3 +49,27 @@
 - Change: Understanding the interpreter's object model and reworking the shared-data strategy.
 - Measured result: See post; the value is the diagnostic method as much as the fix.
 - Transferable rule: Efficiency work in Python often means understanding the interpreter's object model (refcounts, GC, freelists), because runtime internals decide your memory behavior.
+
+## PY-07: Instagram's move to Python 3
+- Source: [Python3 posts, Instagram Engineering](https://instagram-engineering.com/tagged/python3) (primary); write-up: [Instagram Makes a Smooth Move to Python 3, The New Stack](https://thenewstack.io/instagram-makes-smooth-move-python-3/) (secondary)
+- Context: Instagram's entire production Django codebase on Python 2.7 (same estate as PY-01).
+- Problem: Stuck on a dead runtime; every future interpreter improvement (including PY-03's 10-60%) unreachable.
+- Change: A deliberate migration program with tooling and a compatibility strategy, completed to 100% production coverage.
+- Measured result: Full production migration completed; the Instagram series documents the method.
+- Transferable rule: A runtime migration at huge scale is feasible when you build tooling and make the old/new boundary explicit; it unlocks all later runtime wins.
+
+## PY-08: Web Service Efficiency at Instagram with Python
+- Source: [Web Service Efficiency at Instagram with Python](https://instagram-engineering.com/web-service-efficiency-at-instagram-with-python-4976d078e366) (primary)
+- Context: Instagram's Django monolith.
+- Problem: Efficiency (CPU and memory) at Instagram scale.
+- Change: A named efficiency program: profiling-driven projects over the runtime, GC, and service code rather than one-off fixes.
+- Measured result: See post for the program and its reported gains.
+- Transferable rule: Treat efficiency as an ongoing program with named projects and measurements, not a list of tricks.
+
+## PY-09: asyncio rewrite for IO-bound work
+- Source: [I Rewrote Our Crawler with asyncio and Got a 15x Performance Boost](https://dev.to/_eb7f2a654e97a60ae9f96e/i-rewrote-our-crawler-with-asyncio-and-got-a-15x-performance-boost-199j) (secondary)
+- Context: An IO-bound crawler/scraper workload in Python.
+- Problem: Thread-based blocking IO wasted most wall-clock time waiting.
+- Change: Rewrote the IO layer on asyncio (concurrent non-blocking IO instead of thread pools).
+- Measured result: ~15x throughput improvement reported for this workload class.
+- Transferable rule: For IO-bound Python, the concurrency model (async vs threads vs processes) is a bigger lever than code micro-optimization; match the model to the bottleneck.

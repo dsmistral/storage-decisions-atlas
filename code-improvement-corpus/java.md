@@ -31,3 +31,11 @@
 - Change: async-profiler + perf + flame graphs to find actual hot spots (often surprising: serialization, logging, lock convoys).
 - Measured result: Case-level; the recurring finding is that the guessed bottleneck is not the real one.
 - Transferable rule: The method (sampling profiler, flame graphs) is itself the improvement; adopt it before optimizing anything.
+
+## JV-05: Virtual threads after JDK 24
+- Source: [Virtual Threads after JDK 24: What Changed for Production Java, InfoQ](https://www.infoq.com/articles/virtual-threads-after-jdk24/) (primary)
+- Context: Evolution of Project Loom beyond Netflix's adoption (JV-02).
+- Problem: Early virtual threads pinned when calling `synchronized` blocks, capping the win.
+- Change: JDK 24 removed the `synchronized` pinning limitation; the article surveys what this changes for production adoption.
+- Measured result: See article for the production implications and remaining caveats.
+- Transferable rule: Platform evolution invalidates earlier optimization decisions; re-measure after every runtime upgrade (ties to DG-04).

@@ -47,3 +47,13 @@ The single recurring method in every case above.
 - Rust: perf and flame graphs, allocation counters, heap profilers (RS-02).
 - Web: Core Web Vitals field data as the source of truth; lab tools only for debugging (WEB-01, WEB-02, WEB-04).
 Rule: every optimization claim in this corpus comes with a number produced by one of these tools. A proposed improvement without a before/after number is a hypothesis, not a case.
+
+## DG-07: The strangler fig pattern for migrations
+- Source: [StranglerFigApplication, Martin Fowler](https://martinfowler.com/bliki/StranglerFigApplication.html) (primary); [Embracing the Strangler Fig pattern for legacy modernization, Thoughtworks](https://www.thoughtworks.com/en-us/insights/articles/embracing-strangler-fig-pattern-legacy-modernization-part-one) (primary)
+- The pattern behind RS-05, RS-06, RS-07, JS-04, JS-05, PY-07: interpose a facade in front of the old system, migrate capability by capability behind it, then delete the old code.
+- Transferable rule: Migrations succeed as capability-by-capability strangling with an interposition layer; a big-bang rewrite is the riskiest option on every axis (schedule, correctness, rollback).
+
+## DG-08: Data layout beats object design
+- Source cases: CPP-06, CPP-03, CPP-04, RS-02.
+- Across game engines, server C++, and planet-scale caches, the recurring win is reorganizing data for cache locality and per-element overhead, not rewriting logic.
+- Transferable rule: Before rewriting code, redesign the data. Ask: how big is one element, where does it live, and how many cache lines does the hot loop touch? (RS-02's 100 TB came from exactly this question.)
