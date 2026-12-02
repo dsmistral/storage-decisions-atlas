@@ -85,8 +85,8 @@ ran into a Postgres 9.2 bug" and the post's own correction is "The bug we ran
 into only affected certain releases of Postgres 9.2 and has been fixed for a
 long time now." The scope note is where the failure lives: the analysis is
 "primarily based on our experience with the somewhat old Postgres 9.2 release
-series", followed by the generalization that aged badly, and this session's
-fetch shows it was a double generalization: "To our knowledge, the internal
+series", followed by the generalization that aged badly, and the sentence,
+quoted whole, is a double generalization: "To our knowledge, the internal
 architecture that we discuss in this article has not changed significantly in
 newer Postgres releases, and the basic design of the on-disk representation in
 9.2 hasn't changed significantly since at least the Postgres 8.3 release (now
@@ -133,11 +133,11 @@ bummed me out, but it wasn't a deal-breaker." Aggregates: "Another core feature
 that I was promised was continuous aggregates", and the workload verdict,
 "My configured continuous-aggregate refresh path did not suit backtests that
 generated historical data in bulk and needed results immediately." The live
-page carries the author's own scoping note beside that verdict, "This is an
-implementation and workload result, not a prohibition on aggregates for every
-backtesting system", a post-publication edit this session's fetch shows and the
-register's summary does not need; it strengthens exactly the honesty the survey
-praises. The exit and the lesson are the author's: "Two weeks into the trial, I
+page carries the author's own scoping note in the same paragraph as that
+verdict, "This is an implementation and workload result, not a prohibition on
+aggregates for every backtesting system", a caveat the register's summary does
+not include; it strengthens exactly the honesty the survey praises. The exit
+and the lesson are the author's: "Two weeks into the trial, I
 returned to MongoDB and avoided the planned $590 monthly separate Timescale
 instance", then, "A shiny tool isn't necessarily better at the job, but it can
 easily be more expensive. TimescaleDB has so much documentation and praise
@@ -305,7 +305,7 @@ register's adversarial record look like? (Answer: F11, wrong communication. The
 register's pattern is visible in its own row: the mechanics claims dated to the
 era, the conflation named, the industry lesson recorded as the damage. The
 control is the same-direction move published plainly about skill, Yelp's T23,
-which the register files as a repair, not a failure. The wrong response is to
+whose register row says "the honest mirror of T11/F11". The wrong response is to
 refight the engine choice; the right one is to date-stamp the mechanics and
 separate the decision's justification from its outcome.)
 
