@@ -12,12 +12,13 @@ not answer: the deferrals, the watch-lists, and the open questions the
 survey recorded at gather time.
 
 Two rules govern the compression. First, the gist cells compress the
-register's key-facts cells and add nothing: every figure in an appendix row
-was checked, in the authoring session, against the register row it
-compresses. Second, the appendix carries no URLs. The register's
-gather-time URLs are never reconstructed (Appendix B states the rule), so
-the appendix points to `corpus/REGISTER.md` for them rather than risking a
-mistyped copy.
+corpus cells they summarize (the register for cases, transitions and
+failures; the survey ledger for deferrals and watch-lists) and add
+nothing: every figure in an appendix row was checked, in the authoring
+session, against the corpus row it compresses. Second, the appendix
+carries no URLs. The register's gather-time URLs are never reconstructed
+(Appendix B states the rule), so the appendix points to
+`corpus/REGISTER.md` for them rather than risking a mistyped copy.
 
 ## 2. Appendix A: the case register
 
@@ -217,7 +218,7 @@ blindly: check the ledger first.
 | D4 | Coinbase time-series case | Searched, miss; nothing registerable found |
 | D5 | Foursquare venue-db Mongo→Postgres claim | Only weakly sourced; the PG→Mongo direction is the sourced one |
 | D6 | First-party production graph case beyond ICIJ, Zurich, ShopBot | Only vendor and marketing material found; graph companies rarely blog first-party |
-| D7 | First-party document-family case beyond Stripe and LinkedIn | Only how-to content and forum threads; eBay remains the strongest (VP) |
+| D7 | First-party document-family production case beyond Stripe and LinkedIn | Only how-to content and forum threads; eBay remains the strongest (VP) |
 | D8 | Razorpay / Swiggy database migrations | No genuine engineering write-ups found; neither company may be cited as a storage-decisions case without a first-party account |
 
 The watch-list records open questions worth re-checking when the market
