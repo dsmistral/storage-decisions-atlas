@@ -111,3 +111,11 @@
 - Change: Prefer Rust for performance-sensitive infrastructure; measured the energy/carbon/cost effects.
 - Measured result: The post reports power-consumption and cost implications of moving workloads to Rust; figures in the post.
 - Transferable rule: Language choice is an energy and cost decision, not just an engineering-preference decision; the same efficiency that cuts CPU also cuts power and carbon (ties to DG-09).
+
+## RS-15: Embedded Rust in production: experience reports
+- Source: [Embedded Rust in Production 2025, OneVariable (James Munns)](https://onevariable.com/blog/embedded-rust-production/) (primary); [Embedded Rust in Production ..?, Pascal Lohr](https://blog.lohr.dev/embedded-rust) (primary)
+- Context: Practitioner surveys and first-person reports of running Rust (`no_std` and full std) on microcontroller firmware in shipping products.
+- Problem: Firmware is traditionally C/C++ with weak safety guarantees and hard-to-test concurrency.
+- Change: Teams adopted Rust with embedded-hal, RTIC/Embassy async frameworks, and careful `no_std` trade-offs.
+- Measured result: Experience-level: both reports describe what worked, what tooling still lacks, and where Rust beats C in practice on small hardware.
+- Transferable rule: The safe-language migration wave now reaches bare-metal; the deciding factors are ecosystem maturity (HALs, RTIC/Embassy) and CI-hardware testing, not language risk.

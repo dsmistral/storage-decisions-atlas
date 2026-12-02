@@ -79,3 +79,11 @@
 - Change: Rewrite hot kernels with SIMD intrinsics (SSE/AVX) or let the compiler auto-vectorize with data laid out for it.
 - Measured result: Multi-x speedups on the selected kernels (figures in the posts); Lemire's case study shows SIMD can beat adding cores for the same workload.
 - Transferable rule: Before buying more cores, check whether the hot kernel is data-parallel: a SIMD rewrite (or vectorization-friendly data layout, cf. DG-08) can outperform horizontal scaling for the same cost.
+
+## CPP-11: Optimizing auto-vectorized code
+- Source: [A case in optimizing auto-vectorized code, Oliora blog](https://oliora.github.io/2023/08/07/Optimizing-auto-vectorized-code.html) (primary)
+- Context: A single hot function in C++ where the compiler's auto-vectorizer was defeated by code shape.
+- Problem: Small source-level details (aliasing, data layout, branch structure) silently prevent vectorization, leaving large speedups unclaimed.
+- Change: Restructure the function so the compiler can vectorize: restrict aliasing assumptions, adjust loops and layouts, verify with vectorizer reports.
+- Measured result: Substantial speedup of the function from source-level changes alone (figures in the post).
+- Transferable rule: Auto-vectorization is a contract between data layout and code shape; read the vectorizer's report before writing intrinsics (pairs with CPP-10 and DG-08).

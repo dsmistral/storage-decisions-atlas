@@ -135,3 +135,19 @@
 - Change: Made the site bfcache-compatible (no uncacheable response headers, no unload handlers breaking it, tests for the cache).
 - Measured result: 9% more mobile revenue from the back/forward flow (per the study).
 - Transferable rule: Navigation-type optimizations (bfcache) are among the cheapest wins in the platform because the browser does the work; audit for unload handlers and cache-hostile headers.
+
+## WEB-18: Layout shifts caused by web fonts, measured and fixed
+- Source: [Fixing layout shifts caused by web fonts, Vincent Bernat](https://vincent.bernat.ch/en/blog/2024-cls-webfonts) (primary)
+- Context: A personal/site-scale investigation of font-induced CLS with instrumented measurement.
+- Problem: Web fonts swap in late and shift text layout; the default fallback metrics rarely match the web font.
+- Change: Combine `font-display` options with metric overrides (`size-adjust`, `ascent-override`, etc.) and measure the actual shift per strategy.
+- Measured result: Demonstrates which combination eliminates font-induced layout shift; figures and method in the post.
+- Transferable rule: Font CLS is fixable deterministically with fallback-metric overrides; measure the shift per strategy instead of guessing (fills the font-loading gap in WEB-05).
+
+## WEB-19: Next.js TTFB: 800 ms to under 100 ms
+- Source: [The Ultimate Guide to improving Next.js TTFB slowness: from 800ms to under 100ms, Catch Metrics](http://www.catchmetrics.io/blog/the-ultimate-guide-to-improving-nextjs-ttfb-slowness-from-800ms-to-less100ms) (secondary)
+- Context: A production Next.js site with slow server responses.
+- Problem: TTFB around 800 ms blocked every downstream metric (LCP in particular).
+- Change: Server-side work reduction: rendering strategy changes, caching layers, and data-fetching fixes.
+- Measured result: TTFB reduced from ~800 ms to under 100 ms (per the write-up).
+- Transferable rule: TTFB is the gate metric for every LCP win; fix server work first, because client-side optimization cannot compensate for a slow first byte.

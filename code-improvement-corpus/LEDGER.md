@@ -92,13 +92,20 @@
 | CPP-10 | C++ | performance | SIMD intrinsics: multi-x kernel speedups | primary |
 | DG-10 | cross | decision | Why big-bang rewrites fail; incremental alternatives | secondary |
 
+| WEB-18 | HTML/CSS | performance | Web-font layout shift measured and fixed (metric overrides) | primary |
+| WEB-19 | HTML/CSS | performance | Next.js TTFB from ~800ms to <100ms | secondary |
+| JS-10 | JavaScript | architecture | Shopify Hydrogen: high-performance storefront building blocks | primary |
+| RS-15 | Rust | migration/embedded | Embedded Rust in production: practitioner reports | primary |
+| CPP-11 | C++ | performance | Restructuring code so auto-vectorization engages | primary |
+| DG-11 | cross | method | Continuous performance tracking (rustc-perf as the model) | primary |
+
 ## To hunt (next sessions)
 
-- HTML/CSS: first-party font-loading numbers (still open); INP/CLS cases in frameworks (Next.js/Nuxt).
-- Python: py-spy-at-scale first-party stories (still open); multiprocessing-to-asyncio measured migrations.
+- Python: py-spy-at-scale first-party stories (still open); measured multiprocessing-to-asyncio migrations.
 - JS: real-site Astro islands numbers (still open); signals adoption case studies from major apps.
 - Java: virtual threads adoption follow-ups after JDK 24 (still open).
-- C: strscpy-style API-retirement programs beyond Linux; MSVC/Clang mitigation adoption data.
-- C++: game-engine frame-time case studies with measured numbers (still open); auto-vectorization adoption.
-- Rust: first-party no_std/embedded production reports (still open); more Go-to-Rust GC-pressure stories.
-- Cross: "cost per request" engineering posts (still open); performance-regression CI programs (e.g., automatic benchmarking at scale).
+- Cross: "cost per request" first-party posts (still open); database-index real cases (e.g., "we added an index and cut p99 100x").
+- C: API-retirement programs beyond Linux (e.g., OpenSSL 3 refactor stories).
+- C++: game-engine frame-time case studies with measured numbers (still open).
+- Rust: more Go-to-Rust GC-pressure stories (Beyond Discord/InfluxDB); AWS/Cloudflare deeper dives.
+- Web: AVIF/WebP first-party adoption posts (per-title image pipelines); edge-rendering numbers.

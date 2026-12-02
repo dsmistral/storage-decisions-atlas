@@ -71,3 +71,11 @@
 - Change: Fine-grained reactive graphs that update only the affected DOM nodes, plus compiler assistance.
 - Measured result: The paper and benchmarks show lower update cost and better scaling with tree size for signal-based models; figures in each.
 - Transferable rule: Choose reactivity granularity by change-size, not framework habit: when UI updates are frequent and localized, fine-grained signals avoid the VDOM tax (pairs with JS-07's compiler-based memoization).
+
+## JS-10: Shopify: building blocks of high-performance Hydrogen storefronts
+- Source: [Building Blocks of High Performance Hydrogen-powered Storefronts, Shopify Engineering](https://shopify.engineering/high-performance-hydrogen-powered-storefronts) (primary)
+- Context: Shopify's React-based Hydrogen stack for commerce storefronts.
+- Problem: Storefront performance directly moves conversion; React storefronts ship a lot of JavaScript by default.
+- Change: First-party architecture guidance and implementation: streaming SSR, aggressive caching, preloading, and careful client hydration budgets.
+- Measured result: The post documents the techniques and their performance rationale on real storefronts.
+- Transferable rule: For commerce, treat each rendering decision (stream, cache, preload, hydrate) as a measured lever; the platform team's defaults become every merchant's ceiling or floor.
