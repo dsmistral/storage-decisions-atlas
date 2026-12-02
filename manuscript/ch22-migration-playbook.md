@@ -16,7 +16,7 @@ per-shop moves, and Dropbox's bidirectional S3↔Magic Pocket replication are
 the same playbook in five dialects."
 
 The book has been circling this method since Part I. Chapter 11 introduced
-P19 as a reading lens and P20 as its guard rail. Chapter 13 read GitHub,
+P19 and P20 as the matrix's two reading lenses. Chapter 13 read GitHub,
 Shopify and Notion running vertical-first steps of it. Chapter 15 read the
 engine swaps as its lowest-blast-radius instances. Chapter 16 read the
 returns as the playbook run in reverse. Part III read what happens when steps
@@ -43,9 +43,11 @@ press, SR = survey/register summary).
 | Rollback kept warm | the old path stays live and reversible until the new one has survived real traffic | C39 Dropbox (FP), C41 Facebook (survey dossier 18), T13/F09 NexusTrade (register) |
 
 Three readings of the table. First, no stage has only one face: the playbook
-is a corpus-wide pattern, not one team's habit. Second, the faces span four
-database families and three migration directions; the method is not
-relational-specific. Third, every face that sits in a failure chapter
+is a corpus-wide pattern, not one team's habit. Second, the faces are not
+one family: the register rows behind them run from relational in-place moves
+(C04, C54, C55, T23, C41) through wide-column (T07), distributed SQL (T03),
+document and key-value returns (T19, T27) to object storage (C39, T12); the
+method is not relational-specific. Third, every face that sits in a failure chapter
 (F09/T13) is there because the playbook's last stage was the one that
 mattered: NexusTrade's two-week round trip is a success story about the warm
 rollback, told by a chapter about a wrong choice.
@@ -117,7 +119,7 @@ now: "for the initial migration out of S3 to Magic Pocket, we built the
 ability to move data back and forth". Facebook's UDB staged its rollback at
 the storage layer, per the survey's dossier 18: the swap kept "schema,
 replication, tooling and application stack unchanged", with InnoDB rollback
-replicas named by ANALYSIS's P20 cell. And NexusTrade is the stage's
+replicas named in the P-index's P20 faces cell. And NexusTrade is the stage's
 cautionary proof: the register's T13 row and the P-index's P20 faces both
 record that the two-week round trip "survived only because the old path was
 intact". The warm rollback is not paranoia. It is the difference between a
@@ -163,7 +165,7 @@ corpus contains no controlled trial of skipping steps, only the failures.
 **P19, the migration playbook.** The P-index states the rule: "dual writes →
 backfill → shadow reads with diffing → incremental cutover per tenant/shard →
 rollback kept warm", with fails-when "Any step skipped", "especially the
-diff/verification tooling" (the rule's dash splits the two fragments), and
+diff/verification tooling" (the fails-when's dash splits the two fragments), and
 the survey's own phrase for what dies there, 'where migrations die'. The
 registered faces: C01, C41, T07, C04. ANALYSIS's P19 row names the same faces
 with their mechanisms: "C01/Slack (double-writes + read-diffing, 3 years),
@@ -199,10 +201,12 @@ the map's columns governing. The plan's idea cell matches the survey's
 decision rule at line 554, and its inputs cell, "P19, P20 firings", is what
 §2 and §5 read. One sourcing note: the register's T03 row records DoorDash's
 cutover as three attempts with a final lossless cut, verified live in
-session 30; this session's fetch of the Cockroach Labs page that carried the
-"lossless reversion" wording returned a 142-character stub, so the word
-"lossless" is carried here at register level, and the DoorDash post's own
-milestones carry the mechanics. Forward pins: Chapter 23 turns the corpus's
+session 30; the authoring session's fetch of the Cockroach Labs page that
+carried the "lossless reversion" wording returned a 142-character stub, and
+this chapter's review re-fetch found the page live again with the span
+verbatim, "ensuring easy and lossless reversion in the event something went
+wrong", so the wording is now source-verified, with the authoring-session
+drift noted; the DoorDash post's own milestones carry the mechanics. Forward pins: Chapter 23 turns the corpus's
 hindsight into seven rules, with this chapter's playbook as the how behind
 the rules and Chapter 21's driver census as the why; the appendices then
 carry the register, the pattern index and the reading aids. The diagnostic exercise
@@ -213,8 +217,8 @@ below is the book's last one before that framework.
 ●○○ (read the stage table). For each of Slack, Notion and Yelp, name the
 stage their registered evidence sits in, and say what the other four stages
 were in their migrations. (Answer: Slack's read-diffing is the shadow-read
-diff, with its ~3-year double-write as the dual-write stage and its per-tenant
-online splits as the cutover; Notion's dark reads with discrepancy
+diff, with its ~3-year double-write as the dual-write stage and its online
+splits re-sharding messages by channel ID as the cutover; Notion's dark reads with discrepancy
 logging are the shadow-read diff, its re-shard's pooler redirect the
 incremental cutover; Yelp's reads-first-then-writes sentence spans the
 shadow-read and incremental-cutover stages, with its cleanup as the
