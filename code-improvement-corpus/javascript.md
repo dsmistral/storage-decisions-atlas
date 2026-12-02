@@ -63,3 +63,11 @@
 - Change: Modular rendering with adaptive hydration decisions per region.
 - Measured result: Measured improvement in interactivity metrics versus full hydration (figures in the paper).
 - Transferable rule: Ship less JavaScript per region and hydrate only interactive islands; the technique generalizes across frameworks even when the framework lacks native islands support.
+
+## JS-09: Signals and fine-grained reactivity versus the virtual DOM
+- Source: [Signal-First Architectures: Rethinking Front-End Reactivity (arXiv:2506.13815)](https://arxiv.org/pdf/2506.13815) (primary paper); practitioner benchmark: [I Benchmarked Signals vs Virtual DOM](https://dev.to/mike_hanol_e21eef42461b5e/i-benchmarked-signals-vs-virtual-dom-heres-what-i-found-3do7) (secondary)
+- Context: The industry-wide shift from virtual-DOM diffing to fine-grained signal-based updates (Solid, Svelte 5, Vue, Angular, and React's evolving model).
+- Problem: VDOM re-renders recompute and diff far more than the UI that actually changed; update cost scales with component-tree size rather than change size.
+- Change: Fine-grained reactive graphs that update only the affected DOM nodes, plus compiler assistance.
+- Measured result: The paper and benchmarks show lower update cost and better scaling with tree size for signal-based models; figures in each.
+- Transferable rule: Choose reactivity granularity by change-size, not framework habit: when UI updates are frequent and localized, fine-grained signals avoid the VDOM tax (pairs with JS-07's compiler-based memoization).

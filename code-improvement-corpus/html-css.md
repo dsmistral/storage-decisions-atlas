@@ -119,3 +119,19 @@
 - Change: Shot-level analysis with a closed-loop optimizer that re-encodes shots until perceptual quality targets are met with minimal bits.
 - Measured result: Additional bitrate savings at equal or better perceptual quality; figures in the posts.
 - Transferable rule: Refine the unit of optimization one level down when the coarse unit stops yielding (title → shot); the same cascade pattern applies to caches, encodes, and batching.
+
+## WEB-16: Yahoo! JAPAN News: CLS fixes, +15% page views per session
+- Source: [How CLS optimizations increased Yahoo! JAPAN News's page views per session by 15%](https://web.dev/case-studies/yahoo-japan-news) (primary); stat summary: [wpostats](https://wpostats.com/2021/03/11/yahoo-japan-pageviews-cls/) (secondary)
+- Context: Yahoo! JAPAN News, a high-traffic news portal.
+- Problem: Layout instability from late-loading content hurt the reading experience.
+- Change: CLS optimizations on the article template (reserving space, stable layout).
+- Measured result: CLS reduced by 0.2; URLs flagged as poor in Search Console down 98%; page views per session +15.1%; session duration +13.3%; bounce rate down 1.72 percentage points.
+- Transferable rule: Layout stability drives engagement metrics directly, not just "performance scores"; the fix pattern (reserve geometry early) is cheap relative to the measured payoff.
+
+## WEB-17: Yahoo! JAPAN News: back/forward cache, +9% revenue on mobile
+- Source: [Back/forward cache helped Yahoo! JAPAN News increase revenue by 9% on mobile](https://web.dev/case-studies/yahoo-japan-news-bfcache) (primary)
+- Context: Same property as WEB-16; the browser back/forward flow.
+- Problem: Returning to the news list via back button reloaded the page from scratch.
+- Change: Made the site bfcache-compatible (no uncacheable response headers, no unload handlers breaking it, tests for the cache).
+- Measured result: 9% more mobile revenue from the back/forward flow (per the study).
+- Transferable rule: Navigation-type optimizations (bfcache) are among the cheapest wins in the platform because the browser does the work; audit for unload handlers and cache-hostile headers.

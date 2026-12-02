@@ -81,13 +81,24 @@
 | JS-08 | JavaScript | performance | Adaptive hydration (MRAH) measured in React | primary paper |
 | DG-09 | cross | decision | PGO as a repeatable, automated program (Canonical, Uber) | mixed |
 
+| WEB-16 | HTML/CSS | performance/business | Yahoo! JAPAN News: CLS fixes, +15% page views per session | primary |
+| WEB-17 | HTML/CSS | performance/business | Yahoo! JAPAN News: bfcache, +9% mobile revenue | primary |
+| JV-07 | Java | performance | G1 vs ZGC vs Shenandoah on 847 production pauses | secondary |
+| C-09 | C/C++ | security/mitigations | MiraclePtr eliminates exploitable use-after-free in Chromium | primary |
+| C-10 | C/C++ | security/tooling | AddressSanitizer: hundreds of hidden bugs found in large projects | primary paper |
+| RS-13 | Rust | migration | InfluxDB 3 core rebuilt from Go on Rust + Arrow | primary |
+| RS-14 | Rust | cost/sustainability | AWS: sustainability and cost effects of Rust | primary |
+| JS-09 | JavaScript | performance | Signals/fine-grained reactivity vs VDOM, measured | primary paper |
+| CPP-10 | C++ | performance | SIMD intrinsics: multi-x kernel speedups | primary |
+| DG-10 | cross | decision | Why big-bang rewrites fail; incremental alternatives | secondary |
+
 ## To hunt (next sessions)
 
-- HTML/CSS: CLS case studies beyond Telegraph (still open); first-party font-loading numbers.
-- Python: py-spy adoption stories at scale (still open); profiling-driven follow-ups from Instagram/Dropbox.
-- JS: signals/fine-grained reactivity performance measurements; real-site Astro islands numbers.
-- Java: virtual threads adoption follow-ups; ZGC vs Shenandoah head-to-head cases.
-- C: sanitizer-found bug statistics outside Google; compiler mitigation adoption beyond Chromium.
-- C++: game-engine case studies with measured frame times; SIMD adoption case studies.
-- Rust: first-party no_std/embedded case studies (still open); more Cloudflare/AWS Rust posts.
-- Cross: "cost per request" engineering posts (still open); big-bang vs strangler outcomes compared.
+- HTML/CSS: first-party font-loading numbers (still open); INP/CLS cases in frameworks (Next.js/Nuxt).
+- Python: py-spy-at-scale first-party stories (still open); multiprocessing-to-asyncio measured migrations.
+- JS: real-site Astro islands numbers (still open); signals adoption case studies from major apps.
+- Java: virtual threads adoption follow-ups after JDK 24 (still open).
+- C: strscpy-style API-retirement programs beyond Linux; MSVC/Clang mitigation adoption data.
+- C++: game-engine frame-time case studies with measured numbers (still open); auto-vectorization adoption.
+- Rust: first-party no_std/embedded production reports (still open); more Go-to-Rust GC-pressure stories.
+- Cross: "cost per request" engineering posts (still open); performance-regression CI programs (e.g., automatic benchmarking at scale).

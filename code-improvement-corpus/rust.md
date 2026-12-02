@@ -95,3 +95,19 @@
 - Change: Scheduler redesign: per-core local run queues with a backup injector, LIFO slot for message-passing wake-ups, and other cache-conscious choices.
 - Measured result: Around 10x faster on affected benchmarks (per the post).
 - Transferable rule: Runtime internals decide async performance; when tasks are small, scheduling overhead is the program. The fix pattern (local queues + LIFO slot + fewer atomics) is mechanical sympathy (JV-06) applied to a runtime.
+
+## RS-13: InfluxDB 3 (IOx): why the time-series database moved from Go to Rust
+- Source: [Announcing InfluxDB IOx, InfluxData](https://www.influxdata.com/blog/announcing-influxdb-iox/) (primary); analysis: [InfluxDB v3: Why Rust beat Go for time-series database, The New Stack](https://thenewstack.io/influxdb-v3-why-rust-beat-go-for-time-series-database/) (secondary); deep dive: [Engineering a Time Series Database Using Open Source: Rebuilding InfluxDB 3 in Apache Arrow and Rust, InfoQ](https://www.infoq.com/articles/timeseries-db-rust/) (primary)
+- Context: InfluxData rebuilding their time-series database core on Arrow/DataFusion.
+- Problem: The Go-based engine hit GC pressure and memory control limits at high-cardinality, high-throughput workloads.
+- Change: New core written in Rust on Apache Arrow (columnar, zero-copy) and DataFusion, with object storage as the source of truth.
+- Measured result: See the InfoQ deep dive for the architecture and performance rationale.
+- Transferable rule: Go's GC and Rust's control over memory layout are the recurring axis in Go-to-Rust decisions (cf. RS-01); the trigger is usually memory control, not raw speed.
+
+## RS-14: AWS: sustainability and cost with Rust
+- Source: [Sustainability with Rust, AWS Open Source Blog](https://aws.amazon.com/blogs/opensource/sustainability-with-rust/) (primary)
+- Context: AWS examining fleet-wide implications of Rust adoption.
+- Problem: Compute energy and cost per unit of work at AWS scale.
+- Change: Prefer Rust for performance-sensitive infrastructure; measured the energy/carbon/cost effects.
+- Measured result: The post reports power-consumption and cost implications of moving workloads to Rust; figures in the post.
+- Transferable rule: Language choice is an energy and cost decision, not just an engineering-preference decision; the same efficiency that cuts CPU also cuts power and carbon (ties to DG-09).

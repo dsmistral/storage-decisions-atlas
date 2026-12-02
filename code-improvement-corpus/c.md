@@ -63,3 +63,19 @@
 - Change: A layered strategy: mitigations in existing C++ (MiraclePtr/backup-ref_ptr, CFI, sandboxing), plus new code in memory-safe languages (Rust), with public tracking of the numbers.
 - Measured result: The page tracks the fraction of severe bugs that are memory-safety issues and the mitigation coverage; see current figures there.
 - Transferable rule: For an existing C++ estate you cannot rewrite, mitigations (safer pointers, sandboxing, CFI) are measurable, deployable wins while safe-language adoption proceeds.
+
+## C-09: MiraclePtr: eliminating use-after-free in existing C++
+- Source: [Use-after-freedom: MiraclePtr, Google Security Blog](https://security.googleblog.com/2022/09/use-after-freedom-miracleptr.html) (primary); follow-up: [MiraclePtr: protecting users from use-after-free vulnerabilities on more platforms](https://security.googleblog.com/2024/01/miracleptr-protecting-users-from-use.html) (primary)
+- Context: Chromium's C++ codebase, where use-after-free was a dominant exploitable bug class.
+- Problem: Rewriting or fixing every use-after-free site by hand was not feasible.
+- Change: Deploy `raw_ptr<T>`/BackupRefPtr ("MiraclePtr") for heap pointers: pointer references keep freed memory quarantined, so use-after-free in protected code stops being exploitable.
+- Measured result: Chrome reports the protected pools eliminated exploitable use-after-free in covered code, with protection extended to more platforms in the 2024 follow-up; see the posts for coverage numbers.
+- Transferable rule: A safe smart-pointer type plus a mechanical pointer migration can de-weaponize an entire bug class in a huge existing C++ codebase, without a rewrite.
+
+## C-10: AddressSanitizer: the tool that finds what review cannot
+- Source: [AddressSanitizer: A Fast Address Sanity Checker, USENIX ATC 2012](https://www.usenix.org/system/files/conference/atc12/atc12-final39.pdf) (primary paper); patterns write-up: [Finding bugs with AddressSanitizer, Microsoft C++ Team Blog](https://devblogs.microsoft.com/cppblog/finding-bugs-with-addresssanitizer-patterns-from-open-source-projects/) (primary)
+- Context: Google-built sanitizer, deployed across Chromium and many OSS projects.
+- Problem: Memory errors (heap/stack overflows, use-after-free) that survive review, tests, and fuzzing.
+- Change: Compile-time instrumentation plus a shadow-memory runtime that checks every memory access at modest overhead.
+- Measured result: The paper reports hundreds of previously unknown bugs found in Chromium and other large projects during evaluation; the MS post catalogs recurring bug patterns found across OSS.
+- Transferable rule: Sanitizer builds find real bugs at a rate review never matches; make an ASan build part of CI for all C/C++ (pairs with C-06 fuzzing).

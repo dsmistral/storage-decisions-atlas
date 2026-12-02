@@ -47,3 +47,11 @@
 - Change: Keep business logic single-threaded and in-memory, and replace bounded queues with the Disruptor ring buffer: pre-allocated entries, sequence counters, cache-friendly access.
 - Measured result: On the order of six million orders per second processed on a single thread (figures in the article and paper).
 - Transferable rule: The fastest concurrency design is often less concurrency in the hot path: one cache-friendly thread with wait-free handoff beats a maze of queues and locks.
+
+## JV-07: G1 vs ZGC vs Shenandoah on production pauses
+- Source: [G1 vs ZGC vs Shenandoah: 847 production GC pauses compared](https://blog.stackademic.com/g1-zgc-or-shenandoah-a-production-comparison-after-6-months-of-pain-1-2c0b0c04962e) (secondary)
+- Context: Practitioner comparison across six months of production pause data.
+- Problem: Choosing a low-pause collector without production evidence.
+- Change: Systematic comparison of pause distributions (not averages) across the three collectors.
+- Measured result: Collector-dependent pause profiles across 847 production pauses; details in the write-up.
+- Transferable rule: Judge GC collectors by tail pause distributions from your own workload (ties to JV-01, JV-04), never by defaults or vendor claims; averages hide exactly what latency-sensitive services care about.

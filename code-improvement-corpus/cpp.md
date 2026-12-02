@@ -71,3 +71,11 @@
 - Change: Free-list sharding per page, bounded deterministic structures, and techniques that keep the fast path allocation-light.
 - Measured result: Outperforms leading allocators across benchmark suites (figures and technical report MSR-TR-2019-18 linked from the post).
 - Transferable rule: Allocator choice is a measured decision with real headroom; when allocation is hot, test mimalloc/jemalloc/tcmalloc against your baseline rather than assuming the default is fine.
+
+## CPP-10: SIMD intrinsics in practice
+- Source: [Improving performance with SIMD intrinsics in three use cases, Stack Overflow Blog](https://stackoverflow.blog/2020/07/08/improving-performance-with-simd-intrinsics-in-three-use-cases/) (primary); case study: [Multicore versus SIMD instructions: the "fasta" case study, Daniel Lemire](https://lemire.me/blog/2018/01/02/multicore-versus-simd-instructions-the-fasta-case-study/) (primary)
+- Context: Data-parallel kernels: parsing, filtering, and sequence analysis.
+- Problem: Scalar loops process one element per instruction while the hardware can operate on wide vectors.
+- Change: Rewrite hot kernels with SIMD intrinsics (SSE/AVX) or let the compiler auto-vectorize with data laid out for it.
+- Measured result: Multi-x speedups on the selected kernels (figures in the posts); Lemire's case study shows SIMD can beat adding cores for the same workload.
+- Transferable rule: Before buying more cores, check whether the hot kernel is data-parallel: a SIMD rewrite (or vectorization-friendly data layout, cf. DG-08) can outperform horizontal scaling for the same cost.
