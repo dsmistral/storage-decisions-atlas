@@ -205,7 +205,9 @@ its boundary. P2, P6 and P18 are rule 2's shape cluster. P4, P5, P7 and P13
 are rule 3's key cluster. P8, P16 and P12 are rule 5's cost cluster, P12
 doubled into rule 6 as the third option. P9, P15 and P14 are rule 6's market
 cluster, P14 doubled into rule 7 as the abstraction that keeps engines
-replaceable and rollbacks buildable. P17 is rule 1's core. P19 and P20 are
+replaceable and rollbacks buildable. P17 is rule 1's core, with P3 as its
+boundary and P15 as its contrast, the last doubled in from rule 6's cluster.
+P19 and P20 are
 rule 7's method and guard. No pattern row is unused, and no rule rests on
 fewer than two rows, which is the book's structural argument that the
 framework is the corpus's and not the author's.
@@ -256,7 +258,8 @@ marketplace: billing in the primary database, a feed, and a search feature
 that has outgrown its index. Apply the seven rules in order and say which
 two bind first. (Answer: rule 4 binds first, the billing path needs strong
 consistency and is not a candidate for an availability-first store; rule 5
-binds second, twenty engineers is P8's regime, so the search feature wants a
+binds second, twenty engineers sits inside P8's territory, so the search
+feature wants a
 managed or embedded engine rather than a built one; rule 1 defaults the rest
 to boring, rule 2 splits any growth vertically first, rule 3 picks the order
 or shop boundary if sharding comes, rule 6 re-checks the search market
