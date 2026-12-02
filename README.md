@@ -14,17 +14,16 @@ The corpus covers ten database families: 66 documented cases (C01–C66), 30
 documented inter-family transitions (T01–T30), and 12 failure post-mortems
 (F01–F12), with multiple compared cases per topic.
 
-## Status (updated 2026-12-02, session 43)
+## Status (updated 2026-12-02, session 44)
 
-**Chapters 1-20 are complete and all reviewed. Ch. 20 (F09 NexusTrade, F10
-Slack, F11 Uber, F12 Netflix; FC5, P8, P20) passed its Phase 3 adversarial
-review session 43 with 3 findings fixed (an unverifiable edit-timing claim
-re-anchored, a session-fetch phrasing tightened, a repair claim re-anchored to
-the register T23 row): fresh battery 31/31 quote fragments verbatim, census
-green, 7/7 register URLs, all 7 sources re-fetched fresh; chapter at 06f7023b,
-parity md5 3fde093f. Part III is closed.
-Next unit: Ch. 21 (driver census), then its review.**
-Next unit: Phase 3 review of Ch. 20, then Ch. 21 (driver census).**
+**Chapters 1-20 are complete and all reviewed. Ch. 21 "The five real
+drivers" (the cross-case driver census) was authored session 44: a census of
+the 21 survey-table rows into the five drivers, SRC-verified direct quotes,
+battery 71/71 quote fragments verbatim under a corrected newline-inclusive
+quote extractor (the prior extractor silently skipped multi-line quoted
+spans; re-runs confirmed Ch. 19 in full and surfaced one Ch. 20 fix, pushed
+as a consistency patch 8f5f1788), chapter at dae25474, parity md5 0c4d8a6b.
+Next unit: Phase 3 review of Ch. 21, then Ch. 22 (playbook).**
 The R6 fold-in of SURVEY dossiers proceeds at authoring time
 (Ch. 1's C56/C61 done as dossiers 22a/22b). This repo remains self-sufficient
 for a cold resume from GitHub alone.
