@@ -14,15 +14,16 @@ The corpus covers ten database families: 66 documented cases (C01–C66), 30
 documented inter-family transitions (T01–T30), and 12 failure post-mortems
 (F01–F12), with multiple compared cases per topic.
 
-## Status (updated 2026-12-02, session 41)
+## Status (updated 2026-12-02, session 42)
 
-**Chapters 1-19 are complete and all reviewed. Ch. 19 (F07 AWS S3, F08
-Cloudflare; FC3, FC4) passed its Phase 3 adversarial review session 41 with
-zero findings: fresh battery 24/24 quote fragments verbatim, 12/12 corpus
-fragments, census green, 3/3 register URLs, all 3 sources re-fetched fresh;
-the chapter stands at 0d19acda, parity md5 93c2196c.
-Next unit: Ch. 20 (F09-F12; FC5, P8, P20), then its review.**
-then its review.**
+**Chapters 1-19 are complete and all reviewed. Ch. 20 (F09 NexusTrade, F10
+Slack, F11 Uber, F12 Netflix; FC5, P8, P20) AUTHORED + AUTHOR-CHECKED session
+42: Part III's taxonomy is closed; battery 30/30 quote fragments verbatim
+(12 source + 18 corpus), census green, 7/7 register URLs (2 registered
+dead-fetches carried at register level), parity md5 041da0e3; plan-vs-map
+failures AGREE exactly, the map's omitted pattern columns recorded per the
+Ch. 13 convention.
+Next unit: Phase 3 review of Ch. 20, then Ch. 21 (driver census).**
 The R6 fold-in of SURVEY dossiers proceeds at authoring time
 (Ch. 1's C56/C61 done as dossiers 22a/22b). This repo remains self-sufficient
 for a cold resume from GitHub alone.
