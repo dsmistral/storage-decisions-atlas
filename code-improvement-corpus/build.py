@@ -103,12 +103,14 @@ def validate_chapter(path: Path, volume: str, rel: str, case_ids: set[str], dp_i
     text = read_text(path)
     parse_frontmatter(text, volume, rel)
     body = FRONTMATTER_RE.sub("", text, count=1) if FRONTMATTER_RE.match(text) else text
+    # fenced code blocks are literal text: strip them before heading checks
+    body_no_code = re.sub(r"^\`\`\`.*?^\`\`\`", "", body, flags=re.MULTILINE | re.DOTALL)
 
-    h1s = re.findall(r"^# (.+)$", body, re.MULTILINE)
+    h1s = re.findall(r"^# (.+)$", body_no_code, re.MULTILINE)
     if len(h1s) != 1:
         problem(volume, rel, f"expected exactly one H1, found {len(h1s)}")
     for depth in (4, 5, 6):
-        if re.search(r"^" + r"#" * depth + r" ", body, re.MULTILINE):
+        if re.search(r"^" + r"#" * depth + r" ", body_no_code, re.MULTILINE):
             problem(volume, rel, f"heading level {'#' * depth} is too deep (max ###)")
             break
 
