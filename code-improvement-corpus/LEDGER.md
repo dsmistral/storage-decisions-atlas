@@ -137,13 +137,15 @@
 | WEB-28 | HTML/CSS | architecture | Wikimedia's Thumbor migration for on-demand thumbnails | primary |
 | DG-18 | cross | decision/database | SQLite in production: WAL and the concurrency model | mixed |
 
-| DP-* | per language | decision points | decision-points.md: 55 entries (DP-PY-1..12, DP-C-1..6, DP-CPP-1..7, DP-RS-1..8, DP-JV-1..7, DP-JS-1..6, DP-WEB-1..9) | mixed |
+| DP-* | per language | decision points | decision-points.md: 63 entries (DP-PY-1..13, DP-C-1..6, DP-CPP-1..9, DP-RS-1..8, DP-JV-1..10, DP-JS-1..7, DP-WEB-1..10) | mixed |
 
 ## To hunt (next sessions)
 
-Priority 2026-12-02: decision-points.md is at 55 DP-* entries (12 per-language decision points for Python, 6 for C, 7 for C++, 8 for Rust, 7 for Java, 6 for JS, 9 for HTML/CSS). Finish the first-tier lists, then the second tier; each entry needs its guidance links and corpus grounding.
+Priority 2026-12-02: decision-points.md is at 63 DP-* entries (Python 13, C 6, C++ 9, Rust 8, Java 10, JS 7, HTML/CSS 10). The first-tier lists are done. Next: second-tier items and the languages still thin (C, Rust, JS); each entry needs its guidance links and corpus grounding.
 
-- First tier (open): C++ optional/variant vs unions; JS event delegation; HTML/CSS forms and native validation; Java interfaces vs abstract classes; Java generics and wildcards (PECS).
-- Second tier: Python decorators vs explicit composition; generators/iterators vs eager lists; C preprocessor macros vs inline functions; C++ constexpr vs templates; JS Node streams vs buffers; CSS grid/flex advanced patterns; Java sealed interfaces and pattern matching; Rust iterator trait design; cargo feature-flag discipline.
-- Book structure: mirror the Quarto book guidance (https://quarto.org/docs/books/) into FORMAT.md; plan build.py design; SVG figure inventory per chapter arc.
+- C (thinnest at 6): error-handling idioms beyond goto (setjmp, errx), headers vs modules, static vs dynamic linking, integer promotion/overflow teaching, bitmask vs struct-flags, testing frameworks (Unity, CTest).
+- Rust (8): iterator trait design (custom IntoIterator), cargo feature-flag discipline, async cancellation and timeouts, trait objects vs generics (dyn vs impl), visibility/module layout.
+- JS (7): Node streams vs buffers, structuredClone vs JSON, Web Workers vs main-thread partitioning, module bundler outputs.
+- Second tier (others): Python decorators vs explicit composition; Python argparse/click/typer; C++ constexpr vs templates (done, DP-CPP-9) then modules vs headers; CSS grid/flex advanced patterns; Java records sealing (done, DP-JV-8); Rust cargo workspaces (done, DP-RS-7).
+- Book structure: plan build.py design in detail (layout validation, chapter ordering, Quarto invocation); SVG figure inventory per chapter arc.
 - Case hunting continues at lower priority; still-open case slots: signals adoption from major apps; first-party cost-per-request posts; YouTube encoder deep-dives; Postgres first-party war stories.

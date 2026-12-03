@@ -374,3 +374,59 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - Guidance: [Testing, The Rust Book](https://doc.rust-lang.org/book/ch11-00-testing.html)
 - Corpus grounding: RS-03 (Stylo parallel correctness), RS-12 (Tokio's bench-driven redesign), C-03 (the same test-depth doctrine in C)
 
+### DP-PY-13: Sequences: eager lists vs generators vs itertools
+- The ways: building a full list, generator expressions/yield (lazy, single-pass), itertools pipelines, map/filter views, bytes streaming.
+- Decision rule: lazy generators for pipelines over large or unbounded data (constant memory); lists when you need length, indexing, or multiple passes; the choice is a memory model decision, not a style one.
+- Guidance: [Generators in Python Explained, codeling.dev](https://codeling.dev/blog/generators-in-python/), [Generators Deep Dive: Lazy Evaluation and Memory, DEV](https://dev.to/prashant_chouksey_28055f0/python-generators-deep-dive-part-1-lazy-evaluation-memory-optimization-4bk)
+- Corpus grounding: PY-04 (per-instance memory), PY-08 (Instagram's efficiency program was won on memory frugality)
+
+## C++ volume (continued)
+
+### DP-CPP-8: Absence and alternatives: pointers vs optional vs variant vs unions
+- The ways: null pointers (ambiguous: absent or bug?), std::optional (absent-or-value), std::variant (closed alternatives, visit-enforced), tagged unions (C-style, unchecked), std::any (last resort).
+- Decision rule: optional for "might not be there", variant for "exactly one of these N", never raw unions in new code (type confusion is the bug class), pointers only for optional observation, not ownership.
+- Guidance: [Modern C++ Alternatives to Null Pointers and Unions, Medium](https://medium.com/@athicharttangpong/modern-c-alternatives-to-null-pointers-and-unions-std-optional-and-std-variant-dccb856d4080), [optional, variant, any and expected, DataInterview](https://www.datainterview.com/courses/cpp/optional-variant), [Deep Dive into Unions in C and C++, gist](https://gist.github.com/MangaD/9f6a45317f71ac6504e11992dd8a2e4d)
+- Corpus grounding: C-05 (type confusion and memory bugs dominate CVEs), DP-CPP-1 (expected ties absence to error handling)
+
+### DP-CPP-9: Compile-time work: constexpr vs templates vs macros
+- The ways: #define macros (preprocessor, no scope/type), templates (type computation), constexpr/consteval functions (ordinary-looking code at compile time), inline variables.
+- Decision rule: constexpr first for compile-time values and pure computation (debuggable, typed); templates for type-level variation; macros only for include guards and conditional compilation.
+- Guidance: [C++ Core Guidelines: Programming at Compile Time with constexpr, modernescpp](https://www.modernescpp.com/index.php/c-core-guidelines-programming-at-compile-time-with-constexpr/), [constexpr and template compile time, Stack Overflow](https://stackoverflow.com/questions/70383465/constexpr-and-template-compile-time)
+- Corpus grounding: CPP-01 (compiler does the work), CPP-06 (data-oriented design: precomputed layout tables)
+
+## JavaScript volume (continued)
+
+### DP-JS-7: Event handling: direct listeners vs delegation
+- The ways: one listener per element, delegation (single listener on an ancestor + target inspection), passive listeners, once/capture options, AbortController removal.
+- Decision rule: delegation for many similar children (rows, list items, dynamic content); direct listeners for few, specific targets; passive: true for scroll handlers; always have a removal story.
+- Guidance: [Event Listeners: Delegation VS Direct Binding, Jason Format](https://jasonformat.com/event-delegation-vs-direct-binding/), [Event Delegation in JavaScript Explained, TheCodeForge](https://thecodeforge.io/javascript/event-delegation-javascript/)
+- Corpus grounding: JS-03 (virtualization: with recycled rows, delegation survives re-rendering), WEB-12/13 (INP: handler cost is interaction latency)
+
+## HTML/CSS volume (continued)
+
+### DP-WEB-10: Forms: native constraint validation vs JS vs server-side
+- The ways: HTML input types + required/pattern/min/max (native, free a11y), Constraint Validation API (custom messages, checkValidity), JS library validation, server-side validation (the only real boundary).
+- Decision rule: native first (types give keyboards, autofill, and validation for free); JS for UX polish on top, never instead; server-side always, because the network is adversarial.
+- Guidance: [Using HTML form validation and the Constraint Validation API, MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation), [Client-side form validation, MDN Learn](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation)
+- Corpus grounding: WEB-12/WEB-13 (INP wins: forms are where interaction latency bites users hardest)
+
+## Java volume (continued)
+
+### DP-JV-8: Modeling closed sets: sealed interfaces + pattern matching
+- The ways: open hierarchies with instanceof chains, sealed interface + exhaustive switch pattern matching (Java 17/21), visitor pattern, enums for fixed constants.
+- Decision rule: sealed types when the set of alternatives is closed and the compiler should enforce exhaustiveness; enums for pure constants; open interfaces for plugin-style extension.
+- Guidance: [Java sealed classes and exhaustive pattern matching, Neil Madden](https://neilmadden.blog/2026/04/24/java-sealed-classes-and-exhaustive-pattern-matching/), [Sealed Interfaces and Pattern Matching, Foojay](https://foojay.io/today/sealed-interfaces-and-pattern-matching-a-quick-dive-into-javas-modern-capabilities/)
+- Corpus grounding: DP-JV-4 (records as sealed components: algebraic data types in Java), DP-CPP-8 (variant: the same closed-set idea)
+
+### DP-JV-9: Abstraction: interfaces vs abstract classes
+- The ways: interface (contract, multiple implementation, default methods), abstract class (shared state and partial implementation), composition over inheritance, functional interfaces.
+- Decision rule: interfaces for contracts and multiple-inheritance-of-type; abstract classes only for genuinely shared implementation state; default methods keep old interfaces extensible.
+- Guidance: [Using an Interface vs Abstract Class, Baeldung](https://www.baeldung.com/java-interface-vs-abstract-class), [When to use abstract classes vs interfaces, InfoWorld](https://www.infoworld.com/article/2171958/when-to-use-abstract-classes-vs-interfaces-in-java.html)
+- Corpus grounding: JV-06 (LMAX: simple, testable seams over deep hierarchies)
+
+### DP-JV-10: Generics: wildcards and the PECS rule
+- The ways: invariance (<T>), bounded wildcards (? extends T for producers, ? super T for consumers), raw types (legacy), generic methods vs generic classes.
+- Decision rule: PECS (Producer Extends, Consumer Super) for flexible APIs; raw types only for legacy interop; prefer precise generics over Object-plus-casts on hot paths (casts cost).
+- Guidance: [PECS: Producer Extends, Consumer Super, HowToDoInJava](https://howtodoinjava.com/java/generics/java-generics-what-is-pecs-producer-extends-consumer-super/)
+- Corpus grounding: JV-03 (allocation discipline: typed APIs avoid boxing and casts)
+
