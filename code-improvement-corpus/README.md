@@ -24,10 +24,10 @@ Source types: engineering blogs, conference talks, official release notes, post-
 | c.md | C-01 .. C-12 |
 | cpp.md | CPP-01 .. CPP-14 |
 | javascript.md | JS-01 .. JS-12 (JS-04/05 are TypeScript cases) |
-| html-css.md | WEB-01 .. WEB-24 (WEB-14/15, WEB-22 are video/media; WEB-21 network; WEB-23 datasets; WEB-24 CDN) |
+| html-css.md | WEB-01 .. WEB-26 (WEB-14/15, WEB-22, WEB-25 video/media; WEB-21 network; WEB-23, WEB-26 datasets; WEB-24 CDN) |
 | java.md | JV-01 .. JV-10 |
 | rust.md | RS-01 .. RS-17 |
-| decision-guides.md | DG-01 .. DG-15, cross-cutting "which way and when" material (DG-12 databases, DG-14/15 caching) |
+| decision-guides.md | DG-01 .. DG-17, cross-cutting "which way and when" material (DG-12/17 databases, DG-14/15 caching, DG-16 Go GC) |
 
 ## Entry format
 
@@ -44,4 +44,4 @@ Source types: engineering blogs, conference talks, official release notes, post-
 
 ## Status
 
-Seed set gathered 2026-12-02 (~40 cases); eight further sweeps the same day brought the corpus past 105 cases.
+Seed set gathered 2026-12-02 (~40 cases); nine further sweeps the same day brought the corpus to about 110 cases.

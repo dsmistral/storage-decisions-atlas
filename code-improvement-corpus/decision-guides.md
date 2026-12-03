@@ -94,3 +94,16 @@ Rule: every optimization claim in this corpus comes with a number produced by on
 - Source cases: [Scaling memcached at Facebook, Engineering at Meta](https://engineering.fb.com/2008/12/12/core-infra/scaling-memcached-at-facebook/) (primary); [Cache made consistent, Engineering at Meta](https://engineering.fb.com/2022/06/08/core-infra/cache-made-consistent/) (primary)
 - The first-party counterpart to DG-14's war stories: Meta built memcached into a fleet-wide system (region pools, replication, leases to prevent stampedes), then TAO with explicit consistency guarantees for the social graph (async refills, version-based invalidation).
 - Transferable rule: At scale, caching design is about *invalidation and failure behavior*, not hit rate: decide what happens on miss (lease? refill? stale-read bound?) before optimizing the hit path. The 2022 post shows the same program still iterating 14 years later, which is what "caching as architecture" looks like.
+
+## DG-16: GC pressure in Go: the ballast era
+- Source case: [Go memory ballast: How I learnt to stop worrying and love the heap, Twitch](https://blog.twitch.tv/en/2019/04/10/go-memory-ballast-how-i-learnt-to-stop-worrying-and-love-the-heap/) (primary)
+- Context: Twitch's chat servers, before the Go GC's later improvements.
+- Problem: Small heaps made the Go GC run constantly; GC CPU usage dominated the service despite modest live-data size.
+- Change: Allocate a large "ballast" (a huge backing slice) to inflate the heap-size target so the GC cycles rarely; later replaced by GOGC tuning and runtime improvements.
+- Measured result: GC CPU usage fell by roughly two-thirds (exact figures in the post).
+- Transferable rule: GC pressure is a function of the GC's target heuristics interacting with your live-set size; before rewriting in Rust (DG-13), measure the GC's CPU share and try the allocation-side levers. The ballast hack is also the clearest evidence for why Go later grew a soft-memory-limit option.
+
+## DG-17: Query planner war stories: when the database guesses wrong
+- Sources: [One Word That Fixed a 126-Second Query (SQLite ANALYZE), Atomic Object](https://spin.atomicobject.com/sqlite-query-planner-cross-join-analyze/) (primary); [A Deep Dive Into Unexpectedly Slow SQLite Queries, Isaac Hodes](https://isaachodes.io/p/a-deep-dive-into-unexpectedly-slow-sqlite-queries/) (secondary); [How I made a 31M-row SQLite query go from 168 seconds to 5 seconds](https://dev.to/tianninglab/how-i-made-a-31m-row-sqlite-query-go-from-168-seconds-to-5-seconds-h6m) (secondary)
+- Three independent stories with the same shape: correct schema, correct index, terrible plan. The fixes were running ANALYZE (fresh statistics), understanding the planner's cross-join/plan choices, and restructuring the query/indices for a 31M-row table (168 s to 5 s).
+- Transferable rule: In SQL, the plan is the program: before touching code or hardware, read EXPLAIN/EXPLAIN QUERY PLAN, refresh statistics, and check whether the planner is using your index at all (extends DG-12: indexes are necessary but not sufficient).

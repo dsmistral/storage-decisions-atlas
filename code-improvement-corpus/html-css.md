@@ -191,3 +191,19 @@
 - Change: Put a CDN (Fastly) in front with a caching policy tuned to the content; measure download times before/after.
 - Measured result: Measurably faster, more reliable global downloads (figures in the post).
 - Transferable rule: For static-heavy workloads, the CDN is the single highest-leverage change; the engineering is in the cache policy (what to cache, how long, purge paths), not the setup.
+
+## WEB-25: Twitch: VP9 for esports live streaming
+- Source: [How VP9 delivers value for Twitch's esports live streaming, Twitch Blog](https://blog.twitch.tv/en/2018/12/19/how-v-p9-delivers-value-for-twitch-s-esports-live-streaming-35db26f6322f/) (primary)
+- Context: Twitch streaming high-motion esports content (the hardest case for video codecs) at scale.
+- Problem: H.264 ladders wasted bitrate on fast-motion gameplay at fixed quality.
+- Change: VP9 encoding for esports channels within the existing delivery pipeline.
+- Measured result: Bitrate savings at equal or better quality for the esports workload (figures in the post).
+- Transferable rule: Codec gains are content-dependent; the highest-motion content yields the largest wins, so segment your catalog by difficulty before choosing encodes (the per-title idea of WEB-14 applied to live).
+
+## WEB-26: Page weight and fonts: the web-wide distributions
+- Source: [Page Weight chapter, Web Almanac 2025, HTTP Archive](https://almanac.httparchive.org/en/2025/page-weight) (primary); [Fonts chapter, Web Almanac 2025](https://almanac.httparchive.org/en/2025/fonts) (primary)
+- Context: HTTP Archive's annual measurements across millions of sites (the resource-level companion to WEB-23).
+- Problem: "How heavy is too heavy?" needs distributions, not anecdotes: median/percentile page weight, image and font usage, format adoption.
+- Change: Continuous measurement and published year-over-year analysis of what pages actually ship.
+- Measured result: Distribution data for total page weight and per-resource-type bytes, including web-font usage rates (figures in the chapters).
+- Transferable rule: Set performance budgets from the distributions (where your page sits vs the median and the fast tail), and re-check yearly; the "typical page" drifts, and so should your budgets (the data anchor for WEB-05/10/18).

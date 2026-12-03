@@ -126,13 +126,18 @@
 | WEB-24 | HTML/CSS | performance | Faster arXiv: first-party CDN rollout with measured downloads | primary |
 | JV-10 | Java | performance | Generational ZGC on Amazon EMR HBase: tail latency | primary |
 
+| WEB-25 | video/media | performance | Twitch: VP9 for high-motion esports streaming | primary |
+| WEB-26 | HTML/CSS | data | Web Almanac 2025: page weight and fonts distributions | primary |
+| DG-16 | cross | decision | GC pressure in Go: Twitch's memory ballast story | primary |
+| DG-17 | cross | decision/database | Query planner war stories: ANALYZE and plan misreads | mixed |
+
 ## To hunt (next sessions)
 
-- Python: py-spy first-party at scale (still open); free-threading adoption stories beyond PY-11.
+- Python: py-spy first-party at scale (still open); free-threading adoption stories.
 - JS: real-site Astro islands numbers (still open); signals adoption beyond JS-12.
-- Cross: "cost per request" first-party posts (still open).
-- C++: more named-studio cases beyond CPP-14 (rendering, physics).
+- Cross: "cost per request" first-party posts (still open, three sweeps running).
+- C++: more named-studio cases beyond CPP-14 (rendering, physics) (still open).
 - Rust: tokio tuning first-party; more GC-pressure Go-to-Rust stories.
-- Web: Web Almanac deep-dives per resource type (fonts, images) as data anchors for WEB cases.
-- Video/media: YouTube encoder deep-dives (still open); Twitch codec posts.
-- Databases: more index/plan war stories beyond DG-12 (MySQL/SQLite).
+- Video/media: YouTube encoder deep-dives (still open); Twitch AV1 follow-ups.
+- Databases: Postgres planner stories beyond DG-12/17; connection-pool war stories.
+- Note: at ~110 cases, remaining targets are increasingly niche. Strongly consider switching next session to structuring (chapter map from DG-01..17) with gathering as a side channel.
