@@ -81,3 +81,11 @@
 - Change: Attached py-spy (sampling profiler, no code changes) to the live process and read the flame graph.
 - Measured result: The actual hot path was identified from seconds-level latency down to its source; see the post.
 - Transferable rule: A sampling profiler that attaches to a running process (py-spy) is the lowest-friction entry point to measure-first debugging in Python (fills DG-06's Python slot with a worked example).
+
+## PY-11: Free-threaded Python 3.13: the GIL becomes optional
+- Source: [State of Python 3.13 Performance: Free-Threading, CodSpeed](https://codspeed.io/blog/state-of-python-3-13-performance-free-threading) (primary); official: [What's New in Python 3.13](https://github.com/python/cpython/blob/main/Doc/whatsnew/3.13.rst) (primary)
+- Context: CPython shipping an experimental free-threaded build (PEP 703), removing the GIL.
+- Problem: The GIL capped CPU-bound multithreading; the workaround ladder (multiprocessing, native extensions) has its own costs (cf. PY-06).
+- Change: A no-GIL build with per-object locks; the community benchmarked single-thread overhead and multi-thread scaling across releases.
+- Measured result: The free-threaded build's single-thread overhead shrank substantially across 3.13/3.14 builds while multi-threaded scaling improved (figures in the CodSpeed post and CPython release notes).
+- Transferable rule: Runtime evolution can dissolve an entire class of workarounds: re-evaluate your concurrency model (threads vs processes vs asyncio, PY-09) when the runtime changes under you.

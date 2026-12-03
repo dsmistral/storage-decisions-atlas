@@ -103,3 +103,11 @@
 - Change: Implement a custom RTTI/type-id scheme and a replacement for `dynamic_cast` that fits the engine's data model.
 - Measured result: The article walks the implementation and its trade-offs; the practice is standard across the games industry.
 - Transferable rule: Compiler feature flags (exceptions/RTTI off) are a real performance/binary-size lever in C++, but they create API obligations: plan the replacement facilities (error codes, custom RTTI) before flipping the switch.
+
+## CPP-14: Riot Games: profiling methodology for game systems
+- Source: [Profiling: Measurement and Analysis, Riot Games Technology](https://technology.riotgames.com/news/profiling-measurement-and-analysis) (primary); [Profiling: Optimisation, Riot Games Technology](https://technology.riotgames.com/news/profiling-optimisation) (primary); related: [Improving Performance by Streamlining League's Server Selection](https://www.riotgames.com/en/news/tech-blog-cpu-usage) (primary)
+- Context: Riot Games (League of Legends), the named-studio frame-time case this corpus lacked.
+- Problem: Player-facing latency and CPU budgets on game clients and servers.
+- Change: A two-part methodology: build measurement and analysis pipelines first (in-game profilers, telemetry), then run optimization passes against them; a worked example trims server-selection CPU usage.
+- Measured result: The series reports the measured CPU and latency improvements from targeted fixes (figures in the posts).
+- Transferable rule: The studio-grade version of CPP-12/DG-11: measurement infrastructure is a product system with owners, not a script; optimization passes are scheduled against its numbers.

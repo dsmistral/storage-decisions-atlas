@@ -119,13 +119,20 @@
 | WEB-22 | video/media | performance/data | Meta's AV1 deployment white paper; YouTube codec analysis | primary |
 | DG-15 | cross | decision/caching | Caching at scale done right: Meta memcached and TAO | primary |
 
+| PY-11 | Python | performance | Free-threaded Python 3.13: the GIL becomes optional, measured | primary |
+| C-12 | C | security/data | OpenSSL CVEs by version: measuring the refactored era | secondary |
+| CPP-14 | C++ | method | Riot Games: profiling methodology for game systems | primary |
+| WEB-23 | HTML/CSS | data | Web Almanac 2024/2025: performance distributions for the whole web | primary |
+| WEB-24 | HTML/CSS | performance | Faster arXiv: first-party CDN rollout with measured downloads | primary |
+| JV-10 | Java | performance | Generational ZGC on Amazon EMR HBase: tail latency | primary |
+
 ## To hunt (next sessions)
 
-- Python: py-spy first-party at scale (still open); measured multiprocessing-to-asyncio migrations.
+- Python: py-spy first-party at scale (still open); free-threading adoption stories beyond PY-11.
 - JS: real-site Astro islands numbers (still open); signals adoption beyond JS-12.
 - Cross: "cost per request" first-party posts (still open).
-- C: post-refactor OpenSSL security metrics; API-retirement beyond Linux.
-- C++: named-studio frame-time case studies (still open).
-- Java: first-party GC decision posts (beyond JV-01/07/09).
-- Web: INP threshold-change (March 2024) impact data; first-party CDN rollout posts (vendor-independent).
-- Note: corpus reached 100 cases on 2026-12-02. Next phase should balance gathering with structuring: chapter map from DG-01..15, then manuscript/ subfolder.
+- C++: more named-studio cases beyond CPP-14 (rendering, physics).
+- Rust: tokio tuning first-party; more GC-pressure Go-to-Rust stories.
+- Web: Web Almanac deep-dives per resource type (fonts, images) as data anchors for WEB cases.
+- Video/media: YouTube encoder deep-dives (still open); Twitch codec posts.
+- Databases: more index/plan war stories beyond DG-12 (MySQL/SQLite).

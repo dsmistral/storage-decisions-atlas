@@ -71,3 +71,11 @@
 - Change: A concurrent, mostly-pauseless collector with read barriers (the algorithm behind Zing; intellectual ancestor of modern low-pause collectors like ZGC, cf. JV-01).
 - Measured result: Bound, small pause times decoupled from heap size (figures in the paper).
 - Transferable rule: When pauses, not throughput, are the SLA, the fix is architectural (concurrent collection with barriers), not tuning; this paper is the root of the pauseless-collector family that JV-01 and JV-07 measure in production.
+
+## JV-10: Generational ZGC on Amazon EMR HBase
+- Source: [Improve Amazon EMR HBase availability and tail latency using generational ZGC, AWS Big Data Blog](https://aws.amazon.com/blogs/big-data/improve-amazon-emr-hbase-availability-and-tail-latency-using-generational-zgc/) (primary)
+- Context: HBase regionservers on EMR, large heaps, production Java.
+- Problem: GC pauses hit availability and tail latency on HBase workloads.
+- Change: Enable generational ZGC on the JVM for regionservers, with measured before/after on availability and tail latencies.
+- Measured result: Improved availability and tail-latency metrics (figures in the post).
+- Transferable rule: Collector changes are a database-infra lever too, not just an app-server one; the same JV-01 playbook applies to stateful systems where pauses cause failovers.

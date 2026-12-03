@@ -175,3 +175,19 @@
 - Change: Deploy AV1 where hardware/software decode supports it, with per-device fallback ladders.
 - Measured result: The white paper reports bitrate savings at equal quality on mobile devices (figures in the paper); YouTube's codec use is analyzed in the secondary piece.
 - Transferable rule: Codec adoption is a fleet-coordination problem (encode cost, device decode matrix, fallback ladders), not a single encode decision; the wins are percentage-level bandwidth at identical perceived quality (extends WEB-14/15/20).
+
+## WEB-23: The Web Almanac: performance data for the whole web
+- Source: [Performance chapter, Web Almanac 2024, HTTP Archive](https://almanac.httparchive.org/en/2024/performance) (primary); [2025 edition](https://almanac.httparchive.org/en/2025/performance) (primary)
+- Context: HTTP Archive's annual state-of-the-web study: lab and field data (Lighthouse, CrUX) across millions of URLs.
+- Problem: Individual case studies can mislead; the field needs distribution-level data on Core Web Vitals, INP adoption, and resource weights.
+- Change: Continuous crawl infrastructure plus published analysis of CWV pass rates, metric adoption, and the heaviest resources per page.
+- Measured result: Year-over-year distributions for every performance metric (figures in the chapters).
+- Transferable rule: Benchmark your own site against the web-wide distributions, not against folklore; the Almanac is the reference dataset for what "good" means in practice (the distribution context for WEB-01/02/12/13).
+
+## WEB-24: Faster arXiv: a first-party CDN rollout
+- Source: [Faster arXiv with Fastly, arXiv blog](https://blog.arxiv.org/2023/12/18/faster-arxiv-with-fastly/) (primary)
+- Context: arXiv, the nonprofit paper repository serving huge PDF traffic worldwide.
+- Problem: Slow international downloads for a cache-friendly, mostly-static workload.
+- Change: Put a CDN (Fastly) in front with a caching policy tuned to the content; measure download times before/after.
+- Measured result: Measurably faster, more reliable global downloads (figures in the post).
+- Transferable rule: For static-heavy workloads, the CDN is the single highest-leverage change; the engineering is in the cache policy (what to cache, how long, purge paths), not the setup.

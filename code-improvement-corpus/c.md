@@ -87,3 +87,11 @@
 - Change: Refactor to a provider architecture: algorithm implementations live behind a stable core API and can be loaded at runtime.
 - Measured result: Shipping since 3.0 (2021) and adopted in RHEL 10's crypto stack; the refactor's value is modularity and compliance rather than raw speed.
 - Transferable rule: Not every improvement is a speedup: re-architecting the extension points of a huge C library (stable core, swappable modules) is how you make security audits and compliance tractable.
+
+## C-12: OpenSSL CVEs by version: the refactored era in numbers
+- Source: [OpenSSL CVEs by version: 1.0.2 to 4.x, LegacyMind](https://www.legacymind.de/en/knowledge/openssl-cves) (secondary); raw data: [OpenSSL vulnerability advisories](https://www.openssl.org/news/vulnerabilities.html) (primary)
+- Context: Follow-up to C-11: what the 3.x provider-era CVE record looks like against 1.x.
+- Problem: Does a large architectural refactor change the vulnerability curve?
+- Change: None in this case; this is the measurement side: CVE counts and severity distributions per major version line, from the official advisory list.
+- Measured result: The analysis compares CVE counts and severities across 1.0.2/1.1.1/3.x (figures at the source); interpret with care since 3.x is younger and its advisory cadence differs.
+- Transferable rule: After a big refactor, go back and measure the bug curve against the old era, with the caveats stated; without that loop, architectural claims stay unfalsifiable (DG-11's spirit applied to security).

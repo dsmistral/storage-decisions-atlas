@@ -20,12 +20,12 @@ Source types: engineering blogs, conference talks, official release notes, post-
 | File | Contents |
 | --- | --- |
 | LEDGER.md | Index of all case IDs with one-line summaries |
-| python.md | PY-01 .. PY-10 |
-| c.md | C-01 .. C-11 |
-| cpp.md | CPP-01 .. CPP-13 |
+| python.md | PY-01 .. PY-11 |
+| c.md | C-01 .. C-12 |
+| cpp.md | CPP-01 .. CPP-14 |
 | javascript.md | JS-01 .. JS-12 (JS-04/05 are TypeScript cases) |
-| html-css.md | WEB-01 .. WEB-22 (WEB-14/15 and WEB-22 are video/media cases) |
-| java.md | JV-01 .. JV-09 |
+| html-css.md | WEB-01 .. WEB-24 (WEB-14/15, WEB-22 are video/media; WEB-21 network; WEB-23 datasets; WEB-24 CDN) |
+| java.md | JV-01 .. JV-10 |
 | rust.md | RS-01 .. RS-17 |
 | decision-guides.md | DG-01 .. DG-15, cross-cutting "which way and when" material (DG-12 databases, DG-14/15 caching) |
 
@@ -44,4 +44,4 @@ Source types: engineering blogs, conference talks, official release notes, post-
 
 ## Status
 
-Seed set gathered 2026-12-02 (~40 cases); seven further sweeps the same day brought the corpus to 100 cases.
+Seed set gathered 2026-12-02 (~40 cases); eight further sweeps the same day brought the corpus past 105 cases.
