@@ -137,11 +137,11 @@
 | WEB-28 | HTML/CSS | architecture | Wikimedia's Thumbor migration for on-demand thumbnails | primary |
 | DG-18 | cross | decision/database | SQLite in production: WAL and the concurrency model | mixed |
 
-| DP-* | per language | decision points | decision-points.md: 81 entries (DP-PY-1..15, DP-C-1..11, DP-CPP-1..10, DP-RS-1..12, DP-JV-1..11, DP-JS-1..10, DP-WEB-1..11) | mixed |
+| DP-* | per language | decision points | decision-points.md: 80 entries (DP-PY-1..15, DP-C-1..11, DP-CPP-1..10, DP-RS-1..12, DP-JV-1..11, DP-JS-1..10, DP-WEB-1..11) | mixed |
 
 ## To hunt (next sessions)
 
-Priority 2026-12-03: decision-points.md is at 81 DP-* entries (Python 15, C 11, C++ 10, Rust 12, Java 11, JS 10, HTML/CSS 11). Second-tier sweep done. Remaining gathering is opportunistic; the center of gravity moves to the book itself.
+Priority 2026-12-03: decision-points.md is at 80 DP-* entries (Python 15, C 11, C++ 10, Rust 12, Java 11, JS 10, HTML/CSS 11). Second-tier sweep done. Remaining gathering is opportunistic; the center of gravity moves to the book itself.
 
 - Remaining second-tier ideas (pick up as needed): Python asyncio patterns (queues, task groups); C atomics and memory ordering; C++ concurrency (std::thread vs jthread vs executors); Java concurrency beyond DP-JV-1 (CompletableFuture vs virtual threads); JS module bundler outputs; CSS masonry/anchor positioning when stable.
 - Book work (now the priority): draft the first sample chapter under manuscript/ to prove the FORMAT.md pipeline end to end; SVG figure inventory per chapter arc; finalize build.py against real Quarto output.
