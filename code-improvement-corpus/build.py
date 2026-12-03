@@ -104,7 +104,7 @@ def validate_chapter(path: Path, volume: str, rel: str, case_ids: set[str], dp_i
     parse_frontmatter(text, volume, rel)
     body = FRONTMATTER_RE.sub("", text, count=1) if FRONTMATTER_RE.match(text) else text
     # fenced code blocks are literal text: strip them before heading checks
-    body_no_code = re.sub(r"^\`\`\`.*?^\`\`\`", "", body, flags=re.MULTILINE | re.DOTALL)
+    body_no_code = re.sub(r"^```.*?^```", "", body, flags=re.MULTILINE | re.DOTALL)
 
     h1s = re.findall(r"^# (.+)$", body_no_code, re.MULTILINE)
     if len(h1s) != 1:
