@@ -137,7 +137,7 @@
 | WEB-28 | HTML/CSS | architecture | Wikimedia's Thumbor migration for on-demand thumbnails | primary |
 | DG-18 | cross | decision/database | SQLite in production: WAL and the concurrency model | mixed |
 
-| DP-* | per language | decision points | decision-points.md: 33 entries (DP-PY-1..6, DP-C-1..3, DP-CPP-1..4, DP-RS-1..5, DP-JV-1..5, DP-JS-1..3, DP-WEB-1..6) | mixed |
+| DP-* | per language | decision points | decision-points.md: 32 entries (DP-PY-1..6, DP-C-1..3, DP-CPP-1..4, DP-RS-1..5, DP-JV-1..5, DP-JS-1..3, DP-WEB-1..6) | mixed |
 
 ## To hunt (next sessions)
 

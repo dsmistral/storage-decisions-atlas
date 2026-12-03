@@ -192,7 +192,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 
 ### DP-JV-5: Bulk processing: streams vs loops vs parallel streams
 - The ways: for/enhanced-for loops, sequential streams, parallel streams, primitive streams.
-- Decision rule: readability first (streams for transformations, loops for side-effecting iteration); parallel streams only for large, CPU-bound, split-friendly work — measure (they can be slower).
+- Decision rule: readability first (streams for transformations, loops for side-effecting iteration); parallel streams only for large, CPU-bound, split-friendly work, so measure (they can be slower).
 - Guidance: [Streams vs Loops in Java, Baeldung](https://www.baeldung.com/java-streams-vs-loops), [When to Use a Parallel Stream in Java, Baeldung](https://www.baeldung.com/java-when-to-use-parallel-stream)
 - Corpus grounding: JV-03/JV-04 (measure, and know where allocation goes)
 
