@@ -223,3 +223,154 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - Decision rule: same image, many resolutions → srcset; different crops/formats → picture; below-fold → lazy; hero → fetchpriority high and never lazy.
 - Guidance: [Using responsive images in HTML, MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images), [<picture>, MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture)
 - Corpus grounding: WEB-04, WEB-10, WEB-20, WEB-24, WEB-28
+
+### DP-PY-7: Handling errors: try/except (EAFP) vs checking first (LBYL) vs custom hierarchies
+- The ways: try/except (EAFP, Pythonic), if-checks before acting (LBYL), catching broad Exception vs specific types, custom exception hierarchies, exceptions as control flow, logging and re-raising.
+- Decision rule: EAFP for normal code (it avoids races and is idiomatic); catch the narrowest type that can be handled; define a small custom hierarchy per package so callers can catch one base class; never swallow exceptions silently.
+- Guidance: [Errors and Exceptions, official Python tutorial](https://docs.python.org/3/tutorial/errors.html), [Python's raise: Effectively Raising Exceptions, Real Python](https://realpython.com/python-raise-exception/)
+- Corpus grounding: PY-05 (type-checked 4M lines: error contracts become visible), DP-PY-2 (lazy logging args pair with error logging)
+
+### DP-PY-8: Resource cleanup: with vs try/finally vs contextlib vs async with
+- The ways: try/finally (manual), with statement + __enter__/__exit__, contextlib decorators/generators (contextmanager, closing, ExitStack), async with for async resources, atexit (last resort).
+- Decision rule: always scope-bound cleanup via with; compose many managers with ExitStack; use contextmanager for one-off helpers; async resources need async with (asyncio case PY-09).
+- Guidance: [contextlib module docs, official](https://docs.python.org/3/library/contextlib.html), [Python Context Managers: Master with, async with and Resource Safety, DEV](https://dev.to/kaushikcoderpy/python-context-managers-master-with-async-with-resource-safety-2026-114o)
+- Corpus grounding: PY-09 (async rewrite), PY-06 (fork/CoW: cleanup and state discipline)
+
+### DP-PY-9: Logging: print vs logging vs structured logs
+- The ways: print (throwaway/debug), logging module (levels, handlers, formatters), lazy %-formatting, structured logging (JSON), third-party (loguru, structlog).
+- Decision rule: anything that must survive past development goes through logging; use lazy %-args so disabled levels cost nothing (DP-PY-2); structured logs when machines read them.
+- Guidance: [logging best practices, Real Python reference](https://realpython.com/ref/best-practices/logging/), [Python Logging Best Practices, SigNoz](https://signoz.io/guides/python-logging-best-practices/), [Why use logging instead of print, Stack Overflow](https://stackoverflow.com/questions/6918493/in-python-why-use-logging-instead-of-print)
+- Corpus grounding: PY-08 (efficiency program: measurement culture starts with logs), PY-10 (py-spy complements logs)
+
+### DP-PY-10: Collections: list vs deque vs heapq vs dict/set vs array
+- The ways: list (all-purpose, O(n) inserts at front), collections.deque (O(1) ends), heapq (priority), dict/set (membership), array/bytes (compact numerics), numpy (vectorized).
+- Decision rule: membership and lookups → dict/set; queues and sliding windows → deque; priority scheduling → heapq; bulk numeric data → array/numpy; list otherwise.
+- Guidance: [Common Python Data Structures, Real Python](https://realpython.com/python-data-structures/), [Stop Using Lists for Everything, Medium](https://medium.com/the-pythonworld/stop-using-lists-for-everything-these-data-structures-are-better-4387240e2e2f)
+- Corpus grounding: PY-04 (per-instance memory), PY-02 (algorithm/data choice before runtime change)
+
+### DP-PY-11: Testing: unittest vs pytest styles vs property-based
+- The ways: unittest (xUnit, stdlib), pytest (plain asserts, fixtures, parametrize), property-based testing (Hypothesis), doctests, mock vs real objects.
+- Decision rule: pytest for new code (less ceremony, better failure output); fixtures for setup seams; property-based for parsers and pure functions; keep the suite fast enough to run constantly.
+- Guidance: [Pytest vs unittest vs hypothesis: Python testing frameworks in 2026, DEV](https://dev.to/ayinedjimi-consultants/pytest-vs-unittest-vs-hypothesis-python-testing-frameworks-in-2026-bc2), [Hypothesis and Pytest for Property-Based Testing, Pytest with Eric](https://pytest-with-eric.com/pytest-advanced/hypothesis-testing-python/)
+- Corpus grounding: PY-05 (Dropbox reliability program), C-03/C-06 (the same test-depth lesson in C: fuzzing and MC/DC)
+
+### DP-PY-12: Typing: none vs hints vs mypy strictness ladder
+- The ways: no annotations, partial hints on boundaries, full annotations with mypy, mypy --strict, pyright, runtime-enforced types (pydantic).
+- Decision rule: annotate public boundaries first; raise strictness gradually (the Dropbox program did exactly this); treat types as the cheap first reliability tool before tests.
+- Guidance: [mypy documentation](https://mypy.readthedocs.io/), [Type Hints in Production Python: Generics, Protocols, mypy --strict, DjangoZen](https://www.djangozen.com/tutorials/type-hints-in-production-python-generics-protocols-mypy-strict-and-pydantic-v2/)
+- Corpus grounding: PY-05 (4M lines typed), DP-PY-6 (Protocol vs ABC)
+
+## C volume (continued)
+
+### DP-C-4: const discipline: where const goes and what it buys
+- The ways: const on locals, const parameters, const T* vs T* const vs const T* const, const on struct members, #define vs enum vs const, const in APIs.
+- Decision rule: mark what should not change, starting at API boundaries; const on pointer targets documents and enforces read-only access; it is documentation first and (only sometimes) an optimization hint.
+- Guidance: [const in C: where to put it and what it actually protects](https://onlinecompilerc.com/const-correctness-c-pointers/), [Does const-correctness boost compiler optimizations, codegenes](https://www.codegenes.net/blog/does-const-correctness-give-the-compiler-more-room-for-optimization/), [Const Correctness, C++ FAQ](https://isocpp.org/wiki/faq/const-correctness)
+- Corpus grounding: C-02 (curl's safety practices), C-01 (CVE classes start as wrong assumptions about who may write what)
+
+### DP-C-5: Undefined behavior: teach the catalog, then distrust it
+- The ways: relying on UB-free code by discipline, compiler flags that turn UB classes into traps (UBSan, -ftrapv), static analysis, CERT rules, testing with sanitizers in CI.
+- Decision rule: know the big UB families (overflow, out-of-bounds, aliasing, unsequenced evaluation, use-after-free); build with sanitizers in tests; never "fix" UB by reasoning about what the compiler happens to do today.
+- Guidance: [Undefined Behaviour in C: what the standard actually says, flash-gordon.me.uk](https://flash-gordon.me.uk/undefined-behavior-in-c/), [Undefined behavior, cppreference](http://en.cppreference.com/w/c/language/behavior.html), [Undefined Behaviour in C and C++: Security Guide](https://nhimg.org/undefined-behaviour-in-c-and-cpp-guide)
+- Corpus grounding: C-01/C-05 (UB is the CVE engine), C-10 (AddressSanitizer), C-06 (OSS-Fuzz)
+
+### DP-C-6: Copying strings: strcpy vs strncpy vs strlcpy vs strscpy
+- The ways: strcpy (no bounds), strncpy (pads, may not terminate), strlcpy (BSD, truncates safely, no error detail), strscpy (Linux kernel: bounds + error code + never unbounded reads), snprintf as a portable fallback.
+- Decision rule: never strcpy into untrusted-size buffers; prefer a bounded copy that returns what happened (strscpy-style); beware strncpy's silent non-termination; the Linux kernel retired strlcpy for exactly these reasons.
+- Guidance: [Ushering out strlcpy, LWN](https://lwn.net/Articles/905777/), [The many ways to copy a string in C, Martyn Afford](https://mafford.com/text/the-many-ways-to-copy-a-string-in-c/), [strcpy, strncpy, strlcpy and strscpy, Dan Carpenter](https://staticthinking.wordpress.com/2023/10/30/strcpy-strncpy-strlcpy-and-strscpy/), [strXcpy comparison, pmhahn](https://pmhahn.github.io/strXfunc/)
+- Corpus grounding: C-07 (kernel retires strlcpy for strscpy), C-04 (Heartbleed: the cost of a missed bounds relationship)
+
+## C++ volume (continued)
+
+### DP-CPP-5: Polymorphism: virtual functions vs templates vs std::variant
+- The ways: inheritance + virtual dispatch (runtime choice, cache-hostile vtables), templates/CRTP (compile-time, code bloat risk), std::variant + std::visit (closed set, branchy), function refs/std::function.
+- Decision rule: runtime-open sets → virtuals; type known at compile time and perf-critical → templates; small closed sets of alternatives → variant; games often hand-roll the fastest of these (CPP-13 did dispatch without RTTI).
+- Guidance: [Compile-time vs run-time polymorphism in C++, Stack Overflow](https://stackoverflow.com/questions/16875989/compile-time-vs-run-time-polymorphism-in-c-advantages-disadvantages), [Compile-time vs Run-time Polymorphism with Examples, cppmonk](https://cppmonk.com/compile-time-vs-run-time-polymorphism-in-cpp/)
+- Corpus grounding: CPP-06 (data-oriented design: layout beats dispatch), CPP-13 (custom dynamic_cast), CPP-01 (let the compiler specialize)
+
+### DP-CPP-6: Returning objects: RVO/NRVO vs move vs pointers
+- The ways: returning by value (compulsory copy elision / NRVO), std::move in returns (often pessimizes), out-parameters, heap + unique_ptr return, optional/expected returns.
+- Decision rule: return by value by default; the elision rules make it free in the common case; do not std::move local returns; out-params only when elision cannot apply.
+- Guidance: [C++11 return value optimization or move, Stack Overflow](https://stackoverflow.com/questions/17473753/c11-return-value-optimization-or-move), [Return Value Optimization, cppcheatsheet](https://cppcheatsheet.com/notes/cpp/cpp_rvo.html)
+- Corpus grounding: CPP-01/DG-04 (compiler-level wins), DP-CPP-3 (containers: vector-of-value is the fast default)
+
+### DP-CPP-7: Resource management: manual pairs vs RAII vs smart pointers
+- The ways: new/delete or fopen/fclose in mirrored pairs, try/catch cleanup, RAII guard classes, unique_ptr/shared_ptr (DP-CPP-2), scope guards.
+- Decision rule: every resource gets an owner object whose destructor releases it (RAII); manual pairs only inside such owners; this single rule is what makes exceptions safe.
+- Guidance: [Resource acquisition is initialization, Wikipedia](https://en.wikipedia.org/wiki/Resource_acquisition_is_initialization), [RAII, GeeksforGeeks](https://www.geeksforgeeks.org/cpp/resource-acquisition-is-initialization/)
+- Corpus grounding: C-09 (MiraclePtr: mechanical cleanup of what RAII discipline prevents), C-05 (memory bug classes), DP-C-1 (the C answer to the same problem)
+
+## JavaScript volume (continued)
+
+### DP-JS-4: Equality: == vs === vs Object.is
+- The ways: loose equality (coerces), strict equality (no coercion), Object.is (NaN/-0 aware), sameValueZero (includes).
+- Decision rule: default ===; know == only for null/undefined idiom (x == null); Object.is when NaN or -0 semantics matter; a linter rule pins the team choice.
+- Guidance: [Equality comparisons and sameness, MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness), [Strict equality (===), MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Strict_equality)
+- Corpus grounding: JS-04/JS-05 (TypeScript catches coercion-class bugs at scale)
+
+### DP-JS-5: this binding: regular functions vs arrows vs bind/call/apply
+- The ways: regular functions (this by call site), arrow functions (lexical this), bind/call/apply (explicit), class fields (auto-bound), methods vs standalone.
+- Decision rule: arrows for callbacks that should inherit this; regular functions/methods for object APIs; avoid bind-based patches where a class field or arrow is clearer.
+- Guidance: [Arrow function expressions, MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions), [Regular Functions vs Arrow Functions, DEV](https://dev.to/miasalazar/regular-functions-vs-arrow-functions-in-javascript-528n)
+- Corpus grounding: JS-01 (V8 keeps code optimized when shapes stay monomorphic; consistent function style helps)
+
+### DP-JS-6: DOM updates: innerHTML vs createElement vs template vs framework reconciliation
+- The ways: innerHTML strings (fast to write, XSS-prone, nukes listeners), createElement/appendChild (safe, verbose), <template> + clone, DocumentFragment batching, framework VDOM/signals reconciliation.
+- Decision rule: never innerHTML untrusted input; big static chunks → template/fragment; dynamic fine-grained updates → targeted node updates or a signals model (JS-09); measure: the naive benchmark answer is often wrong.
+- Guidance: [innerHTML vs createElement for complex structures, Stack Overflow](https://stackoverflow.com/questions/737307/javascript-is-it-better-to-use-innerhtml-or-lots-of-createelement-calls-to-ad), [HTML strings vs the DOM API: from a small benchmark to a surprising result, DEV](https://dev.to/dariomannu/html-strings-vs-the-dom-api-from-a-small-benchmark-to-a-surprising-result-5fo6)
+- Corpus grounding: JS-03 (virtualization), JS-09 (signals vs VDOM), JS-02 (bridge traffic in React Native)
+
+## HTML/CSS volume (continued)
+
+### DP-WEB-7: Color: hex/rgb vs hsl vs oklch
+- The ways: hex/rgb (device sRGB values), hsl (human-ish but not perceptually uniform), oklch (perceptual, wide-gamut ready), color-mix, named colors.
+- Decision rule: define palettes in oklch (even lightness = predictable tints/shades, P3-ready); keep hex only as an interchange format; hsl gradients have visible lightness banding.
+- Guidance: [OKLCH in CSS: why we moved from RGB and HSL, Evil Martians](https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl), [CSS Color Formats: HEX, RGB, HSL, oklch, DEV](https://dev.to/snappy_tools/css-color-formats-a-practical-guide-to-hex-rgb-hsl-and-oklch-2fjg)
+- Corpus grounding: pairs with DP-WEB-2 (units) and DP-WEB-8 (layers): the presentation-choices cluster; WEB-26 (Almanac usage data)
+
+### DP-WEB-8: Cascade management: specificity fights vs @layer vs naming conventions
+- The ways: !important wars, specificity scoring tricks, naming conventions (BEM), @layer cascade layers, CSS modules/scoping per component, utility-first systems.
+- Decision rule: declare intent with @layer (reset < base < components < overrides) instead of out-typing selectors; BEM or scoped styles inside layers; reserve !important for genuinely last-word utilities.
+- Guidance: [Cascade Layers Guide, CSS-Tricks](https://css-tricks.com/css-cascade-layers/), [Cascade layers, MDN Learn](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Cascade_layers), [Specificity, MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity)
+- Corpus grounding: WEB-19/WEB-27 (framework pipelines that manage style delivery), WEB-03 (CLS discipline is easier with component-scoped styles)
+
+### DP-WEB-9: Positioning: static/relative vs absolute vs fixed vs sticky
+- The ways: normal flow (static), relative offset, absolute (out of flow, anchored to positioned ancestor), fixed (viewport-anchored), sticky (scroll-captured), transform-based compositing.
+- Decision rule: layout in flow; absolute only inside reserved containers; fixed for chrome-level UI (mind keyboard/viewport bugs on mobile); sticky for headers/section nav; anything that moves a box must not shift the page's geometry (WEB-03's CLS rule).
+- Guidance: [position, MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position), [CSS Positioning: absolute, relative, fixed, sticky, DEV](https://dev.to/ridoy_hasan/css-positioning-absolute-relative-fixed-and-sticky-5hfp)
+- Corpus grounding: WEB-03 (Telegraph CLS from ads/embeds), WEB-16 (Yahoo! JAPAN CLS fixes)
+
+## Java volume (continued)
+
+### DP-JV-6: Collections: ArrayList vs LinkedList vs HashMap vs TreeMap
+- The ways: ArrayList (contiguous, amortized append, O(1) index), LinkedList (O(1) splice, terrible locality), HashMap (O(1) expected), TreeMap (ordered, O(log n)), ArrayDeque, primitive-specialized streams/lists.
+- Decision rule: ArrayList default; HashMap for keyed lookup; TreeMap only when sorted iteration is required; LinkedList almost never (locality beats splice); box-free primitives where hot.
+- Guidance: [ArrayList vs LinkedList vs HashMap, Baeldung](https://www.baeldung.com/java-arraylist-vs-linkedlist-vs-hashmap), [Java Collections Framework: choosing the right structure](https://ankurm.com/java-collections-framework-choosing-right-data-structure/)
+- Corpus grounding: JV-03 (allocation rate doctrine), JV-06 (LMAX: contiguous ring buffer beats pointer-chasing structures)
+
+### DP-JV-7: Exceptions: checked vs unchecked vs error signaling
+- The ways: checked exceptions (compiler-enforced), unchecked (RuntimeException family), Errors (do not catch), Result-style libraries, sealed hierarchies + pattern matching (newer style).
+- Decision rule: unchecked for programming errors and modern API boundaries; checked only when recovery is a documented part of the caller's job (file formats, protocols); never swallow; keep exception creation cheap on hot paths.
+- Guidance: [Checked and Unchecked Exceptions, Baeldung](https://www.baeldung.com/java-checked-unchecked-exceptions), [When to choose checked and unchecked exceptions, Stack Overflow](https://stackoverflow.com/questions/27578/when-to-choose-checked-and-unchecked-exceptions)
+- Corpus grounding: JV-03/JV-04 (profiling finds where hidden costs live), JV-02 (virtual threads: blocking operations interplay with exception flow)
+
+## Rust volume (continued)
+
+### DP-RS-6: Smart pointers: Box vs Rc vs Arc
+- The ways: Box (single owner, heap), Rc (shared, single-threaded), Arc (shared, atomic, thread-safe), Weak (break cycles), plain references when borrowing suffices.
+- Decision rule: borrow first; Box for recursive/large single-owner data; Rc inside one thread; Arc only across threads (atomics are not free, RS-02 counted them); Weak to break reference cycles.
+- Guidance: [When to Use Box vs Rc vs Arc in Rust, Rust FAQ](https://www.rustfaq.org/en/when-to-use-box-vs-rc-vs-arc-in-rust/), [Comparing Rust's Smart Pointers, DEV](https://dev.to/trish_07/comparing-rusts-smart-pointers-box-rc-and-arc-25c0)
+- Corpus grounding: RS-02 (Cloudflare's 100 TB: every per-entry indirection and atomic counted), RS-01 (ownership made the Go→Rust rewrite drop GC spikes)
+
+### DP-RS-7: Project structure: single crate vs cargo workspaces vs feature flags
+- The ways: one crate, multi-crate workspace, workspace + [patch], feature flags for optional deps, dev-dependencies and integration tests/ layout.
+- Decision rule: split a workspace when compile times or ownership boundaries demand it; features for optional integrations, not for variants that should be separate crates; keep the public API crate thin.
+- Guidance: [Cargo Workspaces, The Rust Book](https://doc.rust-lang.org/book/ch14-03-cargo-workspaces.html), [Workspaces, The Cargo Book](https://doc.rust-lang.org/cargo/reference/workspaces.html), [Features, The Cargo Book](https://doc.rust-lang.org/cargo/reference/features.html)
+- Corpus grounding: no direct case yet; RS-13 (InfluxDB 3 rebuild) and RS-04 (Pingora) are the natural study cases for crate organization
+
+### DP-RS-8: Testing: unit in-crate vs tests/ vs doc tests
+- The ways: #[test] functions inside source modules (unit), tests/ directory (integration, only public API), doc tests (examples that must compile), cargo test + criterion benches, property testing (proptest/quickcheck).
+- Decision rule: unit tests next to the code for internals; tests/ for the public contract; doc tests keep examples honest; benches only for measured hot paths (RS-12's redesign was bench-driven).
+- Guidance: [Testing, The Rust Book](https://doc.rust-lang.org/book/ch11-00-testing.html)
+- Corpus grounding: RS-03 (Stylo parallel correctness), RS-12 (Tokio's bench-driven redesign), C-03 (the same test-depth doctrine in C)
+

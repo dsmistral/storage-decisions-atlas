@@ -137,17 +137,13 @@
 | WEB-28 | HTML/CSS | architecture | Wikimedia's Thumbor migration for on-demand thumbnails | primary |
 | DG-18 | cross | decision/database | SQLite in production: WAL and the concurrency model | mixed |
 
-| DP-* | per language | decision points | decision-points.md: 32 entries (DP-PY-1..6, DP-C-1..3, DP-CPP-1..4, DP-RS-1..5, DP-JV-1..5, DP-JS-1..3, DP-WEB-1..6) | mixed |
+| DP-* | per language | decision points | decision-points.md: 55 entries (DP-PY-1..12, DP-C-1..6, DP-CPP-1..7, DP-RS-1..8, DP-JV-1..7, DP-JS-1..6, DP-WEB-1..9) | mixed |
 
 ## To hunt (next sessions)
 
-Priority 2026-12-02: grow decision-points.md toward 15-25 DP-* entries per language volume; each entry needs its guidance links and corpus grounding. Also mirror the Quarto book-structure guidance from quarto.org into FORMAT.md, then plan build.py design and the SVG figure inventory.
+Priority 2026-12-02: decision-points.md is at 55 DP-* entries (12 per-language decision points for Python, 6 for C, 7 for C++, 8 for Rust, 7 for Java, 6 for JS, 9 for HTML/CSS). Finish the first-tier lists, then the second tier; each entry needs its guidance links and corpus grounding.
 
-- Python: exceptions (raise vs return vs logging), context managers (with vs try/finally vs async with), logging (print vs logging vs structured), data structures (list vs deque vs heap vs dict views), testing (pytest styles, fixtures, property-based), typing (mypy strictness ladder).
-- C: string handling (strcpy family vs strlcpy vs strscpy), const discipline, undefined behavior catalog (UBSan, CERT).
-- C++: templates vs runtime polymorphism, move semantics and RVO, RAII resource patterns, optional/variant vs unions.
-- JS: coercion and equality, this/arrows/closures, DOM update strategies (innerHTML vs createElement vs templates), event delegation.
-- HTML/CSS: color spaces (sRGB vs P3), cascade layers and specificity management, position/sticky layouts, forms and validation.
-- Java: collections choice matrix, checked vs unchecked exceptions, interfaces vs abstract classes, generics and wildcards.
-- Rust: Box/Rc/Arc choice, error design beyond thiserror/anyhow, cargo workspaces and feature flags, testing styles.
+- First tier (open): C++ optional/variant vs unions; JS event delegation; HTML/CSS forms and native validation; Java interfaces vs abstract classes; Java generics and wildcards (PECS).
+- Second tier: Python decorators vs explicit composition; generators/iterators vs eager lists; C preprocessor macros vs inline functions; C++ constexpr vs templates; JS Node streams vs buffers; CSS grid/flex advanced patterns; Java sealed interfaces and pattern matching; Rust iterator trait design; cargo feature-flag discipline.
+- Book structure: mirror the Quarto book guidance (https://quarto.org/docs/books/) into FORMAT.md; plan build.py design; SVG figure inventory per chapter arc.
 - Case hunting continues at lower priority; still-open case slots: signals adoption from major apps; first-party cost-per-request posts; YouTube encoder deep-dives; Postgres first-party war stories.

@@ -74,3 +74,8 @@ code-improvement-corpus/
 ## Case links
 
 - Corpus cases are referenced by ID (e.g., PY-03, DG-08) and resolved against LEDGER.md; chapters never paste case content, they summarize and point.
+
+## References
+
+- Quarto books (project structure, chapters in _quarto.yml): https://quarto.org/docs/books/
+- Quarto cross-references (figures, equations): https://quarto.org/docs/authoring/crossrefs.html
