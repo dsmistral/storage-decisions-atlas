@@ -430,3 +430,43 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - Guidance: [PECS: Producer Extends, Consumer Super, HowToDoInJava](https://howtodoinjava.com/java/generics/java-generics-what-is-pecs-producer-extends-consumer-super/)
 - Corpus grounding: JV-03 (allocation discipline: typed APIs avoid boxing and casts)
 
+### DP-C-7: Linking: static vs dynamic
+- The ways: static linking (everything in one binary), dynamic linking (.so/.dll shared), LTO-across-boundaries, dlopen plugins, semi-static (glibc excepted).
+- Decision rule: static for deployment simplicity and startup (no ABI hunting), dynamic for shared security updates and memory across many processes; either way, pin and audit what you actually linked (C-02's supply-chain discipline).
+- Guidance: [Static linking vs dynamic linking, Stack Overflow](https://stackoverflow.com/questions/1993390/static-linking-vs-dynamic-linking), [Static vs Dynamic Linking: profiling and optimization insights, codegenes](https://www.codegenes.net/blog/static-linking-vs-dynamic-linking/), [Static vs Dynamic Linking, Baeldung CS](https://www.baeldung.com/cs/static-dynamic-linking-differences)
+- Corpus grounding: C-02 (curl: knowing your dependency surface is a security practice), C-11 (OpenSSL 3.0 providers: swapping crypto implementations)
+
+### DP-C-8: Testing C: frameworks and the harness decision
+- The ways: hand-rolled assert mains, Unity (small, embedded-friendly), CCheck/CMock, CTest + CMake harness, fuzzing (libFuzzer/AFL via OSS-Fuzz), sanitizer builds in CI.
+- Decision rule: a real framework from day one (Unity if embedded); run every test under ASan/UBSan; fuzz the parsers — C's bug classes (C-01, C-05) are exactly what fuzzing finds.
+- Guidance: [Unity: simple unit testing for C, ThrowTheSwitch](https://github.com/ThrowTheSwitch/Unity), [On-target embedded testing with CMake and CTest, MCU on Eclipse](https://mcuoneclipse.com/2023/12/18/modern-on-target-embedded-system-testing-with-cmake-and-ctest/)
+- Corpus grounding: C-03 (SQLite MC/DC coverage), C-06 (OSS-Fuzz), C-10 (AddressSanitizer)
+
+### DP-C-9: Compact state: bit fields vs bitmask vs struct members
+- The ways: full-width struct members, bit fields (compiler-laid-out), manual masks (flags |= BIT), packed structs with offsets, arrays of bytes.
+- Decision rule: readability first (plain members) unless the structure is a protocol or the count is huge; bit fields for hardware/protocol layouts; manual masks when you need exact control; never assume layout across ABIs.
+- Guidance: [When to use bit-fields in C, Stack Overflow](https://stackoverflow.com/questions/24933242/when-to-use-bit-fields-in-c), [Bit Fields in C Explained, DEV](https://dev.to/amanprasad/bit-fields-in-c-explained-how-they-work-and-why-they-matter-34i9)
+- Corpus grounding: DG-08 (data layout beats object design), RS-02 (per-entry constants won by compact state)
+
+## Rust volume (continued)
+
+### DP-RS-9: Dispatch: dyn trait objects vs generics (impl Trait)
+- The ways: generics with trait bounds (static dispatch, monomorphized), dyn Trait (vtable, dynamic dispatch), enums for closed sets, boxed closures (Box<dyn Fn>).
+- Decision rule: generics by default (zero cost, but code-size cost); dyn at true plugin/heterogeneous boundaries (and inside collections of mixed types); enums when the set is closed and small.
+- Guidance: [dyn Trait vs. alternatives, Learning Rust (quinedot)](https://quinedot.github.io/rust-learning/dyn-trait-vs.html), [dyn Trait and impl Trait in Rust, ncameron.org](https://www.ncameron.org/blog/dyn-trait-and-impl-trait-in-rust/)
+- Corpus grounding: RS-02 (indirections counted), RS-12 (Tokio: the task abstraction blends both)
+
+### DP-RS-10: Async control flow: timeouts, cancellation, select
+- The ways: tokio::time::timeout, select! over futures, CancellationToken, drop-as-cancellation (futures are lazy), abort (blunt instrument).
+- Decision rule: every external call gets a timeout; cancellation is cooperative, so long loops must poll the token; prefer dropping futures over abort; never assume a cancelled task finished its writes.
+- Guidance: [Cooperative cancellation in async Rust, Rust FAQ](https://www.rustfaq.org/en/how-to-implement-cooperative-cancellation-in-async-rust/), [Timeouts in async Rust, Rust FAQ](https://www.rustfaq.org/en/how-to-handle-timeouts-in-async-rust/), [Async Rust with Tokio guide, Rustify](https://rustify.rs/articles/async-rust-tokio-guide-2026)
+- Corpus grounding: RS-16 (production Tokio tuning), RS-04 (Pingora at internet scale)
+
+## JavaScript volume (continued)
+
+### DP-JS-8: Binary data: Buffer vs streams vs blobs
+- The ways: readFile into memory (Buffer), streams (constant memory, backpressure), Blob/File in browsers, ArrayBuffer/TypedArrays, Web Streams standard.
+- Decision rule: streams for anything unbounded or larger than comfortable memory; buffers for small, whole-item data; TypedArrays when doing math on bytes; backpressure is the reason streams exist.
+- Guidance: [When to use streams and when buffer, gist](https://gist.github.com/kirilkirkov/7669d8c26990c9c40eb85c961933ab6a), [Node.js Streams and Buffers guide, Medium](https://medium.com/@rishiofficial1820/mastering-node-js-streams-and-buffers-a-complete-developers-guide-9cf61f9acb1a)
+- Corpus grounding: JS-02 (Discord RN: memory discipline on mobile), WEB-28 (Wikimedia thumbnails: streaming transforms at scale)
+
