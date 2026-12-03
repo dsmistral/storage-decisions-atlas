@@ -30,6 +30,7 @@ Source types: engineering blogs, conference talks, official release notes, post-
 | decision-guides.md | DG-01 .. DG-18, cross-cutting "which way and when" material (DG-12/17/18 databases, DG-14/15 caching, DG-16 Go GC) |
 | decision-points.md | Per-language "all the ways and which when" inventory (80 DP-* entries), the multi-volume skeleton |
 | FORMAT.md | Book format standard: Quarto + Markdown layout, chapter arc, SVG and formula rules, build.py contract |
+| build.py | Build script: validates layout (frontmatter, one H1, numbering, assets, SVGs, case/DP IDs), orders chapters, renders each volume with Quarto to site/<volume>/ |
 
 ## Entry format
 
