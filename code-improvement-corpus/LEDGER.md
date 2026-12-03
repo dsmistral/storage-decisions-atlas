@@ -137,12 +137,18 @@
 | WEB-28 | HTML/CSS | architecture | Wikimedia's Thumbor migration for on-demand thumbnails | primary |
 | DG-18 | cross | decision/database | SQLite in production: WAL and the concurrency model | mixed |
 
+| DP-* | per language | decision points | decision-points.md: inventory of "all the ways and which when" per language (DP-PY-1..4, DP-C-1..2, DP-CPP-1..2, DP-RS-1..2, DP-JV-1..2, DP-JS-1, DP-WEB-1..4) | mixed |
+
 ## To hunt (next sessions)
 
-- Python: free-threading adoption stories; py-spy-specific first-party posts (slot largely covered by PY-12).
-- JS: signals adoption from major apps (still open).
-- Cross: "cost per request" first-party posts (still open, four sweeps).
-- C++: named-studio first-party posts beyond Riot/CPP-15.
-- Video/media: YouTube encoder deep-dives (still open); Twitch AV1 follow-ups.
-- Databases: Postgres planner/pooler first-party war stories.
-- Note: ~115 cases, 18 decision guides. Remaining targets are niche; the chapter map from DG-01..18 is the recommended next move.
+Priority shifted 2026-12-02: the book is MULTI-VOLUME (one volume per language, Feynman-spirited, "all the ways and which when"), so gathering now feeds decision-points.md per volume.
+
+- Grow DP-* inventory per language toward 15-25 decision points each (error handling, data structures, concurrency, IO, testing styles, packaging/tooling choices).
+- Python: dataclasses/slots vs pydantic at boundaries; sync vs async ORMs; packaging (pip/poetry/uv); testing (pytest styles).
+- C: string handling ways (char*/strlcpy/strscpy); integer types; UB pitfalls to teach.
+- C++: containers choice matrix; templates vs runtime polymorphism; move semantics teaching cases.
+- JS: state management ways; module systems (ESM vs CJS); DOM update strategies.
+- HTML/CSS: responsive strategies (media queries vs container queries); color spaces; cascade/layers.
+- Java: collections choice matrix; streams vs loops; Optional vs null; records vs Lombok.
+- Rust: async runtimes choice (tokio vs async-std vs smol); interior mutability (Cell/RefCell/Mutex); iterators vs loops.
+- Case hunting continues in parallel at lower priority; still-open case slots: signals adoption from major apps; cost-per-request first-party; YouTube encoder deep-dives; Postgres first-party war stories.
