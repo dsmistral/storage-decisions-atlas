@@ -28,7 +28,7 @@ Source types: engineering blogs, conference talks, official release notes, post-
 | java.md | JV-01 .. JV-10 |
 | rust.md | RS-01 .. RS-17 |
 | decision-guides.md | DG-01 .. DG-18, cross-cutting "which way and when" material (DG-12/17/18 databases, DG-14/15 caching, DG-16 Go GC) |
-| decision-points.md | Per-language "all the ways and which when" inventory (69 DP-* entries), the multi-volume skeleton |
+| decision-points.md | Per-language "all the ways and which when" inventory (81 DP-* entries), the multi-volume skeleton |
 | FORMAT.md | Book format standard: Quarto + Markdown layout, chapter arc, SVG and formula rules, build.py contract |
 
 ## Entry format

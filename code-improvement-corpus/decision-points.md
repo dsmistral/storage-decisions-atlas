@@ -470,3 +470,81 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - Guidance: [When to use streams and when buffer, gist](https://gist.github.com/kirilkirkov/7669d8c26990c9c40eb85c961933ab6a), [Node.js Streams and Buffers guide, Medium](https://medium.com/@rishiofficial1820/mastering-node-js-streams-and-buffers-a-complete-developers-guide-9cf61f9acb1a)
 - Corpus grounding: JS-02 (Discord RN: memory discipline on mobile), WEB-28 (Wikimedia thumbnails: streaming transforms at scale)
 
+### DP-PY-14: Command-line interfaces: argparse vs click vs typer
+- The ways: sys.argv by hand (throwaway), argparse (stdlib, declarative), click (decorator-based, composable), typer (type-hint-driven, built on click), rich UI add-ons.
+- Decision rule: argparse for zero-dependency tools; click/typer when the CLI grows subcommands and shared options; typer when the codebase already leans on type hints (validation for free).
+- Guidance: [Click vs Typer vs Argparse: choosing the right Python CLI framework, DevForge](https://coding-dev-tools.github.io/devforge/blog/click-vs-typer-vs-argparse-python-cli.html), [Comparative study of argparse, click, and typer, Medium](https://medium.com/@mohd_nass/navigating-the-cli-landscape-in-python-a-comparative-study-of-argparse-click-and-typer-480ebbb7172f)
+- Corpus grounding: PY-10 (py-spy attaches to live services: internal CLIs are program infrastructure), PY-08 (efficiency programs live on good measurement tooling)
+
+### DP-PY-15: Adding behavior: decorators vs explicit wrappers vs mixins
+- The ways: decorators (implicit transformation at definition), higher-order wrappers applied by hand, mixins (inheritance), composition of small objects.
+- Decision rule: decorators for cross-cutting concerns (retry, timing, caching) where the caller should not know; explicit wrappers when the transformation affects control flow someone must read; prefer composition over mixins; stacked decorators need naming discipline because tracebacks go through them.
+- Guidance: [Python multiple inheritance or decorators for composable behaviours, Software Engineering Stack Exchange](https://softwareengineering.stackexchange.com/questions/191592/python-multiple-inheritance-or-decorators-for-composable-behaviours), [How Python Decorators Work: closures and wrappers, Python Guruji](https://pythonguruji.com/blog/how-python-decorators-work-closures-and-wrappers)
+- Corpus grounding: PY-10 (profiler hooks are decorators in disguise), DP-PY-6 (Protocol: composition without inheritance)
+
+## C volume (continued)
+
+### DP-C-10: Organizing code: headers vs precompiled headers vs C23 modules
+- The ways: #include headers + guards, header hygiene (only what is needed), precompiled headers (build-time fix), C23 modules, unity builds.
+- Decision rule: keep interfaces in headers and include only what you use; PCH for build pain, not as an excuse to include the world; modules where the toolchain supports them; a clean include graph is a security practice (you can audit what you actually build).
+- Guidance: [Compare header units, modules, and precompiled headers, Microsoft Learn](https://learn.microsoft.com/en-us/cpp/build/compare-inclusion-methods?view=msvc-170), [Precompiled header, Wikipedia](https://en.wikipedia.org/wiki/Precompiled_header)
+- Corpus grounding: C-02 (curl: dependency and build discipline at 180k lines), C-11 (OpenSSL providers: explicit module boundaries)
+
+### DP-C-11: Integer arithmetic: promotions, overflow, and checked ops
+- The ways: trusting int (wrong), unsigned wraparound (defined but usually a bug), wider intermediates, -fwrapv/-ftrapv, UBSan, checked builtins (__builtin_add_overflow), explicit range checks.
+- Decision rule: know the promotion rules (small types become int before arithmetic); treat signed overflow as UB, not as wraparound; use checked builtins at trust boundaries; never mix signedness in comparisons.
+- Guidance: [Implicit type promotion rules, Stack Overflow](https://stackoverflow.com/questions/46073295/implicit-type-promotion-rules), [Integer Promotions in C, GeeksforGeeks](https://www.geeksforgeeks.org/c/integer-promotions-in-c/), [Integer Types and Overflow Rules in C, Alexander Obregon](https://alexanderobregon.substack.com/p/integer-types-and-overflow-rules)
+- Corpus grounding: C-01/C-05 (integer and bounds bugs are the CVE engine), C-04 (Heartbleed), C-10 (UBSan in CI)
+
+## C++ volume (continued)
+
+### DP-CPP-10: Interfaces across files: headers vs C++20 modules
+- The ways: header/impl split (status quo), header-only libraries (template reality), precompiled headers, C++20 named modules, header units.
+- Decision rule: modules cut build times and macro leakage where the toolchain supports them; headers remain the interop lingua franca; keep template-heavy code in a form both can consume.
+- Guidance: [Overview of modules in C++, Microsoft Learn](https://learn.microsoft.com/en-us/cpp/cpp/modules-cpp?view=msvc-170), [C++20 Modules in Practice, Daniel Petrovic](https://daniel-petrovic.github.io/blog/cpp20-modules-practical-guide/)
+- Corpus grounding: CPP-01 (build-level wins compound), CPP-05 (Chrome: architecture at the file boundary)
+
+## JavaScript volume (continued)
+
+### DP-JS-9: Copying state: spread vs JSON round-trip vs structuredClone
+- The ways: spread/Object.assign (shallow), JSON.parse(JSON.stringify) (deep but lossy: dates, undefined, cycles), structuredClone (deep, cycles, built-ins), immer-style copy-on-write libraries.
+- Decision rule: structuredClone for real deep copies; spread for one-level updates (immutable-update style); never JSON round-trip state (silent data loss); frameworks with immutable updates want minimal copies, not deep ones.
+- Guidance: [Deep copy, MDN](https://developer.mozilla.org/en-US/docs/Glossary/Deep_copy), [structuredClone vs JSON.stringify vs Spread, DEV](https://dev.to/devtalk94/structuredclone-vs-jsonstringify-vs-spread-deep-copy-guide-4mo6)
+- Corpus grounding: JS-07 (React Compiler memoizes on mutation discipline), JS-09 (signals track fine-grained reads)
+
+### DP-JS-10: Parallelism: Web Workers vs main-thread chunking vs WASM threads
+- The ways: keeping it on the main thread in requestIdleCallback/rIC chunks, Web Workers (message passing, transferable ArrayBuffers), SharedArrayBuffer + threads in WASM, worker pools.
+- Decision rule: chunk UI-affecting work; move CPU-heavy, UI-independent work to Workers (transfer, do not copy, the data); WASM threads for genuinely parallel compute; the main thread is the user's latency, treat it as a budget (INP).
+- Guidance: [Use web workers to run JavaScript off the main thread, web.dev](https://web.dev/articles/off-main-thread), [Web Workers: The Complete Guide, DEV](https://dev.to/parsajiravand/web-workers-in-javascript-the-complete-guide-5f17)
+- Corpus grounding: JS-02 (Discord: native-level mobile perf), WEB-07 (Figma: WASM for compute), WEB-12/13 (INP budgets)
+
+## HTML/CSS volume (continued)
+
+### DP-WEB-11: Compositional layout: grid patterns vs flex patterns and when they merge
+- The ways: grid with named areas and subgrid, auto-fit/auto-fill repetition, flexbox with wrap and gap, grid-outer + flex-inner composition, fallbacks with @supports.
+- Decision rule: two-dimensional control (rows and columns together) or alignment across items → grid; content-driven one-dimensional flow → flex; compose them (grid page, flex components) instead of fighting one into the other's job.
+- Guidance: [CSS Grid vs Flexbox: When to Use Each, decision guide](https://cssawwwards.com/blog/css-grid-vs-flexbox-when-to-use-2026), [CSS Grid vs Flexbox: Which Should You Use, csspixels](https://www.csspixels.com/blog/css-grid-vs-flexbox)
+- Corpus grounding: DP-WEB-1 (the base rule), WEB-03 (stable geometry: layout choice is a CLS decision too)
+
+## Java volume (continued)
+
+### DP-JV-11: String building: text blocks vs concat vs format
+- The ways: + concatenation, StringBuilder (DP-JV-2), String.format/MessageFormat, text blocks (Java 15+), formatted templates with placeholders.
+- Decision rule: text blocks for multi-line literals (SQL, JSON, HTML) with explicit \s escapes for trailing space; format for runtime interpolation; keep both out of hot loops (allocation doctrine).
+- Guidance: [Programmer's Guide to Text Blocks, Oracle](https://docs.oracle.com/en/java/javase/15/text-blocks/index.html), [Text Blocks, Java 25 language guide](https://docs.oracle.com/en/java/javase/25/language/text-blocks.html)
+- Corpus grounding: JV-03 (allocation rate discipline), DP-JV-2 (the hot-loop rule)
+
+## Rust volume (continued)
+
+### DP-RS-11: Module layout: mod vs pub vs pub(crate) vs pub use
+- The ways: flat modules, nested module trees, pub (fully public), pub(crate)/pub(super) (internal), pub use re-exports (curated API), #[doc(hidden)].
+- Decision rule: make the default private; widen visibility only when a compile error asks; pub(crate) for internal seams; the crate's public API is what pub use says it is, not what the tree contains.
+- Guidance: [Visibility and privacy, Rust Reference](https://doc.rust-lang.org/reference/visibility-and-privacy.html), [Modules: controlling scope and privacy, The Rust Book](https://doc.rust-lang.org/book/ch07-02-defining-modules-to-control-scope-and-privacy.html), [How to use pub and visibility, Rust FAQ](https://www.rustfaq.org/en/how-to-use-pub-and-visibility/)
+- Corpus grounding: no direct case yet; RS-04 (Pingora) and RS-13 (InfluxDB 3) are the natural study cases for API surface discipline
+
+### DP-RS-12: Custom iteration: implement Iterator vs return Vec vs callbacks
+- The ways: implementing Iterator/IntoIterator for your type (lazy, composable), returning Vec (eager, simple), callback/closure APIs (visitor-style), streaming readers.
+- Decision rule: implement Iterator for anything walkable (it composes with the whole adapter ecosystem and stays lazy); return Vec only for small, finite results; visitor callbacks when traversal is shared and iteration semantics are complex.
+- Guidance: [Implementing Iterator and IntoIterator in Rust, DEV](https://dev.to/wrongbyte/implementing-iterator-and-intoiterator-in-rust-3nio), [IntoIterator, std docs](https://doc.rust-lang.org/std/iter/trait.IntoIterator.html), [How to implement custom iterators, Rust FAQ](https://www.rustfaq.org/en/how-to-implement-custom-iterators/)
+- Corpus grounding: RS-02 (memory frugality: laziness avoids intermediate vectors), DP-RS-5 (zero-cost iteration)
+
