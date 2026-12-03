@@ -137,18 +137,17 @@
 | WEB-28 | HTML/CSS | architecture | Wikimedia's Thumbor migration for on-demand thumbnails | primary |
 | DG-18 | cross | decision/database | SQLite in production: WAL and the concurrency model | mixed |
 
-| DP-* | per language | decision points | decision-points.md: inventory of "all the ways and which when" per language (DP-PY-1..4, DP-C-1..2, DP-CPP-1..2, DP-RS-1..2, DP-JV-1..2, DP-JS-1, DP-WEB-1..4) | mixed |
+| DP-* | per language | decision points | decision-points.md: 33 entries (DP-PY-1..6, DP-C-1..3, DP-CPP-1..4, DP-RS-1..5, DP-JV-1..5, DP-JS-1..3, DP-WEB-1..6) | mixed |
 
 ## To hunt (next sessions)
 
-Priority shifted 2026-12-02: the book is MULTI-VOLUME (one volume per language, Feynman-spirited, "all the ways and which when"), so gathering now feeds decision-points.md per volume.
+Priority 2026-12-02: grow decision-points.md toward 15-25 DP-* entries per language volume; each entry needs its guidance links and corpus grounding. Also mirror the Quarto book-structure guidance from quarto.org into FORMAT.md, then plan build.py design and the SVG figure inventory.
 
-- Grow DP-* inventory per language toward 15-25 decision points each (error handling, data structures, concurrency, IO, testing styles, packaging/tooling choices).
-- Python: dataclasses/slots vs pydantic at boundaries; sync vs async ORMs; packaging (pip/poetry/uv); testing (pytest styles).
-- C: string handling ways (char*/strlcpy/strscpy); integer types; UB pitfalls to teach.
-- C++: containers choice matrix; templates vs runtime polymorphism; move semantics teaching cases.
-- JS: state management ways; module systems (ESM vs CJS); DOM update strategies.
-- HTML/CSS: responsive strategies (media queries vs container queries); color spaces; cascade/layers.
-- Java: collections choice matrix; streams vs loops; Optional vs null; records vs Lombok.
-- Rust: async runtimes choice (tokio vs async-std vs smol); interior mutability (Cell/RefCell/Mutex); iterators vs loops.
-- Case hunting continues in parallel at lower priority; still-open case slots: signals adoption from major apps; cost-per-request first-party; YouTube encoder deep-dives; Postgres first-party war stories.
+- Python: exceptions (raise vs return vs logging), context managers (with vs try/finally vs async with), logging (print vs logging vs structured), data structures (list vs deque vs heap vs dict views), testing (pytest styles, fixtures, property-based), typing (mypy strictness ladder).
+- C: string handling (strcpy family vs strlcpy vs strscpy), const discipline, undefined behavior catalog (UBSan, CERT).
+- C++: templates vs runtime polymorphism, move semantics and RVO, RAII resource patterns, optional/variant vs unions.
+- JS: coercion and equality, this/arrows/closures, DOM update strategies (innerHTML vs createElement vs templates), event delegation.
+- HTML/CSS: color spaces (sRGB vs P3), cascade layers and specificity management, position/sticky layouts, forms and validation.
+- Java: collections choice matrix, checked vs unchecked exceptions, interfaces vs abstract classes, generics and wildcards.
+- Rust: Box/Rc/Arc choice, error design beyond thiserror/anyhow, cargo workspaces and feature flags, testing styles.
+- Case hunting continues at lower priority; still-open case slots: signals adoption from major apps; first-party cost-per-request posts; YouTube encoder deep-dives; Postgres first-party war stories.
