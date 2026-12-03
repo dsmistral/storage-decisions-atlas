@@ -127,3 +127,11 @@
 - Change: Runtime configuration (worker counts, blocking pools), blocking-call auditing, and tracing-based debugging.
 - Measured result: Experience-level; the post catalogs the recurring misconfigurations and their fixes.
 - Transferable rule: Async runtimes need production tuning like JVMs do (cf. JV-03/JV-04): audit for accidental blocking, size the runtime to the workload, and verify with tracing rather than assumptions.
+
+## RS-17: Embassy reaches stable: embedded async Rust matures
+- Source: [Embassy crates released and Rust stable support, Embassy blog](https://embassy.dev/blog/embassy-hals-released/) (primary)
+- Context: The Embassy embedded async framework and its hardware abstraction crates.
+- Problem: Embedded Rust previously required nightly compilers and moving APIs, a real adoption blocker for production firmware (see RS-15).
+- Change: HAL crates published with stable Rust support, removing the nightly dependency for common targets.
+- Measured result: Milestone-level: stable-channel embedded async becomes practical; see the post for scope.
+- Transferable rule: Language migration waves follow their toolchains: a safe-language rewrite becomes an option only when the ecosystem removes its nightly/instability blockers (closes the loop RS-15 opened).

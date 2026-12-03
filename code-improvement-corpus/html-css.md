@@ -159,3 +159,19 @@
 - Change: Measure, don't assume: re-encode a photo corpus to WebP and AVIF and compare bytes at matched quality.
 - Measured result: AVIF 12-43% smaller than WebP on every tested photo (per the write-up).
 - Transferable rule: Defaults age; re-benchmark the "obvious" choice (here, WebP) against the current state of the art periodically, and let `<picture>` serve the winner per browser (extends WEB-10).
+
+## WEB-21: Cloudflare Speed Week: network performance updates
+- Source: [Network performance update: Speed Week 2023, Cloudflare Blog](https://blog.cloudflare.com/speed-week-2023-network-performance-update/) (primary); ongoing series: [Network Performance Update: Birthday Week 2025](https://blog.cloudflare.com/network-performance-update-birthday-week-2025/) (primary)
+- Context: Cloudflare measures its global network latency (p50/p90/p95 by region and country) and publishes the numbers around each improvement program.
+- Problem: Network round-trip latency across a planet-scale edge.
+- Change: Incremental protocol and routing improvements (TLS handshake changes, connection coalescing, PGO-built proxies like RS-04), each validated against the same published dashboards.
+- Measured result: Recurring measured drops in global latency and TTFB; figures in each update.
+- Transferable rule: Public, persistent dashboards turn performance work into an accountability loop; the same few milliseconds, won repeatedly and measured the same way, compound into a competitive claim (DG-11 applied to a network).
+
+## WEB-22: AV1 at scale: Meta's deployment white paper
+- Source: [Video Streaming with the AV1 Video Codec in Mobile Devices, Meta engineering white paper](https://engineering.fb.com/wp-content/uploads/2025/09/Meta-AV1-White-Paper-FINAL.pdf) (primary); industry analysis: [Which Codec Does YouTube Use, Part III, Streaming Learning Center](https://streaminglearningcenter.com/codecs/which-codec-does-youtube-use-part-iii.html) (secondary)
+- Context: Meta's video pipeline serving enormous mobile viewing volume; YouTube runs a comparable AV1 program.
+- Problem: Legacy codecs (VP9/H.264) leave bitrate savings unclaimed on capable devices.
+- Change: Deploy AV1 where hardware/software decode supports it, with per-device fallback ladders.
+- Measured result: The white paper reports bitrate savings at equal quality on mobile devices (figures in the paper); YouTube's codec use is analyzed in the secondary piece.
+- Transferable rule: Codec adoption is a fleet-coordination problem (encode cost, device decode matrix, fallback ladders), not a single encode decision; the wins are percentage-level bandwidth at identical perceived quality (extends WEB-14/15/20).

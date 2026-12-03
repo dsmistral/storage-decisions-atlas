@@ -113,14 +113,19 @@
 | RS-16 | Rust | performance | Tuning async Rust/Tokio for production | secondary |
 | DG-14 | cross | decision/caching | Caching is not free: Redis war stories | secondary |
 
+| RS-17 | Rust | migration/embedded | Embassy HALs released with stable Rust support | primary |
+| JV-09 | Java | performance | The original pauseless GC algorithm (Azul, VEE 2005) | primary paper |
+| WEB-21 | network | performance | Cloudflare Speed Week: published network latency dashboards | primary |
+| WEB-22 | video/media | performance/data | Meta's AV1 deployment white paper; YouTube codec analysis | primary |
+| DG-15 | cross | decision/caching | Caching at scale done right: Meta memcached and TAO | primary |
+
 ## To hunt (next sessions)
 
 - Python: py-spy first-party at scale (still open); measured multiprocessing-to-asyncio migrations.
-- JS: real-site Astro islands numbers (still open); signals adoption from major apps beyond JS-12.
-- Cross: "cost per request" first-party posts (still open); first-party CDN rollout numbers.
-- C: post-refactor OpenSSL security metrics; API-retirement programs beyond Linux.
-- C++: named-studio frame-time case studies (still open); engine build-flag data beyond CPP-13.
-- Java: first-party GC decision posts beyond JV-07.
-- Rust: embedded follow-ups (Embassy 1.0 era); more GC-pressure Go-to-Rust stories.
-- Web: INP threshold-change (March 2024) impact data; long-task attribution case studies.
-- Video/media: more encoder-side cases beyond Netflix (YouTube VP9/AV1 adoption posts).
+- JS: real-site Astro islands numbers (still open); signals adoption beyond JS-12.
+- Cross: "cost per request" first-party posts (still open).
+- C: post-refactor OpenSSL security metrics; API-retirement beyond Linux.
+- C++: named-studio frame-time case studies (still open).
+- Java: first-party GC decision posts (beyond JV-01/07/09).
+- Web: INP threshold-change (March 2024) impact data; first-party CDN rollout posts (vendor-independent).
+- Note: corpus reached 100 cases on 2026-12-02. Next phase should balance gathering with structuring: chapter map from DG-01..15, then manuscript/ subfolder.

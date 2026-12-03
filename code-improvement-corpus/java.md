@@ -63,3 +63,11 @@
 - Change: Accumulated production experience across many teams, plus fixes landing in JDK 25.
 - Measured result: War-story level: where virtual threads delivered, where they collapsed, and which fixes resolved the rest; figures in the posts.
 - Transferable rule: New concurrency primitives need an adoption maturity curve; budget for the second year of production lessons before declaring a migration done.
+
+## JV-09: The original pauseless GC (Azul)
+- Source: [The Pauseless GC Algorithm, Click, Tene and Wolf, USENIX VEE 2005](https://www.usenix.org/legacy/events/vee05/full_papers/p46-click.pdf) (primary paper); interview: [Azul's Pauseless Garbage Collector, artima](https://www.artima.com/articles/azuls-pauseless-garbage-collector) (primary)
+- Context: Azul Systems' custom hardware and JVM, running large transactional workloads.
+- Problem: Stop-the-world GC pauses made pause-time SLAs impossible on big heaps, whatever the tuning.
+- Change: A concurrent, mostly-pauseless collector with read barriers (the algorithm behind Zing; intellectual ancestor of modern low-pause collectors like ZGC, cf. JV-01).
+- Measured result: Bound, small pause times decoupled from heap size (figures in the paper).
+- Transferable rule: When pauses, not throughput, are the SLA, the fix is architectural (concurrent collection with barriers), not tuning; this paper is the root of the pauseless-collector family that JV-01 and JV-07 measure in production.
