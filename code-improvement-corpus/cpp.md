@@ -111,3 +111,11 @@
 - Change: A two-part methodology: build measurement and analysis pipelines first (in-game profilers, telemetry), then run optimization passes against them; a worked example trims server-selection CPU usage.
 - Measured result: The series reports the measured CPU and latency improvements from targeted fixes (figures in the posts).
 - Transferable rule: The studio-grade version of CPP-12/DG-11: measurement infrastructure is a product system with owners, not a script; optimization passes are scheduled against its numbers.
+
+## CPP-15: Epic Games: optimizing Unreal Engine for Fortnite Battle Royale
+- Source: [How Epic Games optimized Unreal Engine for Fortnite Battle Royale, Part 1 (analysis of Epic's optimization work)](https://medium.com/@rgbguy/how-epic-games-optimized-unreal-engine-for-fortnite-battle-royale-part-1-8190f10bf940) (secondary)
+- Context: Fortnite Battle Royale running Unreal Engine on everything from high-end PCs to mobile/Switch.
+- Problem: A battle-royale scene with 100 players, huge draw distances, and constant streaming exceeds frame budgets on low-end hardware.
+- Change: A stack of engine-level optimizations: aggressive level-of-detail and culling, scalable settings tiers, reduced effect complexity, and renderer work prioritized for the 30/60fps targets.
+- Measured result: The series compiles the techniques behind Fortnite's playable performance across the hardware matrix (figures in the source series).
+- Transferable rule: Ship across a hardware matrix by making quality scalable and measuring per tier, rather than optimizing one golden configuration (the studio-scale version of WEB-19's device-aware thinking).

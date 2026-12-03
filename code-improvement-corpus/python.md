@@ -89,3 +89,11 @@
 - Change: A no-GIL build with per-object locks; the community benchmarked single-thread overhead and multi-thread scaling across releases.
 - Measured result: The free-threaded build's single-thread overhead shrank substantially across 3.13/3.14 builds while multi-threaded scaling improved (figures in the CodSpeed post and CPython release notes).
 - Transferable rule: Runtime evolution can dissolve an entire class of workarounds: re-evaluate your concurrency model (threads vs processes vs asyncio, PY-09) when the runtime changes under you.
+
+## PY-12: Building a production Python profiler: Datadog's engineering posts
+- Source: [How we wrote a Python profiler, Datadog Engineering](https://www.datadoghq.com/blog/engineering/how-we-wrote-a-python-profiler/) (primary); [How we built an async-aware Python profiler](https://www.datadoghq.com/blog/engineering/async-python-profiler/) (primary); product context: [Continuous Profiler](https://www.datadoghq.com/blog/datadog-continuous-profiler/) (primary)
+- Context: Continuous profiling in production at scale, fleet-wide.
+- Problem: cProfile-style instrumentation distorts the program and cannot run always-on; async Python (coroutines, GIL interactions) breaks naive profilers.
+- Change: Build a stack-based sampling profiler, then extend it to be async-aware (attributing time across event loops correctly).
+- Measured result: Method-level: the posts document the design decisions and why sampling wins for always-on production profiling.
+- Transferable rule: The mature form of DG-06's "measure first" is continuous profiling: an always-on, low-overhead sampler that attributes cost to code lines in production, including async code. This closes the corpus's Python-profiling-at-scale gap from the tool-builder's side.

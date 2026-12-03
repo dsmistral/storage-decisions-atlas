@@ -131,13 +131,18 @@
 | DG-16 | cross | decision | GC pressure in Go: Twitch's memory ballast story | primary |
 | DG-17 | cross | decision/database | Query planner war stories: ANALYZE and plan misreads | mixed |
 
+| PY-12 | Python | method/tooling | Datadog's Python sampling profiler, then async-aware | primary |
+| CPP-15 | C++ | performance | Epic's Fortnite optimization across a hardware matrix | secondary |
+| WEB-27 | HTML/CSS | performance | WordPress-to-Astro rebuilds with before/after numbers | secondary |
+| WEB-28 | HTML/CSS | architecture | Wikimedia's Thumbor migration for on-demand thumbnails | primary |
+| DG-18 | cross | decision/database | SQLite in production: WAL and the concurrency model | mixed |
+
 ## To hunt (next sessions)
 
-- Python: py-spy first-party at scale (still open); free-threading adoption stories.
-- JS: real-site Astro islands numbers (still open); signals adoption beyond JS-12.
-- Cross: "cost per request" first-party posts (still open, three sweeps running).
-- C++: more named-studio cases beyond CPP-14 (rendering, physics) (still open).
-- Rust: tokio tuning first-party; more GC-pressure Go-to-Rust stories.
+- Python: free-threading adoption stories; py-spy-specific first-party posts (slot largely covered by PY-12).
+- JS: signals adoption from major apps (still open).
+- Cross: "cost per request" first-party posts (still open, four sweeps).
+- C++: named-studio first-party posts beyond Riot/CPP-15.
 - Video/media: YouTube encoder deep-dives (still open); Twitch AV1 follow-ups.
-- Databases: Postgres planner stories beyond DG-12/17; connection-pool war stories.
-- Note: at ~110 cases, remaining targets are increasingly niche. Strongly consider switching next session to structuring (chapter map from DG-01..17) with gathering as a side channel.
+- Databases: Postgres planner/pooler first-party war stories.
+- Note: ~115 cases, 18 decision guides. Remaining targets are niche; the chapter map from DG-01..18 is the recommended next move.

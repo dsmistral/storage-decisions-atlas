@@ -207,3 +207,19 @@
 - Change: Continuous measurement and published year-over-year analysis of what pages actually ship.
 - Measured result: Distribution data for total page weight and per-resource-type bytes, including web-font usage rates (figures in the chapters).
 - Transferable rule: Set performance budgets from the distributions (where your page sits vs the median and the fast tail), and re-check yearly; the "typical page" drifts, and so should your budgets (the data anchor for WEB-05/10/18).
+
+## WEB-27: WordPress to Astro migrations: real-site numbers
+- Source: [Astro vs WordPress: A Performance Comparison After Migrating My Blog](https://mfyz.com/wordpress-to-astro-migration-performance-comparison/) (secondary); [WordPress vs Astro: how one rebuild took our mobile score from 60 to 100](https://www.crouchendmedia.co.uk/articles/wordpress-vs-astro) (secondary)
+- Context: Two independent practitioners publishing before/after measurements of content-site rebuilds.
+- Problem: WordPress content sites carry plugin weight, render-blocking assets, and server-render-everything overhead.
+- Change: Rebuild as static-first Astro sites (islands only where interactivity exists, cf. JS-08/JS-09).
+- Measured result: One documented rebuild moved the mobile Lighthouse score from 60 to 100; the other documents per-metric before/after values (figures in the posts).
+- Transferable rule: For content sites, shipping zero JavaScript by default is the whole optimization; the islands model makes the "interactive budget" explicit and measurable.
+
+## WEB-28: Wikimedia's Thumbor: on-demand image thumbnailing at encyclopedia scale
+- Source: [The journey to Thumbor, part 3: Development and deployment strategy, Wikimedia Diff](https://diff.wikimedia.org/2017/12/09/thumbor-journey-development-deployment-strategy/) (primary)
+- Context: Wikimedia Commons, one of the largest image collections on the web, replacing a bespoke thumbnail pipeline.
+- Problem: A custom thumbnailer had become a maintenance burden; every new format or operation required in-house work.
+- Change: Migrate to Thumbor (open-source on-demand image service) with a staged deployment strategy across wikis.
+- Measured result: Deployment-level: the series documents the migration path and operational outcomes (details in the post series).
+- Transferable rule: Image pipelines are a build-vs-buy decision with a third option: adopt a proven open service and spend engineering on the deployment/caching strategy instead of the transforms (pairs with WEB-10/20/22 on format economics).
