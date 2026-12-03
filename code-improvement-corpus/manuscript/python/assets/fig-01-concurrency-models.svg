@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 240" width="740" height="240" role="img" aria-labelledby="fig01title fig01desc">
+  <title id="fig01title">Three Python concurrency models</title>
+  <desc id="fig01desc">Threads share one interpreter and interleave on the GIL; asyncio interleaves many tasks on a single event loop; multiprocessing runs separate interpreters in parallel, each with its own GIL.</desc>
+  <rect x="0" y="0" width="740" height="240" fill="#ffffff"/>
+  <text x="20" y="30" font-family="sans-serif" font-size="16" font-weight="bold">threads</text>
+  <rect x="20" y="40" width="200" height="150" fill="#eef" stroke="#334"/>
+  <text x="30" y="62" font-family="sans-serif" font-size="12">one interpreter, one GIL</text>
+  <rect x="30" y="75" width="180" height="24" fill="#99f"/>
+  <text x="36" y="91" font-family="sans-serif" font-size="11">t1 (waiting on IO)</text>
+  <rect x="30" y="105" width="90" height="24" fill="#66c"/>
+  <text x="36" y="121" font-family="sans-serif" font-size="11">t2 runs</text>
+  <rect x="130" y="105" width="80" height="24" fill="#99f"/>
+  <text x="136" y="121" font-family="sans-serif" font-size="11">t3 runs</text>
+  <rect x="30" y="135" width="180" height="24" fill="#99f"/>
+  <text x="36" y="151" font-family="sans-serif" font-size="11">t1 (waiting on IO)</text>
+  <text x="30" y="178" font-family="sans-serif" font-size="11">preempted every few ms</text>
+
+  <text x="270" y="30" font-family="sans-serif" font-size="16" font-weight="bold">asyncio</text>
+  <rect x="270" y="40" width="200" height="150" fill="#efe" stroke="#343"/>
+  <text x="280" y="62" font-family="sans-serif" font-size="12">one thread, one event loop</text>
+  <rect x="280" y="75" width="180" height="24" fill="#9c9"/>
+  <text x="286" y="91" font-family="sans-serif" font-size="11">task A (await socket)</text>
+  <rect x="280" y="105" width="85" height="24" fill="#4a4"/>
+  <text x="286" y="121" font-family="sans-serif" font-size="11">task B runs</text>
+  <rect x="375" y="105" width="85" height="24" fill="#4a4"/>
+  <text x="381" y="121" font-family="sans-serif" font-size="11">task C runs</text>
+  <rect x="280" y="135" width="180" height="24" fill="#9c9"/>
+  <text x="286" y="151" font-family="sans-serif" font-size="11">task A (await socket)</text>
+  <text x="280" y="178" font-family="sans-serif" font-size="11">switches only at await</text>
+
+  <text x="520" y="30" font-family="sans-serif" font-size="16" font-weight="bold">multiprocessing</text>
+  <rect x="520" y="40" width="200" height="150" fill="#fee" stroke="#433"/>
+  <text x="530" y="62" font-family="sans-serif" font-size="12">separate interpreters</text>
+  <rect x="530" y="75" width="85" height="55" fill="#f96"/>
+  <text x="536" y="95" font-family="sans-serif" font-size="11">proc 1</text>
+  <text x="536" y="110" font-family="sans-serif" font-size="11">own GIL</text>
+  <rect x="625" y="75" width="85" height="55" fill="#f96"/>
+  <text x="631" y="95" font-family="sans-serif" font-size="11">proc 2</text>
+  <text x="631" y="110" font-family="sans-serif" font-size="11">own GIL</text>
+  <text x="530" y="150" font-family="sans-serif" font-size="11">true parallelism</text>
+  <text x="530" y="168" font-family="sans-serif" font-size="11">pays copy/IPC costs</text>
+
+  <text x="20" y="225" font-family="sans-serif" font-size="12" fill="#555">The model you pick decides what your program can overlap: IO waits (all three), or CPU work (multiprocessing only).</text>
+</svg>
