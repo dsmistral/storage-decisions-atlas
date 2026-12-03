@@ -141,8 +141,10 @@
 
 ## To hunt (next sessions)
 
-Priority 2026-12-03: decision-points.md is at 80 DP-* entries (Python 15, C 11, C++ 10, Rust 12, Java 11, JS 10, HTML/CSS 11). Second-tier sweep done. Remaining gathering is opportunistic; the center of gravity moves to the book itself.
+Priority 2026-12-03: the pipeline now has its first real proof. decision-points.md is at 80 DPs; manuscript/python/ has 00-front-matter.md, chapter 01 (DP-PY-1) with an SVG figure and one labeled equation, pushed as commit fd7b228. build.py was hardened against it (fenced code stripped before heading checks, commits e10ecf70 + 7641157).
 
-- Remaining second-tier ideas (pick up as needed): Python asyncio patterns (queues, task groups); C atomics and memory ordering; C++ concurrency (std::thread vs jthread vs executors); Java concurrency beyond DP-JV-1 (CompletableFuture vs virtual threads); JS module bundler outputs; CSS masonry/anchor positioning when stable.
-- Book work (now the priority): draft the first sample chapter under manuscript/ to prove the FORMAT.md pipeline end to end; SVG figure inventory per chapter arc; finalize build.py against real Quarto output.
+- Run the pipeline for real: `python build.py --check` then a Quarto render on a machine with Python + Quarto; fix whatever validation or rendering shakes out. This is the single most valuable next step.
+- Continue the Python volume from the working set: chapter 02 candidates are DP-PY-3 (records/slots/pydantic), DP-PY-2 (strings), DP-PY-7 (exceptions).
+- Then spin the other volumes' opening chapters from their DP-1s (C: DP-C-1 goto cleanup chains; C++: DP-CPP-1 error handling; JS: DP-JS-1 asynchrony; HTML/CSS: DP-WEB-1 layout; Java: DP-JV-1 concurrency; Rust: DP-RS-1 strings).
+- SVG figure inventory: one figure per chapter arc step where a diagram beats prose; start with the concurrency-models style (models side by side).
 - Case hunting continues at lower priority; still-open case slots: signals adoption from major apps; first-party cost-per-request posts; YouTube encoder deep-dives; Postgres first-party war stories.
