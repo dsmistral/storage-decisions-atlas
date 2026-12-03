@@ -137,11 +137,11 @@
 | WEB-28 | HTML/CSS | architecture | Wikimedia's Thumbor migration for on-demand thumbnails | primary |
 | DG-18 | cross | decision/database | SQLite in production: WAL and the concurrency model | mixed |
 
-| DP-* | per language | decision points | decision-points.md: 68 entries (DP-PY-1..13, DP-C-1..9, DP-CPP-1..9, DP-RS-1..10, DP-JV-1..10, DP-JS-1..8, DP-WEB-1..10) | mixed |
+| DP-* | per language | decision points | decision-points.md: 69 entries (DP-PY-1..13, DP-C-1..9, DP-CPP-1..9, DP-RS-1..10, DP-JV-1..10, DP-JS-1..8, DP-WEB-1..10) | mixed |
 
 ## To hunt (next sessions)
 
-Priority 2026-12-03: decision-points.md is at 68 DP-* entries (Python 13, C 9, C++ 9, Rust 10, Java 10, JS 8, HTML/CSS 10). The thinnest languages are caught up; next pushes are second-tier items and the book-side work; each entry needs its guidance links and corpus grounding.
+Priority 2026-12-03: decision-points.md is at 69 DP-* entries (Python 13, C 9, C++ 9, Rust 10, Java 10, JS 8, HTML/CSS 10). The thinnest languages are caught up; next pushes are second-tier items and the book-side work; each entry needs its guidance links and corpus grounding.
 
 - Second tier: Python decorators vs explicit composition; Python argparse/click/typer; C headers vs modules; C integer promotion/overflow teaching; C++ modules vs headers; JS structuredClone vs JSON; JS Web Workers vs main-thread partitioning; CSS grid/flex advanced patterns; Java text blocks and string APIs; Rust module visibility/layout; Rust iterator trait design.
 - Book structure: plan build.py in detail (layout validation, chapter ordering, Quarto invocation, output tree); SVG figure inventory per chapter arc; draft the first sample chapter under manuscript/ to prove the FORMAT.md pipeline end to end.
