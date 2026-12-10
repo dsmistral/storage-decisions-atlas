@@ -141,10 +141,10 @@
 
 ## To hunt (next sessions)
 
-Priority 2026-12-03: the pipeline now has its first real proof. decision-points.md is at 80 DPs; manuscript/python/ has 00-front-matter.md, chapter 01 (DP-PY-1) with an SVG figure and one labeled equation, pushed as commit fd7b228. build.py was hardened against it (fenced code stripped before heading checks, commits e10ecf70 + 7641157).
+Priority 2026-12-11: the Python volume now has two chapters, both passing a full run of the build.py validation rules (run in-sandbox against the pushed files; verdict OK). Chapter 01 DP-PY-1 (concurrency) and chapter 02 DP-PY-3 (structured records, fig-02, committed _quarto.yml) are on main.
 
-- Run the pipeline for real: `python build.py --check` then a Quarto render on a machine with Python + Quarto; fix whatever validation or rendering shakes out. This is the single most valuable next step.
-- Continue the Python volume from the working set: chapter 02 candidates are DP-PY-3 (records/slots/pydantic), DP-PY-2 (strings), DP-PY-7 (exceptions).
-- Then spin the other volumes' opening chapters from their DP-1s (C: DP-C-1 goto cleanup chains; C++: DP-CPP-1 error handling; JS: DP-JS-1 asynchrony; HTML/CSS: DP-WEB-1 layout; Java: DP-JV-1 concurrency; Rust: DP-RS-1 strings).
-- SVG figure inventory: one figure per chapter arc step where a diagram beats prose; start with the concurrency-models style (models side by side).
+- Still the most valuable step: run `python build.py --check` and a real `quarto render` on a machine with Python + Quarto; fix whatever shakes out.
+- Python volume, next chapters: 03 = DP-PY-2 (building strings) or DP-PY-7 (exceptions); 04 = DP-PY-4 (runtime choice) weaving PY-02/PY-03/PY-08/PY-11 into one narrative.
+- Then opening chapters for the other volumes from their DP-1s (C: goto cleanup chains; C++: error handling; JS: asynchrony; HTML/CSS: layout; Java: concurrency; Rust: strings).
+- SVG figure inventory grows one figure per chapter where a diagram beats prose (fig-01 models side by side, fig-02 per-instance memory are the pattern).
 - Case hunting continues at lower priority; still-open case slots: signals adoption from major apps; first-party cost-per-request posts; YouTube encoder deep-dives; Postgres first-party war stories.
