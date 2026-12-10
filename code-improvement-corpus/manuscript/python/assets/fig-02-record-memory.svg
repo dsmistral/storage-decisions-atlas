@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 260" width="740" height="260" role="img" aria-labelledby="fig02title fig02desc">
+  <title id="fig02title">Memory per record instance by record type</title>
+  <desc id="fig02desc">Schematic bars comparing per-instance memory: a dict-backed plain class is the tallest bar; a slotted class and a namedtuple are far smaller. The 40 to 60 percent reduction range is the measured result from corpus case PY-04.</desc>
+  <rect x="0" y="0" width="740" height="260" fill="#ffffff"/>
+  <text x="20" y="28" font-family="sans-serif" font-size="16" font-weight="bold">Memory per instance (schematic)</text>
+  <line x1="120" y1="50" x2="120" y2="210" stroke="#555" stroke-width="1"/>
+  <rect x="130" y="60" width="420" height="30" fill="#d76"/>
+  <text x="135" y="80" font-family="sans-serif" font-size="12" fill="#fff">plain class: object header + per-instance dict</text>
+  <text x="560" y="80" font-family="sans-serif" font-size="12">100%</text>
+  <rect x="130" y="110" width="200" height="30" fill="#4a7"/>
+  <text x="135" y="130" font-family="sans-serif" font-size="12" fill="#fff">__slots__: fixed fields only</text>
+  <text x="340" y="130" font-family="sans-serif" font-size="12">40-60% less (PY-04)</text>
+  <rect x="130" y="160" width="170" height="30" fill="#48a"/>
+  <text x="135" y="180" font-family="sans-serif" font-size="12" fill="#fff">namedtuple: a tuple</text>
+  <text x="310" y="180" font-family="sans-serif" font-size="12">smallest, immutable</text>
+  <text x="20" y="235" font-family="sans-serif" font-size="12" fill="#555">Bars are schematic, not to scale from a single benchmark; the 40-60% figure is the measured range cited in case PY-04. At billions of records the per-entry constant is the architecture (RS-02).</text>
+</svg>
