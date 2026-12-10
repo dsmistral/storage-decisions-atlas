@@ -97,3 +97,12 @@
 - Change: Build a stack-based sampling profiler, then extend it to be async-aware (attributing time across event loops correctly).
 - Measured result: Method-level: the posts document the design decisions and why sampling wins for always-on production profiling.
 - Transferable rule: The mature form of DG-06's "measure first" is continuous profiling: an always-on, low-overhead sampler that attributes cost to code lines in production, including async code. This closes the corpus's Python-profiling-at-scale gap from the tool-builder's side.
+
+## PY-13: Meta rebuilt its Python type checker for IDE-speed checking (Pyre → Pyrefly)
+- Source: [Introducing Pyrefly, Meta Engineering](https://engineering.fb.com/2025/05/15/developer-tools/introducing-pyrefly-a-new-type-checker-and-ide-experience-for-python/) (primary)
+- Context: Instagram's massive typed Python codebase; Pyre was born 2017 for it; Pyrefly is the Rust rewrite, open-sourced 2025.
+- Problem: Type checks ran late (CI time); the checker was not fast or incremental enough to drive a responsive IDE, so type feedback arrived after the code was written.
+- Change: Rebuilt the checker in Rust as Pyrefly: incremental, IDE-first (CLI and IDE share one view), with type inference for unannotated code.
+- Measured result: "On large codebases we can check 1.8 million lines of code per second" (from the announcement).
+- Transferable rule: Types only pay continuously when the checker is fast enough to run at keystroke time; checker speed is what turns annotations from a gate into a tool (the end of DP-PY-12's strictness ladder).
+- When not to apply: Small codebases where stock mypy round-trips are already instant; this is a monorepo-scale answer.

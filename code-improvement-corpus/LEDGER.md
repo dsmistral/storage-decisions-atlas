@@ -137,14 +137,17 @@
 | WEB-28 | HTML/CSS | architecture | Wikimedia's Thumbor migration for on-demand thumbnails | primary |
 | DG-18 | cross | decision/database | SQLite in production: WAL and the concurrency model | mixed |
 
+| PY-13 | Python | performance/reliability | Meta rebuilt its Python type checker in Rust (Pyre to Pyrefly), checking 1.8M lines/s for IDE-time feedback | primary |
+| RS-18 | Rust | performance/tooling | Compile-time engineering: workspaces, feature pruning, hakari, faster linkers, with measured wins | secondary |
+| CPP-16 | C++ | security/API | string_view dangling views: the bug class, and the Clang static analysis that catches it | primary paper |
 | DP-* | per language | decision points | decision-points.md: 80 entries (DP-PY-1..15, DP-C-1..11, DP-CPP-1..10, DP-RS-1..12, DP-JV-1..11, DP-JS-1..10, DP-WEB-1..11) | mixed |
 
 ## To hunt (next sessions)
 
-Priority 2026-12-11: the Python volume now has two chapters, both passing a full run of the build.py validation rules (run in-sandbox against the pushed files; verdict OK). Chapter 01 DP-PY-1 (concurrency) and chapter 02 DP-PY-3 (structured records, fig-02, committed _quarto.yml) are on main.
+Priority 2026-12-11: pivot confirmed - grounding density before chapter mass-production. Measured today: of 80 DPs, 55 ground on 2+ cases, 22 on exactly 1, 3 on none. First targeted cases landed: PY-13 (DP-PY-12), RS-18 (DP-RS-7), CPP-16 (DP-CPP-4).
 
-- Still the most valuable step: run `python build.py --check` and a real `quarto render` on a machine with Python + Quarto; fix whatever shakes out.
-- Python volume, next chapters: 03 = DP-PY-2 (building strings) or DP-PY-7 (exceptions); 04 = DP-PY-4 (runtime choice) weaving PY-02/PY-03/PY-08/PY-11 into one narrative.
-- Then opening chapters for the other volumes from their DP-1s (C: goto cleanup chains; C++: error handling; JS: asynchrony; HTML/CSS: layout; Java: concurrency; Rust: strings).
-- SVG figure inventory grows one figure per chapter where a diagram beats prose (fig-01 models side by side, fig-02 per-instance memory are the pattern).
-- Case hunting continues at lower priority; still-open case slots: signals adoption from major apps; first-party cost-per-request posts; YouTube encoder deep-dives; Postgres first-party war stories.
+- Next targeted hunts (book order, thinnest first): DP-PY-6 (second structural-typing case), DP-PY-7 (error-handling war story), DP-PY-15 (decorator-cost case), DP-WEB-3 (markup semantics), DP-WEB-5/11 (container queries/grid with numbers), DP-JV-3/4/9/10/11 (all lean on JV-03; need independent cases), DP-JV-8 (sealed interfaces: no production case found yet), DP-JS-2 (ESM migration at scale), DP-RS-1/5 (beyond Cloudflare), DP-RS-11 (module layout).
+- Open question: some DPs (sealed interfaces, module visibility, color spaces) may never have first-party measured war stories. Proposal: add a labeled "rationale source" grounding kind (first-party docs/design essays, explicitly not measured) so chapters cite honest evidence instead of padding. Awaiting user decision.
+- Still the most valuable book step: run `python build.py --check` + a real `quarto render` on a machine with Python + Quarto.
+- Python volume, next chapters: 03 = DP-PY-2 or DP-PY-7 (once grounding reaches 2+ cases per chapter).
+- Case hunting open slots (unchanged): signals adoption from major apps; first-party cost-per-request posts; YouTube encoder deep-dives; Postgres first-party war stories.

@@ -135,3 +135,12 @@
 - Change: HAL crates published with stable Rust support, removing the nightly dependency for common targets.
 - Measured result: Milestone-level: stable-channel embedded async becomes practical; see the post for scope.
 - Transferable rule: Language migration waves follow their toolchains: a safe-language rewrite becomes an option only when the ecosystem removes its nightly/instability blockers (closes the loop RS-15 opened).
+
+## RS-18: Compile-time engineering in Rust workspaces: features, crates, linkers
+- Source: [Tips for Faster Rust Compile Times, corrode Rust Consulting](https://corrode.dev/blog/tips-for-faster-rust-compile-times/) (secondary, practitioner-maintained and updated)
+- Context: Large Rust projects where build time taxes iteration; tips ordered by impact; servo and vector make heavy use of workspaces for exactly this reason.
+- Problem: A big single crate recompiles everything on any change; the same dependency built with different feature sets across crates multiplies builds; link time dominates incremental rebuilds.
+- Change: Split crates into workspace members; prune dependency features (cargo-features-manager); unify workspace feature sets (cargo-hakari); skip codegen with cargo check; benchmark faster linkers (LLD is default on x86_64-unknown-linux-gnu since Rust 1.90; mold and Wild are options); compile heavy deps as dylibs for incremental work.
+- Measured result: Disabling bindgen's default clap feature cut rust-rocksdb builds by ~13s (debug) and ~9s (release); cargo-hakari's documentation reports up to 50%+ faster consecutive builds in feature-split workspaces; a -Z time-passes example attributes 0.614s of a 3.836s build profile to the link step.
+- Transferable rule: Compile time is an architecture property: crate boundaries, feature flags, and linker choice are the levers; profile with cargo build --timings and -Z time-passes before rearranging anything (the measured version of DP-RS-7's rule).
+- When not to apply: Small single-crate projects where the tooling overhead exceeds the seconds saved.

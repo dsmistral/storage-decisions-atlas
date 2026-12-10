@@ -154,7 +154,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: const char* (C interop, null-terminated), const std::string& (owns nothing, forces a string to exist), std::string_view (non-owning slice, no null guarantee), std::string by value (owning).
 - Decision rule: read-only parameters → string_view (with lifetime discipline); C APIs → const char*; store → std::string by value/move.
 - Guidance: [When should I use string_view in an interface, Software Engineering Stack Exchange](https://softwareengineering.stackexchange.com/questions/364093/when-should-i-use-string-view-in-an-interface), [When would I pass const& std::string instead of string_view, Stack Overflow](https://stackoverflow.com/questions/39564457/when-would-i-pass-const-stdstring-instead-of-stdstring-view)
-- Corpus grounding: DP-RS-1's Rust mirror; RS-02 (per-object overhead)
+- Corpus grounding: DP-RS-1's Rust mirror; RS-02 (per-object overhead); CPP-16 (the dangling-view bug class and the static analysis that catches it)
 
 ## Rust volume (continued)
 
@@ -258,7 +258,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: no annotations, partial hints on boundaries, full annotations with mypy, mypy --strict, pyright, runtime-enforced types (pydantic).
 - Decision rule: annotate public boundaries first; raise strictness gradually (the Dropbox program did exactly this); treat types as the cheap first reliability tool before tests.
 - Guidance: [mypy documentation](https://mypy.readthedocs.io/), [Type Hints in Production Python: Generics, Protocols, mypy --strict, DjangoZen](https://www.djangozen.com/tutorials/type-hints-in-production-python-generics-protocols-mypy-strict-and-pydantic-v2/)
-- Corpus grounding: PY-05 (4M lines typed), DP-PY-6 (Protocol vs ABC)
+- Corpus grounding: PY-05 (4M lines typed), PY-13 (Meta's checker lineage: Pyre for Instagram, now Pyrefly, checked 1.8M lines/s), DP-PY-6 (Protocol vs ABC)
 
 ## C volume (continued)
 
@@ -366,7 +366,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: one crate, multi-crate workspace, workspace + [patch], feature flags for optional deps, dev-dependencies and integration tests/ layout.
 - Decision rule: split a workspace when compile times or ownership boundaries demand it; features for optional integrations, not for variants that should be separate crates; keep the public API crate thin.
 - Guidance: [Cargo Workspaces, The Rust Book](https://doc.rust-lang.org/book/ch14-03-cargo-workspaces.html), [Workspaces, The Cargo Book](https://doc.rust-lang.org/cargo/reference/workspaces.html), [Features, The Cargo Book](https://doc.rust-lang.org/cargo/reference/features.html)
-- Corpus grounding: no direct case yet; RS-13 (InfluxDB 3 rebuild) and RS-04 (Pingora) are the natural study cases for crate organization
+- Corpus grounding: RS-18 (workspace and feature-flag compile-time engineering, measured), RS-13 (InfluxDB 3 rebuild), RS-04 (Pingora)
 
 ### DP-RS-8: Testing: unit in-crate vs tests/ vs doc tests
 - The ways: #[test] functions inside source modules (unit), tests/ directory (integration, only public API), doc tests (examples that must compile), cargo test + criterion benches, property testing (proptest/quickcheck).

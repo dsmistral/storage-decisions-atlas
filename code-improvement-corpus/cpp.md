@@ -119,3 +119,12 @@
 - Change: A stack of engine-level optimizations: aggressive level-of-detail and culling, scalable settings tiers, reduced effect complexity, and renderer work prioritized for the 30/60fps targets.
 - Measured result: The series compiles the techniques behind Fortnite's playable performance across the hardware matrix (figures in the source series).
 - Transferable rule: Ship across a hardware matrix by making quality scalable and measuring per tier, rather than optimizing one golden configuration (the studio-scale version of WEB-19's device-aware thinking).
+
+## CPP-16: string_view's dangling-view bug class, and the analyzer that catches it
+- Source: [Detecting lifetime errors of std::string_view objects in C++, Kovacs, Horvath, Porkolab (arXiv 2408.09325)](https://arxiv.org/abs/2408.09325) (primary paper)
+- Context: std::string_view since C++17: cheap, popular, and unmanaged - its lifetime is tied to the viewed string only by convention. (The paper's related-work section recites the memory-safety baseline: ~70% of Microsoft's and of Chrome's fixed security vulnerabilities were memory safety issues.)
+- Problem: Views dangle when the underlying string is destroyed, cleared, reassigned, or reallocated; returning a view to a local, calling methods on a stale view, and passing dangling views into library calls are easy, silent mistakes.
+- Change: A Clang Static Analyzer checker (cplusplus.StringViewChecker) that models string buffers and views symbolically, marks views released on invalidation, and warns when a released view is used (returns, method calls, function arguments); built on the existing cplusplus.InnerPointer module, which had already found use-after-free errors in GPGME, Facebook's RocksDB, and LLDB.
+- Measured result: The paper's evaluation of the checker is in the source; per-project numbers are not excerpted here (see the paper's evaluation section).
+- Transferable rule: Non-owning views buy speed with a lifetime obligation; DP-CPP-4's rule (string_view for read-only parameters) is safe only with tooling or discipline that enforces the obligation at boundaries.
+- When not to apply: If the codebase cannot run static analysis in CI, prefer owning parameters (const std::string&, std::string by value/move) so the type system carries the lifetime.
