@@ -12,6 +12,7 @@ book:
     - 05-logging.md
     - 06-error-handling.md
     - 07-sequences.md
+    - 08-typing.md
 
 format:
   html:

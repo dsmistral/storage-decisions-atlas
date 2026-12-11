@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: 0ad2735891802d7fdbcee002ee1aa36692846bf2)successfully downloaded text file (SHA: 8141780201ef5fadc1cf699d3e0e8226aa92757d)successfully downloaded text file (SHA: 233d8aadbef24625dfa861617354370269f4ffe3)successfully downloaded text file (SHA: 3e6ab97346feff4f50eddffef0d8f41cf449cce8)# Case Ledger
+successfully downloaded text file (SHA: e7091cbe4afd99a218c7bbfaf0eccfd9197ee60e)successfully downloaded text file (SHA: 0ad2735891802d7fdbcee002ee1aa36692846bf2)successfully downloaded text file (SHA: 8141780201ef5fadc1cf699d3e0e8226aa92757d)successfully downloaded text file (SHA: 233d8aadbef24625dfa861617354370269f4ffe3)successfully downloaded text file (SHA: 3e6ab97346feff4f50eddffef0d8f41cf449cce8)# Case Ledger
 
 | ID | Language | Category | One line | Source type |
 | --- | --- | --- | --- | --- |
@@ -159,7 +159,7 @@ successfully downloaded text file (SHA: 0ad2735891802d7fdbcee002ee1aa36692846bf2
 
 ## To hunt (next sessions)
 
-Priority 2026-12-11: pivot confirmed - grounding density before chapter mass-production (was 55/22/3, now 67/11/2 after five targeted rounds). Drafting resumed for cleared DPs: Python chapters 01-07 are on main and validation-clean (01 DP-PY-1 concurrency, 02 DP-PY-3 structured records, 03 DP-PY-2 building strings with fig-03 and the JV-12 cross-link, 04 DP-PY-4 runtime choice with fig-04 and PyPy first-party numbers, 05 DP-PY-9 logging with fig-05 and new case PY-16, 06 DP-PY-7 error handling with fig-06 and new cases PY-17/PY-18, 07 DP-PY-13 sequences with fig-07 and new cases PY-19/PY-20).
+Priority 2026-12-11: pivot confirmed - grounding density before chapter mass-production (was 55/22/3, now 67/11/2 after five targeted rounds). Drafting resumed for cleared DPs: Python chapters 01-08 are on main and validation-clean (01 DP-PY-1 concurrency, 02 DP-PY-3 structured records, 03 DP-PY-2 building strings with fig-03 and the JV-12 cross-link, 04 DP-PY-4 runtime choice with fig-04 and PyPy first-party numbers, 05 DP-PY-9 logging with fig-05 and new case PY-16, 06 DP-PY-7 error handling with fig-06 and new cases PY-17/PY-18, 07 DP-PY-13 sequences with fig-07 and new cases PY-19/PY-20, 08 DP-PY-12 typing with fig-08, no new cases needed).
 
 - Hunted 2026-12-11 (round 2): DP-RS-5 (RS-19: fusion verified, footgun documented), DP-WEB-5/11 (WEB-29: opt-in container queries in a real design system). DP-JS-2: the strongest candidate (a 1M-line CJS-to-ESM migration write-up) is not machine-readable; try Node.js release notes or a framework's ESM-only announcement instead.
 - Hunted 2026-12-11 (round 3): DP-PY-12 (PY-14 community survey), DP-RS-1 (RS-20 string-type comparison), DP-WEB-3 (WEB-30 WebAIM data).
@@ -169,7 +169,7 @@ Priority 2026-12-11: pivot confirmed - grounding density before chapter mass-pro
 - Decided 2026-12-11 (user): rationale grounding added to the contract (README rule 5). DP-JV-8 and DP-RS-11 now carry rationale, not measured lines (JEP 409; Rust API Guidelines). Chapters may cite them as design evidence, clearly distinguished from measured cases.
 - Still the most valuable book step: run `python build.py --check` + a real `quarto render` on a machine with Python + Quarto.
 - Hunted 2026-12-11 (round 6): DP-PY-4 first-party PyPy numbers (speed.pypy.org: PyPy3.12 JIT 3.3x geometric mean vs CPython; pypy.org/performance.html: C-extension caveat, tune-algorithms-first advice).
-- Hunted 2026-12-11 (round 7): DP-PY-9 logging (PY-16, bswen processor-chain war story: ~1M URLs/day, library choice ~5% vs chain reordering ~60%; groundcover guide unreadable behind a consent wall, Medium lazy-eval post blocked). Python volume, next chapters: 08 = DP-PY-10 (collections, grounded PY-04/PY-02) or DP-PY-12 (typing, grounded PY-05/13/14).
+- Hunted 2026-12-11 (round 7): DP-PY-9 logging (PY-16, bswen processor-chain war story: ~1M URLs/day, library choice ~5% vs chain reordering ~60%; groundcover guide unreadable behind a consent wall, Medium lazy-eval post blocked). Python volume, next chapters: 09 = DP-PY-10 (collections, grounded PY-04/PY-02) or DP-PY-8 (resource cleanup, grounded PY-09/PY-06).
 - Hunted 2026-12-11 (round 9): DP-PY-13 sequences (PY-19: oscaralsing.com timeit+getsizeof listcomp/genexp; PY-20: blog.abraham-v.com memory_profiler with GC interference; toolbly guide unreadable).
 - Hunted 2026-12-11 (round 8): DP-PY-7 error handling (PY-17: twolodzko.github.io EAFP/LBYL timeit crossover; PY-18: dev.to silent-failure war story).
 - Case hunting open slots (unchanged): signals adoption from major apps; first-party cost-per-request posts; YouTube encoder deep-dives; Postgres first-party war stories.

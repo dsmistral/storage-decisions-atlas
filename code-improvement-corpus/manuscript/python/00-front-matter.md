@@ -47,3 +47,4 @@ Decision points carry DP-* IDs from the corpus inventory
 | $C_{\text{check}}$ | cost of one precondition check |
 | $n$ | number of items flowing through a pipeline |
 | $w_k$ | per-item memory weight of pipeline stage $k$ |
+| $k$ | number of call sites of an annotated function |
