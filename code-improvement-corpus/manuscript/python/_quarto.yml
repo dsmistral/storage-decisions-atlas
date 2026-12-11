@@ -13,6 +13,7 @@ book:
     - 06-error-handling.md
     - 07-sequences.md
     - 08-typing.md
+    - 09-collections.md
 
 format:
   html:

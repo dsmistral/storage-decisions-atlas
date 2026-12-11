@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="fig09title fig09desc">
+  <title id="fig09title">Why pop(0) is quadratic and popleft is not</title>
+  <desc id="fig09desc">Top: a list is one contiguous block of pointers; removing the front shifts every remaining pointer left, so draining n items costs about n squared over 2 moves. Bottom: a deque is a list of blocks; popleft moves a boundary, so draining n items costs n moves. Measured drain times from PY-21: 57.96 s versus 0.023 s at one million items.</desc>
+  <rect x="0" y="0" width="760" height="330" fill="#ffffff"/>
+  <text x="20" y="26" font-family="sans-serif" font-size="15" font-weight="bold">list.pop(0) vs deque.popleft(): the layout decides</text>
+
+  <!-- list -->
+  <text x="20" y="52" font-family="sans-serif" font-size="12" font-weight="bold" fill="#7a3030">list: one contiguous block</text>
+  <rect x="20" y="62" width="52" height="24" fill="#f3d9d9"/>
+  <rect x="72" y="62" width="52" height="24" fill="#e8b0a8"/>
+  <rect x="124" y="62" width="52" height="24" fill="#e8b0a8"/>
+  <rect x="176" y="62" width="52" height="24" fill="#e8b0a8"/>
+  <text x="40" y="78" font-family="sans-serif" font-size="10" fill="#555">gone</text>
+  <text x="86" y="78" font-family="sans-serif" font-size="10" fill="#555">t1</text>
+  <text x="138" y="78" font-family="sans-serif" font-size="10" fill="#555">t2</text>
+  <text x="190" y="78" font-family="sans-serif" font-size="10" fill="#555">t3</text>
+  <text x="238" y="78" font-family="sans-serif" font-size="11" fill="#555">... every survivor shifts left: n moves, n times</text>
+
+  <!-- shift arrows -->
+  <line x1="98" y1="94" x2="78" y2="94" stroke="#c66" stroke-width="2"/>
+  <polygon points="72,94 82,90 82,98" fill="#c66"/>
+  <line x1="150" y1="108" x2="130" y2="108" stroke="#c66" stroke-width="2"/>
+  <polygon points="124,108 134,104 134,112" fill="#c66"/>
+  <line x1="202" y1="122" x2="182" y2="122" stroke="#c66" stroke-width="2"/>
+  <polygon points="176,122 186,118 186,126" fill="#c66"/>
+  <text x="240" y="126" font-family="sans-serif" font-size="11" fill="#555">total: ~n&#178;/2 moves</text>
+
+  <!-- measured -->
+  <rect x="20" y="146" width="700" height="30" fill="#f7eeee"/>
+  <text x="34" y="165" font-family="sans-serif" font-size="11" fill="#333">Measured drain of 1,000,000 tasks (PY-21): list.pop(0) 57.96 s vs deque.popleft() 0.023 s, about 2,500x. Warning sign: 10x data, ~100x time.</text>
+
+  <!-- deque -->
+  <text x="20" y="204" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2d5a2d">deque: a list of blocks</text>
+  <rect x="20" y="214" width="150" height="24" fill="#d9ead9"/>
+  <rect x="178" y="214" width="150" height="24" fill="#9c9"/>
+  <rect x="336" y="214" width="150" height="24" fill="#d9ead9"/>
+  <text x="60" y="230" font-family="sans-serif" font-size="10" fill="#333">block 0 (older)</text>
+  <text x="228" y="230" font-family="sans-serif" font-size="10" fill="#123">block 1</text>
+  <text x="380" y="230" font-family="sans-serif" font-size="10" fill="#333">block 2</text>
+  <line x1="30" y1="246" x2="30" y2="246" stroke="#5a9e5a" stroke-width="2"/>
+  <rect x="24" y="244" width="12" height="12" fill="#5a9e5a"/>
+  <text x="42" y="254" font-family="sans-serif" font-size="11" fill="#555">popleft: move the boundary, O(1)</text>
+  <text x="196" y="254" font-family="sans-serif" font-size="11" fill="#555">append: O(1) at the right end too</text>
+
+  <text x="20" y="290" font-family="sans-serif" font-size="11" fill="#555">Same operations, opposite costs: the container is chosen by the operation</text>
+  <text x="20" y="306" font-family="sans-serif" font-size="11" fill="#555">that dominates (pop from the front, membership, precedence, bulk numerics).</text>
+</svg>

@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: 24e342736c175144226c5cfa98ded26d3fc2cbe2)successfully downloaded text file (SHA: 3cae3e91f5365afa151ae11059046b55960d82a7)successfully downloaded text file (SHA: aae7a6b5d3f190ea5584443dedcb438050943a97)successfully downloaded text file (SHA: b7765dfdbc50231a009c68a6515dd1a48c86def0)# Language decision points: all the ways, and which when
+successfully downloaded text file (SHA: 12f558b0e41fc2e0fbf700595553e738fbc17954)successfully downloaded text file (SHA: 24e342736c175144226c5cfa98ded26d3fc2cbe2)successfully downloaded text file (SHA: 3cae3e91f5365afa151ae11059046b55960d82a7)successfully downloaded text file (SHA: aae7a6b5d3f190ea5584443dedcb438050943a97)successfully downloaded text file (SHA: b7765dfdbc50231a009c68a6515dd1a48c86def0)# Language decision points: all the ways, and which when
 
 The per-volume skeleton. Each entry is a capability where a language offers several ways; the volumes teach all of them, then which to choose when, then connect to real-world cases in this corpus. This file is the inventory of decision points with guidance sources; it grows as the volumes are drafted.
 
@@ -246,7 +246,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: list (all-purpose, O(n) inserts at front), collections.deque (O(1) ends), heapq (priority), dict/set (membership), array/bytes (compact numerics), numpy (vectorized).
 - Decision rule: membership and lookups → dict/set; queues and sliding windows → deque; priority scheduling → heapq; bulk numeric data → array/numpy; list otherwise.
 - Guidance: [Common Python Data Structures, Real Python](https://realpython.com/python-data-structures/), [Stop Using Lists for Everything, Medium](https://medium.com/the-pythonworld/stop-using-lists-for-everything-these-data-structures-are-better-4387240e2e2f)
-- Corpus grounding: PY-04 (per-instance memory), PY-02 (algorithm/data choice before runtime change)
+- Corpus grounding: PY-21 (list.pop(0) drain 2,500x slower than deque.popleft() at 1M items; insert(0) and out=out+[x] also measured), PY-04 (per-instance memory), PY-02 (algorithm/data choice before runtime change)
 
 ### DP-PY-11: Testing: unittest vs pytest styles vs property-based
 - The ways: unittest (xUnit, stdlib), pytest (plain asserts, fixtures, parametrize), property-based testing (Hypothesis), doctests, mock vs real objects.

@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: 8acbf527bddffc8a85e711d18cb077a89f7e6672)successfully downloaded text file (SHA: de94d51dbc3e08ebc9741cc6e6c783913c8df3da)successfully downloaded text file (SHA: 31bb0fbb75696f6112ddfcabc39440612b65c2ce)successfully downloaded text file (SHA: 2368914c7ee1265e503870c7b07a606ab23024fc)# Python cases
+successfully downloaded text file (SHA: 1be5235fd8bf8edc2fd86c3f7b31f7967fb82276)successfully downloaded text file (SHA: 8acbf527bddffc8a85e711d18cb077a89f7e6672)successfully downloaded text file (SHA: de94d51dbc3e08ebc9741cc6e6c783913c8df3da)successfully downloaded text file (SHA: 31bb0fbb75696f6112ddfcabc39440612b65c2ce)successfully downloaded text file (SHA: 2368914c7ee1265e503870c7b07a606ab23024fc)# Python cases
 
 ## PY-01: Instagram disabled the cyclic garbage collector
 - Source: [Dismissing Python Garbage Collection at Instagram](https://instagram-engineering.com/dismissing-python-garbage-collection-at-instagram-4dca40b29172) (primary); follow-up talk: [There and Back Again: Disable and re-enable garbage collector at Instagram, PyCon 2018](https://speakerdeck.com/pycon2018/zekun-li-there-and-back-again-disable-and-re-enable-garbage-collector-at-instagram) (primary)
@@ -169,3 +169,12 @@ successfully downloaded text file (SHA: 8acbf527bddffc8a85e711d18cb077a89f7e6672
 - Measured result: Generator line: 0.0 MiB increment at both limits. List line: 0.3867 MiB at 10,000; 0.4219 MiB at 100,000. At the larger limit the temporary list kept triggering garbage collection, visible as memory returned at unrelated lines.
 - Transferable rule: Big temporary lists cost twice: once as footprint, once as GC cycles. Line-level profilers can catch that; generator pipelines remove it.
 - When not to apply: memory_profiler's absolute numbers vary by allocator; trust the relative shape, not the exact MiB.
+
+## PY-21: The queue that drained 2,500x slower: list.pop(0)
+- Source: [This One Line Made My Python Queue 2,500x Slower (list.pop(0))](https://dev.to/refactorly/this-one-line-made-my-python-queue-2500x-slower-listpop0-54cj) (secondary)
+- Context: A task queue of one million items drained with `list.pop(0)`.
+- Problem: `pop(0)` on a list shifts every remaining pointer left, so draining n items costs about n^2/2 moves; the code looks innocent and is fine at small n.
+- Change: One-line switch to `collections.deque` and `popleft()`. The post also measures `insert(0, x)`, `out = out + [x]` vs `append`, and the `str +=` single-reference trap.
+- Measured result: Draining: 10,000 items 0.004 s vs 0.0002 s; 100,000 items 0.548 s vs 0.0018 s; 1,000,000 items 57.96 s vs 0.023 s (~2,500x). `insert(0, x)` 1.377 s vs `appendleft` 0.002 s (100,000 items). `out = out + [x]` 1.988 s vs append 0.0007 s (50,000 items). `str +=`: 0.008 s as a plain local vs 0.665 s with a second reference, 0.658 s on an attribute (300,000 iterations).
+- Transferable rule: Choose the container from the dominant operation: ends-of-queue work wants deque, membership wants set/dict, precedence wants heapq, bulk numerics want unboxed storage. Warning sign in any profile: 10x more data, ~100x slower means a quadratic is hiding in a container operation.
+- When not to apply: At small n the constant factors can favor the list; measure before rewriting working code.
