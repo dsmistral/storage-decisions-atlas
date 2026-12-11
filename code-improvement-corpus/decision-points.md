@@ -416,7 +416,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: open hierarchies with instanceof chains, sealed interface + exhaustive switch pattern matching (Java 17/21), visitor pattern, enums for fixed constants.
 - Decision rule: sealed types when the set of alternatives is closed and the compiler should enforce exhaustiveness; enums for pure constants; open interfaces for plugin-style extension.
 - Guidance: [Java sealed classes and exhaustive pattern matching, Neil Madden](https://neilmadden.blog/2026/04/24/java-sealed-classes-and-exhaustive-pattern-matching/), [Sealed Interfaces and Pattern Matching, Foojay](https://foojay.io/today/sealed-interfaces-and-pattern-matching-a-quick-dive-into-javas-modern-capabilities/)
-- Corpus grounding: DP-JV-4 (records as sealed components: algebraic data types in Java), DP-CPP-8 (variant: the same closed-set idea)
+- Corpus grounding: no measured case found yet; Rationale, not measured: [JEP 409: Sealed Classes, first-party design goals](https://openjdk.org/jeps/409), [Java sealed classes and exhaustive pattern matching, Neil Madden](https://neilmadden.blog/2026/04/24/java-sealed-classes-and-exhaustive-pattern-matching/)
 
 ### DP-JV-9: Abstraction: interfaces vs abstract classes
 - The ways: interface (contract, multiple implementation, default methods), abstract class (shared state and partial implementation), composition over inheritance, functional interfaces.
@@ -540,7 +540,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: flat modules, nested module trees, pub (fully public), pub(crate)/pub(super) (internal), pub use re-exports (curated API), #[doc(hidden)].
 - Decision rule: make the default private; widen visibility only when a compile error asks; pub(crate) for internal seams; the crate's public API is what pub use says it is, not what the tree contains.
 - Guidance: [Visibility and privacy, Rust Reference](https://doc.rust-lang.org/reference/visibility-and-privacy.html), [Modules: controlling scope and privacy, The Rust Book](https://doc.rust-lang.org/book/ch07-02-defining-modules-to-control-scope-and-privacy.html), [How to use pub and visibility, Rust FAQ](https://www.rustfaq.org/en/how-to-use-pub-and-visibility/)
-- Corpus grounding: no direct case yet; RS-04 (Pingora) and RS-13 (InfluxDB 3) are the natural study cases for API surface discipline
+- Corpus grounding: no measured case found yet; Rationale, not measured: [Rust API Guidelines, rust-lang](https://rust-lang.github.io/api-guidelines/), [Visibility and privacy, Rust Reference](https://doc.rust-lang.org/reference/visibility-and-privacy.html)
 
 ### DP-RS-12: Custom iteration: implement Iterator vs return Vec vs callbacks
 - The ways: implementing Iterator/IntoIterator for your type (lazy, composable), returning Vec (eager, simple), callback/closure APIs (visitor-style), streaming readers.

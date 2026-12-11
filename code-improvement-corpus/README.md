@@ -14,6 +14,7 @@ Source types: engineering blogs, conference talks, official release notes, post-
 2. Each case states the **problem**, the **change**, the **measured result**, and a **transferable rule**.
 3. Confidence is labeled: primary (first-party engineering blog or paper) or secondary (independent write-up of a first-party talk/post).
 4. Cases are additive. Never edit a case to soften its numbers; add a correction note instead.
+5. Decision points may additionally carry *rationale grounding*: first-party design docs, RFCs/JEPs, or API guidelines that explain why a way exists, explicitly labeled "rationale, not measured". Rationale grounding never substitutes for a measured case when one exists or can be found.
 
 ## Files
 

@@ -147,7 +147,7 @@
 Priority 2026-12-11: pivot confirmed - grounding density before chapter mass-production. Measured today: of 80 DPs, 55 ground on 2+ cases, 22 on exactly 1, 3 on none. First targeted cases landed: PY-13 (DP-PY-12), RS-18 (DP-RS-7), CPP-16 (DP-CPP-4).
 
 - Next targeted hunts (book order, thinnest first): DP-PY-6 (second structural-typing case), DP-PY-7 (error-handling war story), DP-PY-15 (decorator-cost case), DP-WEB-3 (markup semantics), DP-WEB-5/11 (container queries/grid with numbers), DP-JV-3/4/9/10/11 (all lean on JV-03; need independent cases), DP-JV-8 (sealed interfaces: no production case found yet), DP-JS-2 (ESM migration at scale), DP-RS-1/5 (beyond Cloudflare), DP-RS-11 (module layout).
-- Open question: some DPs (sealed interfaces, module visibility, color spaces) may never have first-party measured war stories. Proposal: add a labeled "rationale source" grounding kind (first-party docs/design essays, explicitly not measured) so chapters cite honest evidence instead of padding. Awaiting user decision.
+- Decided 2026-12-11 (user): rationale grounding added to the contract (README rule 5). DP-JV-8 and DP-RS-11 now carry rationale, not measured lines (JEP 409; Rust API Guidelines). Chapters may cite them as design evidence, clearly distinguished from measured cases.
 - Still the most valuable book step: run `python build.py --check` + a real `quarto render` on a machine with Python + Quarto.
 - Python volume, next chapters: 03 = DP-PY-2 or DP-PY-7 (once grounding reaches 2+ cases per chapter).
 - Case hunting open slots (unchanged): signals adoption from major apps; first-party cost-per-request posts; YouTube encoder deep-dives; Postgres first-party war stories.
