@@ -1,4 +1,4 @@
-# C++ cases
+successfully downloaded text file (SHA: 7341330ab5f6bef3a1296772bf966bc9a07e218b)# C++ cases
 
 ## CPP-01: Chromium: let the compiler do the work
 - Source: [Chromium Blog: Faster Chrome - Let The Compiler do the work](https://blog.chromium.org/2021/12/faster-chrome-let-the-compiler-do-the-work.html) (primary)
@@ -128,3 +128,12 @@
 - Measured result: The paper's evaluation of the checker is in the source; per-project numbers are not excerpted here (see the paper's evaluation section).
 - Transferable rule: Non-owning views buy speed with a lifetime obligation; DP-CPP-4's rule (string_view for read-only parameters) is safe only with tooling or discipline that enforces the obligation at boundaries.
 - When not to apply: If the codebase cannot run static analysis in CI, prefer owning parameters (const std::string&, std::string by value/move) so the type system carries the lifetime.
+
+## CPP-17: P2544R0: the unwinder mutex, measured
+- Source: [P2544R0: C++ exceptions are becoming more and more problematic, Thomas Neumann (TUM), WG21](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2022/p2544r0.html) (primary paper, experiments published)
+- Context: WG21 proposal, Feb 2022; gcc 11.2, clang 13, and MSVC measured on AMD Ryzen 9 5900X and dual-socket EPYC 7713 (128 cores, 256 execution contexts).
+- Problem: Folk wisdom says exceptions are slow, and database systems had started avoiding them on rumor; nobody had isolated where the cost actually lands.
+- Change: Microbenchmarks separating the happy path (no throw) from the sad path (throw at controlled failure rates), single-threaded and concurrent, plus root-cause analysis of the table-driven unwinder.
+- Measured result: Happy path: try-block code that never throws runs at the speed of code with no error checks (fib scenario, 12 threads: 14 ms vs a 12 ms no-check baseline). Sad path, single-threaded: graceful (10% failures: 23 ms vs 19 ms on the sqrt workload). Sad path, concurrent: the unwinder's global mutex serializes all failures; at 128 threads, 1% failures cost 1,030 ms vs 31 ms baseline (33x), 10% failures 6,425 ms (207x).
+- Transferable rule: The cost of exceptions is not on the happy path; it is on the sad path under concurrency. A global lock in a runtime failure path serializes every core's failures.
+- When not to apply: measured with Itanium-ABI table-driven unwinding; other implementations (Windows SEH) differ in detail.

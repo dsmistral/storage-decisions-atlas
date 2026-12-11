@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" width="800" height="340" role="img">
+  <title>Throwing exceptions under concurrency, before and after the 2024 unwinder fixes</title>
+  <desc>Two panels on the same dual-socket EPYC machine class: 2022 with the global unwinder mutex, where 1 percent and 10 percent failure rates collapse as thread count grows, and 2024 with lock-free unwind-table lookup, where the same failure rates stay near the baseline. Y axis is milliseconds for the whole workload on a log scale; x axis is thread count.</desc>
+  <rect x="0" y="0" width="800" height="340" fill="#ffffff"/>
+  <text x="400" y="22" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold">Throwing under concurrency: sqrt microbenchmark, dual-socket EPYC 7713</text>
+
+  <!-- panel 1: 2022 -->
+  <text x="200" y="46" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold">2022: one global unwinder mutex</text>
+  <line x1="60" y1="260" x2="340" y2="260" stroke="#888" stroke-width="1"/>
+  <line x1="60" y1="40" x2="60" y2="260" stroke="#888" stroke-width="1"/>
+  <!-- gridlines: 100 (y=201), 1000 (y=116) -->
+  <line x1="60" y1="201" x2="340" y2="201" stroke="#ddd" stroke-width="1"/>
+  <line x1="60" y1="116" x2="340" y2="116" stroke="#ddd" stroke-width="1"/>
+  <text x="54" y="264" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#555">20</text>
+  <text x="54" y="205" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#555">100</text>
+  <text x="54" y="120" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#555">1000</text>
+  <text x="54" y="52" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#555">ms</text>
+  <!-- x ticks -->
+  <text x="60" y="276" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#555">1</text>
+  <text x="180" y="276" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#555">8</text>
+  <text x="300" y="276" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#555">64</text>
+  <text x="340" y="276" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#555">128</text>
+  <text x="200" y="292" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#333">threads</text>
+  <!-- series: 0.1% -->
+  <polyline points="60,246 100,246 140,246 180,246 220,245 260,245 300,244 340,199" fill="none" stroke="#2a7f4f" stroke-width="2"/>
+  <!-- series: 1% -->
+  <polyline points="60,246 100,245 140,244 180,241 220,221 260,194 300,164 340,115" fill="none" stroke="#e08000" stroke-width="2"/>
+  <!-- series: 10% -->
+  <polyline points="60,238 100,227 140,192 180,160 220,128 260,106 300,80 340,48" fill="none" stroke="#cc3333" stroke-width="2"/>
+  <text x="330" y="42" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#cc3333">6,425 ms at 10%</text>
+
+  <!-- panel 2: 2024 -->
+  <text x="570" y="46" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold">2024: lock-free unwind lookup</text>
+  <line x1="430" y1="260" x2="710" y2="260" stroke="#888" stroke-width="1"/>
+  <line x1="430" y1="40" x2="430" y2="260" stroke="#888" stroke-width="1"/>
+  <line x1="430" y1="201" x2="710" y2="201" stroke="#ddd" stroke-width="1"/>
+  <line x1="430" y1="116" x2="710" y2="116" stroke="#ddd" stroke-width="1"/>
+  <text x="424" y="264" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#555">20</text>
+  <text x="424" y="205" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#555">100</text>
+  <text x="424" y="120" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#555">1000</text>
+  <text x="424" y="52" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#555">ms</text>
+  <text x="430" y="276" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#555">1</text>
+  <text x="550" y="276" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#555">8</text>
+  <text x="670" y="276" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#555">64</text>
+  <text x="710" y="276" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#555">128</text>
+  <text x="570" y="292" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#333">threads</text>
+  <!-- series: 0.1% -->
+  <polyline points="430,246 470,246 510,246 550,246 590,246 630,246 670,246 710,243" fill="none" stroke="#2a7f4f" stroke-width="2"/>
+  <!-- series: 1% -->
+  <polyline points="430,246 470,245 510,245 550,245 590,245 630,245 670,243 710,241" fill="none" stroke="#e08000" stroke-width="2"/>
+  <!-- series: 10% -->
+  <polyline points="430,238 470,238 510,237 550,237 590,237 630,237 670,227 710,215" fill="none" stroke="#cc3333" stroke-width="2"/>
+  <text x="700" y="209" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#cc3333">65 ms at 10%</text>
+
+  <!-- legend -->
+  <line x1="620" y1="316" x2="644" y2="316" stroke="#2a7f4f" stroke-width="2"/>
+  <text x="650" y="320" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#333">0.1% failures</text>
+  <line x1="620" y1="330" x2="644" y2="330" stroke="#e08000" stroke-width="2"/>
+  <text x="650" y="334" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#333">1% failures</text>
+  <text x="60" y="324" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#cc3333" font-weight="bold">10% failures collapse in 2022, hold in 2024</text>
+</svg>

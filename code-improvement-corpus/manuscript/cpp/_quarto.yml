@@ -1,0 +1,14 @@
+project:
+  type: book
+
+book:
+  title: "The C++ Volume"
+  chapters:
+    - 00-front-matter.md
+    - 01-error-reporting.md
+
+format:
+  html:
+    theme: cosmo
+  pdf:
+    documentclass: book
