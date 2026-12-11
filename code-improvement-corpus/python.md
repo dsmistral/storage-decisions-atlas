@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: de94d51dbc3e08ebc9741cc6e6c783913c8df3da)successfully downloaded text file (SHA: 31bb0fbb75696f6112ddfcabc39440612b65c2ce)successfully downloaded text file (SHA: 2368914c7ee1265e503870c7b07a606ab23024fc)# Python cases
+successfully downloaded text file (SHA: 8acbf527bddffc8a85e711d18cb077a89f7e6672)successfully downloaded text file (SHA: de94d51dbc3e08ebc9741cc6e6c783913c8df3da)successfully downloaded text file (SHA: 31bb0fbb75696f6112ddfcabc39440612b65c2ce)successfully downloaded text file (SHA: 2368914c7ee1265e503870c7b07a606ab23024fc)# Python cases
 
 ## PY-01: Instagram disabled the cyclic garbage collector
 - Source: [Dismissing Python Garbage Collection at Instagram](https://instagram-engineering.com/dismissing-python-garbage-collection-at-instagram-4dca40b29172) (primary); follow-up talk: [There and Back Again: Disable and re-enable garbage collector at Instagram, PyCon 2018](https://speakerdeck.com/pycon2018/zekun-li-there-and-back-again-disable-and-re-enable-garbage-collector-at-instagram) (primary)
@@ -151,3 +151,21 @@ successfully downloaded text file (SHA: de94d51dbc3e08ebc9741cc6e6c783913c8df3da
 - Measured result: The bug produced a daily hour-long busy window per lost race; after the fix the failure is visible in one log line naming the resource. The touched test files went from 6 failed (unpatched tree) to 90 passed.
 - Transferable rule: Failure paths must be distinguishable from success paths: return values that differ, plus a log line that names the resource. "A bool is better than None, but a bool gets dropped at the call site just as easily... The log line is the thing that survives."
 - When not to apply: The author's own caveat: measured on one gather fleet and one 3600-second TTL; the pattern may be narrower than it seems.
+
+## PY-19: List comprehension vs generator expression: size and speed measured
+- Source: [List Comprehension vs Generator Expression](https://www.oscaralsing.com/list-comprehension-vs-generator-expression/) (secondary)
+- Context: A 10,000-element range, measured with timeit (10,000 runs) and sys.getsizeof.
+- Problem: Both constructs produce the same values; folklore disagrees on which to prefer.
+- Change: Summed via list comprehension and via generator expression, then compared the object sizes.
+- Measured result: Sum speed: listcomp 2.749/2.913/2.742 s vs genexp 4.163/4.152/4.161 s. Size: listcomp 87,624 bytes vs genexp 88 bytes.
+- Transferable rule: List comprehensions are the fast path; generator expressions buy a ~1000x smaller footprint at a speed surcharge. The choice is a memory-model decision, not a style one.
+- When not to apply: At small n the speed gap is noise; choose whichever reads better.
+
+## PY-20: Proving generator laziness line by line, with a GC twist
+- Source: [Python Memory Usage](https://blog.abraham-v.com/post/2018/003-python-memory-usage/) (secondary)
+- Context: memory_profiler (line-by-line) comparison of sum over a generator expression vs a list comprehension, at limits 10,000 and 100,000.
+- Problem: The memory claim for generator expressions is usually asserted, not proven.
+- Change: Ran the same computation both ways under memory_profiler and read the per-line increments.
+- Measured result: Generator line: 0.0 MiB increment at both limits. List line: 0.3867 MiB at 10,000; 0.4219 MiB at 100,000. At the larger limit the temporary list kept triggering garbage collection, visible as memory returned at unrelated lines.
+- Transferable rule: Big temporary lists cost twice: once as footprint, once as GC cycles. Line-level profilers can catch that; generator pipelines remove it.
+- When not to apply: memory_profiler's absolute numbers vary by allocator; trust the relative shape, not the exact MiB.

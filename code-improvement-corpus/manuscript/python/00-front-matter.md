@@ -45,3 +45,5 @@ Decision points carry DP-* IDs from the corpus inventory
 | $p$ | rate at which an operation fails (the error rate) |
 | $C_{\text{raise}}$ | cost of raising and catching one exception |
 | $C_{\text{check}}$ | cost of one precondition check |
+| $n$ | number of items flowing through a pipeline |
+| $w_k$ | per-item memory weight of pipeline stage $k$ |

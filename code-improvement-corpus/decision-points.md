@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: 3cae3e91f5365afa151ae11059046b55960d82a7)successfully downloaded text file (SHA: aae7a6b5d3f190ea5584443dedcb438050943a97)successfully downloaded text file (SHA: b7765dfdbc50231a009c68a6515dd1a48c86def0)# Language decision points: all the ways, and which when
+successfully downloaded text file (SHA: 24e342736c175144226c5cfa98ded26d3fc2cbe2)successfully downloaded text file (SHA: 3cae3e91f5365afa151ae11059046b55960d82a7)successfully downloaded text file (SHA: aae7a6b5d3f190ea5584443dedcb438050943a97)successfully downloaded text file (SHA: b7765dfdbc50231a009c68a6515dd1a48c86def0)# Language decision points: all the ways, and which when
 
 The per-volume skeleton. Each entry is a capability where a language offers several ways; the volumes teach all of them, then which to choose when, then connect to real-world cases in this corpus. This file is the inventory of decision points with guidance sources; it grows as the volumes are drafted.
 
@@ -378,7 +378,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: building a full list, generator expressions/yield (lazy, single-pass), itertools pipelines, map/filter views, bytes streaming.
 - Decision rule: lazy generators for pipelines over large or unbounded data (constant memory); lists when you need length, indexing, or multiple passes; the choice is a memory model decision, not a style one.
 - Guidance: [Generators in Python Explained, codeling.dev](https://codeling.dev/blog/generators-in-python/), [Generators Deep Dive: Lazy Evaluation and Memory, DEV](https://dev.to/prashant_chouksey_28055f0/python-generators-deep-dive-part-1-lazy-evaluation-memory-optimization-4bk)
-- Corpus grounding: PY-04 (per-instance memory), PY-08 (Instagram's efficiency program was won on memory frugality)
+- Corpus grounding: PY-19 (listcomp vs genexp measured: 87,624 vs 88 bytes; 2.75-2.91 vs 4.15-4.16 s), PY-20 (memory_profiler proof: generator 0.0 MiB vs listcomp 0.39-0.42 MiB, GC interference), PY-04 (per-instance memory), PY-08 (Instagram's efficiency program was won on memory frugality)
 
 ## C++ volume (continued)
 
