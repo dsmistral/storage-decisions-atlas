@@ -38,3 +38,6 @@ Decision points carry DP-* IDs from the corpus inventory
 | $T_p$ | wall-clock time of the parallel portion of a program |
 | $T_s$ | wall-clock time of the serial portion |
 | $N$ | number of workers (processes or threads) |
+| $f$ | fraction of total runtime spent in the hot function |
+| $s$ | how many times faster the native version of the hot function runs |
+| $S$ | overall speedup of the whole program |

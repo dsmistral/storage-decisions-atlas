@@ -1,4 +1,4 @@
-# Language decision points: all the ways, and which when
+successfully downloaded text file (SHA: b7765dfdbc50231a009c68a6515dd1a48c86def0)# Language decision points: all the ways, and which when
 
 The per-volume skeleton. Each entry is a capability where a language offers several ways; the volumes teach all of them, then which to choose when, then connect to real-world cases in this corpus. This file is the inventory of decision points with guidance sources; it grows as the volumes are drafted.
 
@@ -30,7 +30,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: CPython (with version upgrades), PyPy (JIT), Cython/C extensions, Rust via PyO3.
 - Decision rule: runtime upgrade first (PY-03's ~25% is free); then algorithm/data (PY-02); then native extension of the single hot function.
 - Guidance: PY-03/PY-02 cases themselves are the guidance.
-- Corpus grounding: PY-02, PY-03, PY-08
+- Corpus grounding: PY-03 (free ~25% upgrade), PY-02 (algorithm first), PY-08 (runtime as a knob: GC tuning), PY-15 (Rust core 5x), PY-13 (compiled-language tooling), PY-11 (re-evaluate workarounds as the runtime evolves); First-party measured: [PyPy Speed Center](https://speed.pypy.org/) PyPy3.12 3.3x geometric mean vs CPython; [PyPy performance](https://www.pypy.org/performance.html) C-extension caveat, tune-algorithms-first
 
 ## C volume
 

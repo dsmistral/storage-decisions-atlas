@@ -8,6 +8,7 @@ book:
     - 01-concurrency-the-ways.md
     - 02-structured-records.md
     - 03-building-strings.md
+    - 04-runtime-choice.md
 
 format:
   html:
