@@ -153,3 +153,12 @@
 - Measured result: The three versions compiled to the *exact same assembly* - arbitrary iterator composition is fused down to a loop by the compiler, so the abstraction is free (confirming DP-RS-5). The footgun is semantic, not performance: the rewritten chain created and joined each handle in one pass, serializing work that used to overlap, and the fix was collect() first, then join.
 - Transferable rule: Choose iterators for zero-cost and safety (DP-RS-5 holds, measured at the assembly level); but composition changes pass structure - when two passes are the point (spawn all, then join all), collect explicitly.
 - When not to apply: If you need the two-pass structure, the for-loop version is not un-idiomatic; it is the correct expression of intent.
+
+## RS-20: Choosing a string type for the Sentry Rust SDK: size, clone cost, and SSO, measured
+- Source: [Choosing a more optimal String type, Swatinem](https://swatinem.de/blog/optimized-strings/) (primary, practitioner profiling the Sentry Rust SDK)
+- Context: Profiling the SDK's overhead: strings are immutable, cloned often (scope/tags copied into every event), mostly optional, and presumably small.
+- Problem: Cloning and freeing Strings showed up in profiles; the type needed O(1) clone, size_of::<T>() == size_of::<Option<T>>() for the ubiquitous Options, no larger than String, ideally SSO, without a reallocation roundtrip on creation.
+- Change: Compared the whole field - String, Arc<str>, arcstr, kstring, smol_str (rust-analyzer's), compact_str, flexstr, smartstring - on size_of, Option layout, clone cost, SSO, mutability.
+- Measured result: size_of: String 24 bytes, Arc<str> 16, arcstr 8; smol_str 24 with 23-byte SSO and O(1) clones; compact_str/smartstring have SSO but O(n) clones and/or larger Option size. No free lunch: SSO types are not Option-optimized, small types lack SSO. Conclusion: smol_str for SSO, arcstr for pure size, Arc<str> to avoid a new dependency; hide the choice behind an opaque newtype so the implementation can change without breaking the API.
+- Transferable rule: The string-type decision of DP-RS-1 is a measured trade between clone cost, per-value size, and Option layout - and the API answer is to wrap it in a newtype so the trade can be revisited (the same lesson as RS-02 at internet scale, here at SDK scale).
+- When not to apply: Code that holds a handful of long-lived Strings never notices; this matters when strings are cloned per event/message.

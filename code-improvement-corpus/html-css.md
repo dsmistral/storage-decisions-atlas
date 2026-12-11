@@ -232,3 +232,12 @@
 - Measured result: Decision-level: the bake-in approach was reverted after real breakage in flexbox layouts; the opt-in convention shipped under semantic versioning (the initial mistake forced a major version; later components went out as minor versions).
 - Transferable rule: For DP-WEB-5, the media-vs-container choice is also an API-design choice: container queries in a design system should be opt-in and named, because the component cannot know its container's layout contract; reserve queries for components that truly benefit.
 - When not to apply: Greenfield systems without existing consumers may bake behavior in, since there is no compatibility surface to break.
+
+## WEB-30: How screen reader users actually navigate: headings first, landmarks rarely
+- Source: [Screen Reader User Survey #9, WebAIM](https://webaim.org/projects/screenreadersurvey9/) (primary; 1,568 valid responses, May-June 2021)
+- Context: The largest recurring survey of screen reader users; the sample is self-selected and not controlled, as WebAIM states.
+- Problem: Which semantic structures do assistive-technology users actually rely on - headings, landmarks, or raw navigation?
+- Change: N/A (measurement, not a change).
+- Measured result: When finding information on a lengthy page, 67.7% navigate headings first (1,047 of 1,568), vs 13.9% using Find, 8.1% reading through, 7.1% links, 3.2% landmarks; advanced users head-navigate at 76% vs beginners at 41%; 25.6% always/often use landmarks when present, but only 3.2% use them as the primary finding method; heading levels: 52.8% call them "very useful", 32.9% "somewhat useful".
+- Transferable rule: For DP-WEB-3, the priority order is measurable: a correct heading hierarchy is the highest-value semantic markup, landmark/sectioning elements are secondary but used when present, and div-soup forfeits the primary navigation mechanism.
+- When not to apply: Survey answers describe stated behavior of a self-selected sample; pair with usability testing on your own audience (WEB-16's engagement numbers show the business side of the same structure).

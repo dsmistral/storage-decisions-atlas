@@ -66,7 +66,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: `&str` (borrowed slice), `String` (owned, growable), `Box<str>` (owned, fixed), `Cow<str>` (clone-on-write), `Arc<str>` (shared).
 - Decision rule: parameters take `&str`; owned results are `String`; fixed-size owned text can be `Box<str>` to save the capacity field; shared immutable text `Arc<str>`; avoid copies with `Cow` when usually borrowed.
 - Guidance: [String vs &str, Rust FAQ](https://www.rustfaq.org/en/what-is-the-difference-between-string-and-str/), [Understanding when to use String vs str, Rust forum](https://users.rust-lang.org/t/understanding-when-to-use-string-vs-str/103746)
-- Corpus grounding: RS-02 (100 TB saved by per-entry structure choices of exactly this kind)
+- Corpus grounding: RS-02 (Cloudflare: 100 TB saved by per-entry choices), RS-20 (Sentry SDK: the whole string-type field measured on size/clone/SSO, wrapped in a newtype)
 
 ### DP-RS-2: Reporting failure: panic vs Result vs thiserror vs anyhow
 - The ways: panic/unwrap (bugs), Result everywhere (libraries), thiserror (derive typed errors for libraries), anyhow (contextful dynamic errors for applications), Box<dyn Error>.
@@ -114,7 +114,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: generic div/span vs landmark/sectioning elements (header, nav, main, article, section, aside, footer) vs lists/tables used correctly.
 - Decision rule: every container should answer "what is this?"; if the answer is "a box," use div; landmarks give accessibility and SEO for free.
 - Guidance: [<article>, MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/article), [<section>, MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/section), [Structuring documents, MDN Learn](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents)
-- Corpus grounding: WEB-16 (news-article structure and engagement)
+- Corpus grounding: WEB-30 (67.7% of screen reader users navigate by headings first; landmarks secondary), WEB-16 (news-article structure and engagement)
 
 ### DP-WEB-4: Images: format, sizing, loading
 - The ways: JPEG/WebP/AVIF choice, `<picture>` per-browser serving, `loading="lazy"`, width/height for CLS, srcset for DPR.
@@ -258,7 +258,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: no annotations, partial hints on boundaries, full annotations with mypy, mypy --strict, pyright, runtime-enforced types (pydantic).
 - Decision rule: annotate public boundaries first; raise strictness gradually (the Dropbox program did exactly this); treat types as the cheap first reliability tool before tests.
 - Guidance: [mypy documentation](https://mypy.readthedocs.io/), [Type Hints in Production Python: Generics, Protocols, mypy --strict, DjangoZen](https://www.djangozen.com/tutorials/type-hints-in-production-python-generics-protocols-mypy-strict-and-pydantic-v2/)
-- Corpus grounding: PY-05 (4M lines typed), PY-13 (Meta's checker lineage: Pyre for Instagram, now Pyrefly, checked 1.8M lines/s), DP-PY-6 (Protocol vs ABC)
+- Corpus grounding: PY-05 (4M lines typed), PY-13 (checker speed: 1.8M lines/s), PY-14 (community measurement: 88% adoption, mypy 67%, Pydantic 62%), DP-PY-6 (Protocol vs ABC)
 
 ## C volume (continued)
 

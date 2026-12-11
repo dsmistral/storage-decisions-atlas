@@ -106,3 +106,12 @@
 - Measured result: "On large codebases we can check 1.8 million lines of code per second" (from the announcement).
 - Transferable rule: Types only pay continuously when the checker is fast enough to run at keystroke time; checker speed is what turns annotations from a gate into a tool (the end of DP-PY-12's strictness ladder).
 - When not to apply: Small codebases where stock mypy round-trips are already instant; this is a monorepo-scale answer.
+
+## PY-14: The state of Python typing, measured across the community
+- Source: [Typed Python in 2024: Well adopted, yet usability challenges persist, Meta Engineering (with JetBrains and Microsoft)](https://engineering.fb.com/2024/12/09/developer-tools/typed-python-2024-survey-meta/) (primary)
+- Context: Joint JetBrains/Meta/Microsoft survey ten years after PEP 484; over 1,000 respondents; the authors note typing enthusiasts are likely overrepresented.
+- Problem: Is gradual typing actually adopted, which tools win, and what blocks deeper adoption?
+- Change: N/A (measurement, not a change): usage, tooling, and sentiment captured directly.
+- Measured result: 88% "always" or "often" use types; mypy is the most used checker (67%) ahead of Pyright (38%, 24% use both); 62% use Pydantic and 14% *only* Pydantic, i.e., types reaching runtime use; drivers are better IDE support (59%), preventing bugs (49.8%), and documentation (49.2%); adoption is high even without CI enforcement (29.6% of those without type checking in CI still use types often/always); top friction: checker latency (mypy slow, 22 freeform mentions) and cross-checker inconsistency (21).
+- Transferable rule: The gradual-typing ladder of DP-PY-12 is how the ecosystem actually behaves - hints win through IDE feedback and bug prevention, not enforcement; checker speed (see PY-13) is a first-order adoption factor, not a nicety.
+- When not to apply: A self-selected survey is sentiment and usage data, not a controlled experiment; treat percentages as community shape, not truth about any one codebase.
