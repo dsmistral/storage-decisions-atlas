@@ -79,3 +79,22 @@
 - Change: Enable generational ZGC on the JVM for regionservers, with measured before/after on availability and tail latencies.
 - Measured result: Improved availability and tail-latency metrics (figures in the post).
 - Transferable rule: Collector changes are a database-infra lever too, not just an app-server one; the same JV-01 playbook applies to stateful systems where pauses cause failovers.
+
+## JV-11: Netflix's Java evolution: records + pattern matching in the Java 21 rollout
+- Source: [Evolution of Java Usage at Netflix, ByteByteGo (write-up of Netflix's platform talks)](https://blog.bytebytego.com/p/evolution-of-java-usage-at-netflix) (secondary, summarizing first-party talks)
+- Context: Every backend application at Netflix is Java; thousands of microservices; the stack moved through Groovy BFFs and RxJava to modern Java.
+- Problem: A homegrown Guice-based stack and device-specific Groovy backends-for-frontends accumulated maintenance cost and diverged from the open-source community the company depends on.
+- Change: Standardized on Spring Boot (completely replacing the homegrown Guice stack), and rolled out Java 21 across services, adopting virtual threads for thread-per-request scaling, the updated ZGC, and data-oriented programming with records and pattern matching.
+- Measured result: Adoption-level: the write-up records the stack decisions rather than benchmarks; the Java 8-to-17-to-21 upgrade path is described as progressively easier (see JV-02/JV-05/JV-08 for the virtual-threads measurements themselves).
+- Transferable rule: For DP-JV-4, records won as the data-carrier form at Netflix scale specifically in combination with sealed hierarchies and pattern matching - the algebraic-data-type style, not as a Lombok replacement one class at a time; and platform standardization (Spring Boot) was justified by community leverage, "highly aligned, loosely coupled".
+- When not to apply: Teams mid-migration should sequence upgrades (17 then 21) as Netflix did, rather than jumping the whole stack at once.
+
+
+## JV-12: String concatenation under the hood: JEP 280's invokedynamic and its tuning history
+- Source: [Re-thinking concatenation, Claes Redestad (OpenJDK, JVM_LS 2024)](https://cl4es.github.io/presentations/jvmls2024/draft.html) (primary, OpenJDK performance team)
+- Context: Since JDK 9 (JEP 280), javac no longer emits StringBuilder chains for + concatenation; it emits invokedynamic calls to StringConcatFactory, letting the JDK choose the strategy at runtime.
+- Problem: The JDK 8 bytecode baked the StringBuilder strategy into every call site, so the JDK could never improve concatenation without recompiling the world.
+- Change: Indified concat: the call site bootstraps to a MethodHandle expression tree (mixers, prependers, newArray) that can be re-optimized per JDK release. The talk walks the bytecode before/after, the combinator construction, and the successive tuning rounds - including a JDK 12 change binding fewer method handles into the root handle.
+- Measured result: The JDK 12 retune alone posted 10ms faster out of 131ms on a startup test; later strategy work shows "more substantial tests taking 60-70% less time" in startup tests; a few microbenchmarks regress where the implementation falls back to spinning bytecode with the simple StringBuilder strategy.
+- Transferable rule: For DP-JV-2, the old wisdom is inverted by measurement: today's + is not a StringBuilder in disguise - it is a runtime-optimized operation, so write + for readability and reserve StringBuilder for genuinely long build-up loops where the algorithm controls the buffer (and re-verify after major JDK upgrades).
+- When not to apply: Code pinned to old JDK behavior via -XDstringConcat=inline retains the old bytecode; benchmarks from the JDK 8 era do not describe modern JVMs.

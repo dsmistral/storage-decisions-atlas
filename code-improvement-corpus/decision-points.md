@@ -86,7 +86,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: `+` concatenation (fine in simple cases, terrible in big dynamic loops), StringBuilder, StringBuffer (legacy, synchronized), String.join/format.
 - Decision rule: default `+` for readability; StringBuilder when building in a loop with unknown iterations; StringBuffer only for legacy shared use.
 - Guidance: [String Performance Hints, Baeldung](https://www.baeldung.com/java-string-performance), [Why is StringBuilder much faster than String, Stack Overflow](https://stackoverflow.com/questions/22439177/why-is-stringbuilder-much-faster-than-string)
-- Corpus grounding: JV-03 (allocation-rate doctrine)
+- Corpus grounding: JV-03 (allocation doctrine), JV-12 (JEP 280: + is runtime-optimized invokedynamic, measured; StringBuilder only for build-up loops)
 
 ## JavaScript volume
 
@@ -182,13 +182,13 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: return null (NPE minefield), Optional<T> return types, sentinels (-1, empty string), throw, default values.
 - Decision rule: Optional for return types of getters that may find nothing (never for fields/params); throw for impossible states; avoid null as a value in new APIs.
 - Guidance: [Guide To Java Optional, Baeldung](https://www.baeldung.com/java-optional), [Optional vs null, Stack Overflow](https://stackoverflow.com/questions/28746482/optional-vs-null-what-is-the-purpose-of-optional-in-java-8)
-- Corpus grounding: JV-03 (allocation discipline includes not allocating wrappers in hot loops)
+- Corpus grounding: JV-03 (allocation discipline); Rationale, not measured: [Optional, JDK API docs](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html) and Brian Goetz's statement of intent as spec lead ([Stack Overflow](https://stackoverflow.com/questions/26327957/should-java-8-getters-return-optional-type/26328155#26328155))
 
 ### DP-JV-4: Data carriers: class vs record vs Lombok
 - The ways: hand-written final class, record (concise, transparent, shallowly immutable), Lombok (annotation-generated), builder patterns.
 - Decision rule: records for transparent data aggregates; Lombok when you need mutability/inheritance conveniences and accept annotation processing; hand-rolled when the invariant logic is the point.
 - Guidance: [Java Record vs Lombok, Baeldung](https://www.baeldung.com/java-record-vs-lombok), [Lombok vs Java Records: when to use which, DEV](https://dev.to/shubham_bhati/lombok-vs-java-records-when-to-use-which-in-2026-18c3)
-- Corpus grounding: JV-03 (fewer objects, clearer lifetime), DP-PY-3's mirror
+- Corpus grounding: JV-03 (allocation discipline), JV-11 (Netflix adopted records as data-oriented programming with pattern matching, at scale)
 
 ### DP-JV-5: Bulk processing: streams vs loops vs parallel streams
 - The ways: for/enhanced-for loops, sequential streams, parallel streams, primitive streams.
@@ -422,13 +422,13 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: interface (contract, multiple implementation, default methods), abstract class (shared state and partial implementation), composition over inheritance, functional interfaces.
 - Decision rule: interfaces for contracts and multiple-inheritance-of-type; abstract classes only for genuinely shared implementation state; default methods keep old interfaces extensible.
 - Guidance: [Using an Interface vs Abstract Class, Baeldung](https://www.baeldung.com/java-interface-vs-abstract-class), [When to use abstract classes vs interfaces, InfoWorld](https://www.infoworld.com/article/2171958/when-to-use-abstract-classes-vs-interfaces-in-java.html)
-- Corpus grounding: JV-06 (LMAX: simple, testable seams over deep hierarchies)
+- Corpus grounding: JV-06 (LMAX: simple, testable seams over deep hierarchies); Rationale, not measured: [Abstract Methods and Classes, the Java tutorials](https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html) (first-party guidance on choosing)
 
 ### DP-JV-10: Generics: wildcards and the PECS rule
 - The ways: invariance (<T>), bounded wildcards (? extends T for producers, ? super T for consumers), raw types (legacy), generic methods vs generic classes.
 - Decision rule: PECS (Producer Extends, Consumer Super) for flexible APIs; raw types only for legacy interop; prefer precise generics over Object-plus-casts on hot paths (casts cost).
 - Guidance: [PECS: Producer Extends, Consumer Super, HowToDoInJava](https://howtodoinjava.com/java/generics/java-generics-what-is-pecs-producer-extends-consumer-super/)
-- Corpus grounding: JV-03 (allocation discipline: typed APIs avoid boxing and casts)
+- Corpus grounding: JV-03 (typed APIs avoid boxing and casts); Rationale, not measured: [Wildcard use guidelines, the Java tutorials](https://docs.oracle.com/javase/tutorial/java/generics/wildcardGuidelines.html) (first-party statement of the producer/consumer rule)
 
 ### DP-C-7: Linking: static vs dynamic
 - The ways: static linking (everything in one binary), dynamic linking (.so/.dll shared), LTO-across-boundaries, dlopen plugins, semi-static (glibc excepted).
@@ -532,7 +532,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: + concatenation, StringBuilder (DP-JV-2), String.format/MessageFormat, text blocks (Java 15+), formatted templates with placeholders.
 - Decision rule: text blocks for multi-line literals (SQL, JSON, HTML) with explicit \s escapes for trailing space; format for runtime interpolation; keep both out of hot loops (allocation doctrine).
 - Guidance: [Programmer's Guide to Text Blocks, Oracle](https://docs.oracle.com/en/java/javase/15/text-blocks/index.html), [Text Blocks, Java 25 language guide](https://docs.oracle.com/en/java/javase/25/language/text-blocks.html)
-- Corpus grounding: JV-03 (allocation rate discipline), DP-JV-2 (the hot-loop rule)
+- Corpus grounding: JV-03 (keep it out of hot loops); Rationale, not measured: [JEP 378: Text Blocks](https://openjdk.org/jeps/378) and [The Java Version Almanac, Cay Horstmann](https://javaalmanac.io/features/textblocks/)
 
 ## Rust volume (continued)
 

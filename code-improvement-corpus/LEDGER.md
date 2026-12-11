@@ -148,6 +148,8 @@
 | JS-13 | JavaScript | architecture/security | Cloudflare Workers added ES modules: globals to explicit bindings, Service Worker format kept | primary |
 | JS-14 | JavaScript | performance | chalk 5 goes pure ESM: install size less than half of v4, zero dependencies | primary |
 | PY-15 | Python | performance | Pydantic v2's Rust core: 5x faster boundary validation for the same schemas | secondary |
+| JV-11 | Java | migration | Netflix's Java evolution: Java 21 rollout with records + pattern matching, Spring Boot standardization | secondary |
+| JV-12 | Java | performance | JEP 280 string concat under the hood: invokedynamic, its tuning history, measured startup wins | primary |
 | DP-* | per language | decision points | decision-points.md: 80 entries (DP-PY-1..15, DP-C-1..11, DP-CPP-1..10, DP-RS-1..12, DP-JV-1..11, DP-JS-1..10, DP-WEB-1..11) | mixed |
 
 ## To hunt (next sessions)
@@ -157,7 +159,8 @@ Priority 2026-12-11: pivot confirmed - grounding density before chapter mass-pro
 - Hunted 2026-12-11 (round 2): DP-RS-5 (RS-19: fusion verified, footgun documented), DP-WEB-5/11 (WEB-29: opt-in container queries in a real design system). DP-JS-2: the strongest candidate (a 1M-line CJS-to-ESM migration write-up) is not machine-readable; try Node.js release notes or a framework's ESM-only announcement instead.
 - Hunted 2026-12-11 (round 3): DP-PY-12 (PY-14 community survey), DP-RS-1 (RS-20 string-type comparison), DP-WEB-3 (WEB-30 WebAIM data).
 - Hunted 2026-12-11 (round 4): DP-JS-2 (JS-13 Cloudflare module workers + JS-14 chalk 5 ESM-only), DP-PY-3 (PY-15 Pydantic v2 Rust core), DP-PY-6 (PEP 544 rationale line added).
-- Still open (book order): DP-PY-7 (error-handling war story), DP-PY-15 (decorator-cost case), DP-JV-3/4/9/10/11 (all lean on JV-03), DP-RS-11 (module layout, rationale-only).
+- Hunted 2026-12-11 (round 5): the Java cluster - DP-JV-2 (JV-12: JEP 280 measured), DP-JV-4 (JV-11: Netflix records adoption), DP-JV-3/9/10/11 (rationale lines: JDK docs, Oracle tutorials, JEP 378). openjdk.org JEP pages block automated fetch; used Redestad's JVM_LS write-up and javaalmanac.io instead.
+- Still open (book order): DP-PY-7 (error-handling war story), DP-PY-15 (decorator-cost case), DP-RS-12 (custom iterators beyond the fusion case), DP-WEB-1/7 (grid and color). DP-JS-5 has one case + MDN guidance; consider rationale.
 - Decided 2026-12-11 (user): rationale grounding added to the contract (README rule 5). DP-JV-8 and DP-RS-11 now carry rationale, not measured lines (JEP 409; Rust API Guidelines). Chapters may cite them as design evidence, clearly distinguished from measured cases.
 - Still the most valuable book step: run `python build.py --check` + a real `quarto render` on a machine with Python + Quarto.
 - Python volume, next chapters: 03 = DP-PY-2 or DP-PY-7 (once grounding reaches 2+ cases per chapter).
