@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: b7765dfdbc50231a009c68a6515dd1a48c86def0)# Language decision points: all the ways, and which when
+successfully downloaded text file (SHA: aae7a6b5d3f190ea5584443dedcb438050943a97)successfully downloaded text file (SHA: b7765dfdbc50231a009c68a6515dd1a48c86def0)# Language decision points: all the ways, and which when
 
 The per-volume skeleton. Each entry is a capability where a language offers several ways; the volumes teach all of them, then which to choose when, then connect to real-world cases in this corpus. This file is the inventory of decision points with guidance sources; it grows as the volumes are drafted.
 
@@ -240,7 +240,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: print (throwaway/debug), logging module (levels, handlers, formatters), lazy %-formatting, structured logging (JSON), third-party (loguru, structlog).
 - Decision rule: anything that must survive past development goes through logging; use lazy %-args so disabled levels cost nothing (DP-PY-2); structured logs when machines read them.
 - Guidance: [logging best practices, Real Python reference](https://realpython.com/ref/best-practices/logging/), [Python Logging Best Practices, SigNoz](https://signoz.io/guides/python-logging-best-practices/), [Why use logging instead of print, Stack Overflow](https://stackoverflow.com/questions/6918493/in-python-why-use-logging-instead-of-print)
-- Corpus grounding: PY-08 (efficiency program: measurement culture starts with logs), PY-10 (py-spy complements logs)
+- Corpus grounding: PY-16 (filter placement beats library choice: ~5% vs ~60% on a 1M-URL/day pipeline), PY-08 (efficiency program: measurement culture starts with logs), PY-10 (py-spy complements logs)
 
 ### DP-PY-10: Collections: list vs deque vs heapq vs dict/set vs array
 - The ways: list (all-purpose, O(n) inserts at front), collections.deque (O(1) ends), heapq (priority), dict/set (membership), array/bytes (compact numerics), numpy (vectorized).

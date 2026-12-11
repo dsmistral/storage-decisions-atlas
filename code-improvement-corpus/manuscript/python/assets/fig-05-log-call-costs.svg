@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img" aria-labelledby="fig05title fig05desc">
+  <title id="fig05title">Where a log call spends its money</title>
+  <desc id="fig05desc">Three pipelines for one log call. print always pays format and emit. A badly ordered chain formats and serializes, then the level filter drops the event, wasting everything. A well-ordered chain gates first, so dropped events cost only the gate.</desc>
+  <rect x="0" y="0" width="760" height="340" fill="#ffffff"/>
+  <text x="20" y="28" font-family="sans-serif" font-size="16" font-weight="bold">Where a log call spends its money</text>
+
+  <!-- legend -->
+  <rect x="20" y="44" width="14" height="14" fill="#9c9"/>
+  <text x="40" y="56" font-family="sans-serif" font-size="11" fill="#333">useful work</text>
+  <rect x="130" y="44" width="14" height="14" fill="#c66"/>
+  <text x="150" y="56" font-family="sans-serif" font-size="11" fill="#333">wasted work</text>
+  <rect x="240" y="44" width="14" height="14" fill="#8ab"/>
+  <text x="260" y="56" font-family="sans-serif" font-size="11" fill="#333">the gate (nearly free)</text>
+
+  <!-- row 1: print -->
+  <text x="20" y="86" font-family="sans-serif" font-size="13" font-weight="bold">print</text>
+  <rect x="100" y="70" width="120" height="26" fill="#e8d28a"/>
+  <text x="108" y="87" font-family="sans-serif" font-size="11" fill="#333">format (always)</text>
+  <rect x="230" y="70" width="120" height="26" fill="#e8d28a"/>
+  <text x="238" y="87" font-family="sans-serif" font-size="11" fill="#333">emit (always)</text>
+  <text x="370" y="87" font-family="sans-serif" font-size="11" fill="#555">no gate, no levels, one stream</text>
+
+  <!-- row 2: wrong chain -->
+  <text x="20" y="146" font-family="sans-serif" font-size="13" font-weight="bold">wrong chain</text>
+  <rect x="100" y="130" width="100" height="26" fill="#e8d28a"/>
+  <text x="108" y="147" font-family="sans-serif" font-size="11" fill="#333">format</text>
+  <rect x="210" y="130" width="130" height="26" fill="#e8d28a"/>
+  <text x="218" y="147" font-family="sans-serif" font-size="11" fill="#333">JSON serialize</text>
+  <rect x="350" y="130" width="100" height="26" fill="#c66"/>
+  <text x="358" y="147" font-family="sans-serif" font-size="11" fill="#333">level filter: DROP</text>
+  <text x="470" y="147" font-family="sans-serif" font-size="11" fill="#555">all paid, then dropped</text>
+
+  <!-- row 3: gated chain -->
+  <text x="20" y="206" font-family="sans-serif" font-size="13" font-weight="bold">gated chain</text>
+  <rect x="100" y="190" width="110" height="26" fill="#8ab"/>
+  <text x="108" y="207" font-family="sans-serif" font-size="11" fill="#ffffff">level gate first</text>
+  <rect x="220" y="190" width="100" height="26" fill="#c66"/>
+  <text x="228" y="207" font-family="sans-serif" font-size="11" fill="#ffffff">drop: cost = gate</text>
+  <rect x="340" y="190" width="90" height="26" fill="#9c9"/>
+  <text x="348" y="207" font-family="sans-serif" font-size="11" fill="#123">format</text>
+  <rect x="440" y="190" width="110" height="26" fill="#9c9"/>
+  <text x="448" y="207" font-family="sans-serif" font-size="11" fill="#123">serialize</text>
+  <rect x="560" y="190" width="90" height="26" fill="#9c9"/>
+  <text x="568" y="207" font-family="sans-serif" font-size="11" fill="#123">emit</text>
+
+  <!-- annotations -->
+  <text x="100" y="250" font-family="sans-serif" font-size="11" fill="#555">dropped events stop at the gate;</text>
+  <text x="100" y="266" font-family="sans-serif" font-size="11" fill="#555">passing events pay the full right side</text>
+
+  <!-- sampling note -->
+  <rect x="20" y="286" width="720" height="34" fill="#eef4ee"/>
+  <text x="34" y="307" font-family="sans-serif" font-size="11" fill="#333">High volume: sample routine successes before serialization, keep every failure and every repeat-dedup decision before the expensive steps (PY-16: ~5% from a faster library, ~60% from chain reordering).</text>
+</svg>

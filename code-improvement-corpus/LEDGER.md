@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: 3e6ab97346feff4f50eddffef0d8f41cf449cce8)# Case Ledger
+successfully downloaded text file (SHA: 233d8aadbef24625dfa861617354370269f4ffe3)successfully downloaded text file (SHA: 3e6ab97346feff4f50eddffef0d8f41cf449cce8)# Case Ledger
 
 | ID | Language | Category | One line | Source type |
 | --- | --- | --- | --- | --- |
@@ -148,13 +148,14 @@ successfully downloaded text file (SHA: 3e6ab97346feff4f50eddffef0d8f41cf449cce8
 | JS-13 | JavaScript | architecture/security | Cloudflare Workers added ES modules: globals to explicit bindings, Service Worker format kept | primary |
 | JS-14 | JavaScript | performance | chalk 5 goes pure ESM: install size less than half of v4, zero dependencies | primary |
 | PY-15 | Python | performance | Pydantic v2's Rust core: 5x faster boundary validation for the same schemas | secondary |
+| PY-16 | Python | performance | High-throughput logging: filter placement beat library choice, ~5% vs ~60% on a 1M-URL/day pipeline | secondary |
 | JV-11 | Java | migration | Netflix's Java evolution: Java 21 rollout with records + pattern matching, Spring Boot standardization | secondary |
 | JV-12 | Java | performance | JEP 280 string concat under the hood: invokedynamic, its tuning history, measured startup wins | primary |
 | DP-* | per language | decision points | decision-points.md: 80 entries (DP-PY-1..15, DP-C-1..11, DP-CPP-1..10, DP-RS-1..12, DP-JV-1..11, DP-JS-1..10, DP-WEB-1..11) | mixed |
 
 ## To hunt (next sessions)
 
-Priority 2026-12-11: pivot confirmed - grounding density before chapter mass-production (was 55/22/3, now 67/11/2 after five targeted rounds). Drafting resumed for cleared DPs: Python chapters 01-04 are on main and validation-clean (01 DP-PY-1 concurrency, 02 DP-PY-3 structured records, 03 DP-PY-2 building strings with fig-03 and the JV-12 cross-link, 04 DP-PY-4 runtime choice with fig-04 and PyPy first-party numbers).
+Priority 2026-12-11: pivot confirmed - grounding density before chapter mass-production (was 55/22/3, now 67/11/2 after five targeted rounds). Drafting resumed for cleared DPs: Python chapters 01-05 are on main and validation-clean (01 DP-PY-1 concurrency, 02 DP-PY-3 structured records, 03 DP-PY-2 building strings with fig-03 and the JV-12 cross-link, 04 DP-PY-4 runtime choice with fig-04 and PyPy first-party numbers, 05 DP-PY-9 logging with fig-05 and new case PY-16).
 
 - Hunted 2026-12-11 (round 2): DP-RS-5 (RS-19: fusion verified, footgun documented), DP-WEB-5/11 (WEB-29: opt-in container queries in a real design system). DP-JS-2: the strongest candidate (a 1M-line CJS-to-ESM migration write-up) is not machine-readable; try Node.js release notes or a framework's ESM-only announcement instead.
 - Hunted 2026-12-11 (round 3): DP-PY-12 (PY-14 community survey), DP-RS-1 (RS-20 string-type comparison), DP-WEB-3 (WEB-30 WebAIM data).
@@ -163,5 +164,6 @@ Priority 2026-12-11: pivot confirmed - grounding density before chapter mass-pro
 - Still open (book order): DP-PY-7 (error-handling war story), DP-PY-15 (decorator-cost case), DP-RS-12 (custom iterators beyond the fusion case), DP-WEB-1/7 (grid and color). DP-JS-5 has one case + MDN guidance; consider rationale.
 - Decided 2026-12-11 (user): rationale grounding added to the contract (README rule 5). DP-JV-8 and DP-RS-11 now carry rationale, not measured lines (JEP 409; Rust API Guidelines). Chapters may cite them as design evidence, clearly distinguished from measured cases.
 - Still the most valuable book step: run `python build.py --check` + a real `quarto render` on a machine with Python + Quarto.
-- Hunted 2026-12-11 (round 6): DP-PY-4 first-party PyPy numbers (speed.pypy.org: PyPy3.12 JIT 3.3x geometric mean vs CPython; pypy.org/performance.html: C-extension caveat, tune-algorithms-first advice). Python volume, next chapters: 05 = DP-PY-9 (logging, grounded) or DP-PY-7 (error handling; hunt one war story first).
+- Hunted 2026-12-11 (round 6): DP-PY-4 first-party PyPy numbers (speed.pypy.org: PyPy3.12 JIT 3.3x geometric mean vs CPython; pypy.org/performance.html: C-extension caveat, tune-algorithms-first advice).
+- Hunted 2026-12-11 (round 7): DP-PY-9 logging (PY-16, bswen processor-chain war story: ~1M URLs/day, library choice ~5% vs chain reordering ~60%; groundcover guide unreadable behind a consent wall, Medium lazy-eval post blocked). Python volume, next chapters: 06 = DP-PY-7 (error handling; hunt one war story first) or open another volume's DP-1 chapter.
 - Case hunting open slots (unchanged): signals adoption from major apps; first-party cost-per-request posts; YouTube encoder deep-dives; Postgres first-party war stories.

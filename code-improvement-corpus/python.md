@@ -1,4 +1,4 @@
-# Python cases
+successfully downloaded text file (SHA: 2368914c7ee1265e503870c7b07a606ab23024fc)# Python cases
 
 ## PY-01: Instagram disabled the cyclic garbage collector
 - Source: [Dismissing Python Garbage Collection at Instagram](https://instagram-engineering.com/dismissing-python-garbage-collection-at-instagram-4dca40b29172) (primary); follow-up talk: [There and Back Again: Disable and re-enable garbage collector at Instagram, PyCon 2018](https://speakerdeck.com/pycon2018/zekun-li-there-and-back-again-disable-and-re-enable-garbage-collector-at-instagram) (primary)
@@ -124,3 +124,12 @@
 - Measured result: The post's headline measurement is a 5x speedup from upgrading, from the rewritten core; Pydantic's own materials claim larger factors on some workloads (see the post's benchmark section).
 - Transferable rule: The boundary-validation decision of DP-PY-3 (pydantic at the edge, slotted/plain records inside) gets cheaper when the validation core is fast; but the rule itself is unchanged - pay validation cost once where data enters, never per instance in a hot loop (the 62% Pydantic adoption in PY-14 shows where the ecosystem stands).
 - When not to apply: Teams already on v1 code that rarely validates should not upgrade just for speed; the API has breaking changes and the win matters at validation-heavy scale.
+
+PY-16: High-throughput logging: filter placement beats library choice
+- Source: [How to Optimize Python Logging for High-Throughput Applications: Processor Chain Performance](https://docs.bswen.com/blog/2026-04-29-python-logging-high-throughput/) (secondary)
+- Context: A scraping pipeline processing about 1 million URLs per day; CPU spiked during peak hours.
+- Problem: Profiling showed logging consuming significant CPU. Switching libraries (loguru, structlog, picologging) barely moved it, even though structlog benchmarked about 2x faster.
+- Change: Kept structlog and reordered the work instead: filtering-bound loggers so disabled levels return before the processor chain runs; sampling (1% of successes, all failures) and deduplication moved before JSON serialization.
+- Measured result: Library choice accounted for about 5% improvement; processor-chain reordering about 60%.
+- Transferable rule: Where you filter matters more than which library you use: drop events before any formatting or serialization work, and sample high-volume successes while keeping every failure.
+- When not to apply: Low-volume services can log everything; chain reordering only pays at high throughput.
