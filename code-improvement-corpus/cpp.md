@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: 7341330ab5f6bef3a1296772bf966bc9a07e218b)# C++ cases
+successfully downloaded text file (SHA: f57979ee1d50dab7e37e171862f479b97fb638fc)successfully downloaded text file (SHA: 7341330ab5f6bef3a1296772bf966bc9a07e218b)# C++ cases
 
 ## CPP-01: Chromium: let the compiler do the work
 - Source: [Chromium Blog: Faster Chrome - Let The Compiler do the work](https://blog.chromium.org/2021/12/faster-chrome-let-the-compiler-do-the-work.html) (primary)
@@ -137,3 +137,11 @@ successfully downloaded text file (SHA: 7341330ab5f6bef3a1296772bf966bc9a07e218b
 - Measured result: Happy path: try-block code that never throws runs at the speed of code with no error checks (fib scenario, 12 threads: 14 ms vs a 12 ms no-check baseline). Sad path, single-threaded: graceful (10% failures: 23 ms vs 19 ms on the sqrt workload). Sad path, concurrent: the unwinder's global mutex serializes all failures; at 128 threads, 1% failures cost 1,030 ms vs 31 ms baseline (33x), 10% failures 6,425 ms (207x).
 - Transferable rule: The cost of exceptions is not on the happy path; it is on the sad path under concurrency. A global lock in a runtime failure path serializes every core's failures.
 - When not to apply: measured with Itanium-ABI table-driven unwinding; other implementations (Windows SEH) differ in detail.
+
+## CPP-18: Three years later: the unwinder fix, measured
+- Source: [C++ exception performance three years later, Database Architects (Thomas Neumann)](http://databasearchitects.blogspot.com/2024/12/c-exception-performance-three-years.html) (primary)
+- Context: Follow-up to CPP-17, December 2024; gcc 14.2 on the same dual-socket EPYC 7713.
+- Problem: The 2022 unwinder contention was real but could not be fixed inside the language without breaking ABI; would it ever be fixed?
+- Change: Two runtime fixes outside the language: glibc's _dl_find_object (Florian Weimer) makes static unwind-table lookup lock-free, and libgcc gains a lock-free B-tree for dynamically registered frames (Neumann's patch series, relevant to JIT-generated code).
+- Measured result: sqrt workload, 128 threads: 1% failure 34 ms (was 1,030 ms), 10% failure 65 ms (was 6,425 ms). Remaining gaps named in the same post: clang's own unwinder still had a global lock (DwarfFDECache) at the time of writing, and unwinding through JIT-generated code remains slower.
+- Transferable rule: Re-measure old slow verdicts: a runtime fix can flip a folk conclusion without any change in your project's code.
