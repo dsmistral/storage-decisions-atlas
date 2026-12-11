@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: 12f558b0e41fc2e0fbf700595553e738fbc17954)successfully downloaded text file (SHA: 24e342736c175144226c5cfa98ded26d3fc2cbe2)successfully downloaded text file (SHA: 3cae3e91f5365afa151ae11059046b55960d82a7)successfully downloaded text file (SHA: aae7a6b5d3f190ea5584443dedcb438050943a97)successfully downloaded text file (SHA: b7765dfdbc50231a009c68a6515dd1a48c86def0)# Language decision points: all the ways, and which when
+successfully downloaded text file (SHA: b7e276544368f72449deb5f91a1213f31dbd832d)successfully downloaded text file (SHA: 12f558b0e41fc2e0fbf700595553e738fbc17954)successfully downloaded text file (SHA: 24e342736c175144226c5cfa98ded26d3fc2cbe2)successfully downloaded text file (SHA: 3cae3e91f5365afa151ae11059046b55960d82a7)successfully downloaded text file (SHA: aae7a6b5d3f190ea5584443dedcb438050943a97)successfully downloaded text file (SHA: b7765dfdbc50231a009c68a6515dd1a48c86def0)# Language decision points: all the ways, and which when
 
 The per-volume skeleton. Each entry is a capability where a language offers several ways; the volumes teach all of them, then which to choose when, then connect to real-world cases in this corpus. This file is the inventory of decision points with guidance sources; it grows as the volumes are drafted.
 
@@ -234,7 +234,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: try/finally (manual), with statement + __enter__/__exit__, contextlib decorators/generators (contextmanager, closing, ExitStack), async with for async resources, atexit (last resort).
 - Decision rule: always scope-bound cleanup via with; compose many managers with ExitStack; use contextmanager for one-off helpers; async resources need async with (asyncio case PY-09).
 - Guidance: [contextlib module docs, official](https://docs.python.org/3/library/contextlib.html), [Python Context Managers: Master with, async with and Resource Safety, DEV](https://dev.to/kaushikcoderpy/python-context-managers-master-with-async-with-resource-safety-2026-114o)
-- Corpus grounding: PY-09 (async rewrite), PY-06 (fork/CoW: cleanup and state discipline)
+- Corpus grounding: PY-22 (return-in-finally discards the in-flight exception, primary demo), PY-09 (async rewrite), PY-06 (fork/CoW: cleanup and state discipline), PY-18 (silent release inside finally, cross-link)
 
 ### DP-PY-9: Logging: print vs logging vs structured logs
 - The ways: print (throwaway/debug), logging module (levels, handlers, formatters), lazy %-formatting, structured logging (JSON), third-party (loguru, structlog).

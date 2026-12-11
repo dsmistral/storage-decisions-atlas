@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="fig10title fig10desc">
+  <title id="fig10title">Three exits, two suppression switches</title>
+  <desc id="fig10desc">A with block has three exits: normal completion, return, and a raised exception. Cleanup runs on all three. Two switches can swallow an in-flight exception: a return, break, or continue inside the finally clause (case PY-22), and an exit method that returns truthy. Surviving requires both switches off.</desc>
+  <rect x="0" y="0" width="760" height="330" fill="#ffffff"/>
+  <text x="20" y="26" font-family="sans-serif" font-size="15" font-weight="bold">Three exits, two suppression switches</text>
+
+  <!-- the block -->
+  <rect x="20" y="46" width="250" height="120" rx="8" fill="#eef2f6"/>
+  <text x="36" y="70" font-family="sans-serif" font-size="12" font-weight="bold" fill="#234">with block</text>
+  <text x="36" y="92" font-family="sans-serif" font-size="11" fill="#333">acquire resource</text>
+  <text x="36" y="112" font-family="sans-serif" font-size="11" fill="#333">work (may raise)</text>
+  <text x="36" y="132" font-family="sans-serif" font-size="11" fill="#333">release / cleanup</text>
+  <text x="36" y="152" font-family="sans-serif" font-size="11" fill="#555">cleanup runs on every exit</text>
+
+  <!-- three exits -->
+  <text x="330" y="70" font-family="sans-serif" font-size="12" font-weight="bold">exits</text>
+  <rect x="330" y="80" width="150" height="24" fill="#9c9"/>
+  <text x="340" y="96" font-family="sans-serif" font-size="11" fill="#123">normal: continue</text>
+  <rect x="330" y="110" width="150" height="24" fill="#e8d28a"/>
+  <text x="340" y="126" font-family="sans-serif" font-size="11" fill="#333">return: value goes out</text>
+  <rect x="330" y="140" width="150" height="24" fill="#e8b0a8"/>
+  <text x="340" y="156" font-family="sans-serif" font-size="11" fill="#555">raise: exception in flight</text>
+
+  <!-- switches -->
+  <text x="530" y="70" font-family="sans-serif" font-size="12" font-weight="bold">suppression switches</text>
+  <rect x="530" y="80" width="210" height="24" fill="#c66"/>
+  <text x="540" y="96" font-family="sans-serif" font-size="11" fill="#ffffff">return/break in finally (PY-22)</text>
+  <rect x="530" y="110" width="210" height="24" fill="#c66"/>
+  <text x="540" y="126" font-family="sans-serif" font-size="11" fill="#ffffff">__exit__ returns truthy</text>
+  <text x="530" y="152" font-family="sans-serif" font-size="11" fill="#555">either one ON: exception gone</text>
+
+  <!-- survival rule -->
+  <rect x="20" y="184" width="720" height="34" fill="#eef4ee"/>
+  <text x="34" y="205" font-family="sans-serif" font-size="11" fill="#333">Survival rule: the in-flight exception survives only with BOTH switches off. Language rule: "If the finally clause executes a return, break or continue statement, the saved exception is discarded."</text>
+
+  <!-- design rules -->
+  <text x="20" y="244" font-family="sans-serif" font-size="11" fill="#555">Design rules: cleanup decides resources, never control flow; __exit__ returns falsy</text>
+  <text x="20" y="260" font-family="sans-serif" font-size="11" fill="#555">unless suppression is the documented purpose; suppress(NamedError) for deliberate ignores.</text>
+  <text x="20" y="284" font-family="sans-serif" font-size="11" fill="#555">Async: the exit path must be able to await (async with), or sessions outlive requests.</text>
+  <text x="20" y="308" font-family="sans-serif" font-size="11" fill="#555">Chapter 06 (PY-18): the same finally region is where visibility goes to die. Leave a name behind.</text>
+</svg>

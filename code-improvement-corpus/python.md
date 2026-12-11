@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: 1be5235fd8bf8edc2fd86c3f7b31f7967fb82276)successfully downloaded text file (SHA: 8acbf527bddffc8a85e711d18cb077a89f7e6672)successfully downloaded text file (SHA: de94d51dbc3e08ebc9741cc6e6c783913c8df3da)successfully downloaded text file (SHA: 31bb0fbb75696f6112ddfcabc39440612b65c2ce)successfully downloaded text file (SHA: 2368914c7ee1265e503870c7b07a606ab23024fc)# Python cases
+successfully downloaded text file (SHA: 9a6cded83cbb3e6bcae3c7a8dc199c32ba4d38e8)successfully downloaded text file (SHA: 1be5235fd8bf8edc2fd86c3f7b31f7967fb82276)successfully downloaded text file (SHA: 8acbf527bddffc8a85e711d18cb077a89f7e6672)successfully downloaded text file (SHA: de94d51dbc3e08ebc9741cc6e6c783913c8df3da)successfully downloaded text file (SHA: 31bb0fbb75696f6112ddfcabc39440612b65c2ce)successfully downloaded text file (SHA: 2368914c7ee1265e503870c7b07a606ab23024fc)# Python cases
 
 ## PY-01: Instagram disabled the cyclic garbage collector
 - Source: [Dismissing Python Garbage Collection at Instagram](https://instagram-engineering.com/dismissing-python-garbage-collection-at-instagram-4dca40b29172) (primary); follow-up talk: [There and Back Again: Disable and re-enable garbage collector at Instagram, PyCon 2018](https://speakerdeck.com/pycon2018/zekun-li-there-and-back-again-disable-and-re-enable-garbage-collector-at-instagram) (primary)
@@ -178,3 +178,12 @@ successfully downloaded text file (SHA: 1be5235fd8bf8edc2fd86c3f7b31f7967fb82276
 - Measured result: Draining: 10,000 items 0.004 s vs 0.0002 s; 100,000 items 0.548 s vs 0.0018 s; 1,000,000 items 57.96 s vs 0.023 s (~2,500x). `insert(0, x)` 1.377 s vs `appendleft` 0.002 s (100,000 items). `out = out + [x]` 1.988 s vs append 0.0007 s (50,000 items). `str +=`: 0.008 s as a plain local vs 0.665 s with a second reference, 0.658 s on an attribute (300,000 iterations).
 - Transferable rule: Choose the container from the dominant operation: ends-of-queue work wants deque, membership wants set/dict, precedence wants heapq, bulk numerics want unboxed storage. Warning sign in any profile: 10x more data, ~100x slower means a quadratic is hiding in a container operation.
 - When not to apply: At small n the constant factors can favor the list; measure before rewriting working code.
+
+## PY-22: The vanishing exception: a return inside finally
+- Source: [A Python contextmanager gotcha](https://anarc.at/blog/2021-11-04-contextmanager-gotcha/) (primary, first-person debugging session with runnable code and output)
+- Context: A `@contextmanager` generator whose `finally` clause ends in a `return`.
+- Problem: An exception raised inside the `with` block was silently discarded: the caller continued past the raise, no traceback anywhere. The mechanism is not exotic: the Python language reference (section 8.4, The try statement) states "If the finally clause executes a return, break or continue statement, the saved exception is discarded." A truthy `__exit__` return does the same via the with statement's documented suppression.
+- Change: Remove the `return` from the `finally`; cleanup decides resources, never the function's control flow.
+- Measured result: Demonstrated on Python 3.9.2 (Debian 11): the `with bad()` block prints "exception not raised!" and execution continues; the corrected manager re-raises as expected.
+- Transferable rule: An in-flight exception survives a cleanup region only if the finally runs no return/break/continue and `__exit__` returns falsy. Keep both switches off unless suppression is the documented purpose.
+- When not to apply: Deliberate suppression exists (contextlib.suppress with a named type); the rule is about accidental control flow in cleanup.
