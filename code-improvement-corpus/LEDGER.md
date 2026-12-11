@@ -154,7 +154,7 @@
 
 ## To hunt (next sessions)
 
-Priority 2026-12-11: pivot confirmed - grounding density before chapter mass-production. Measured today: of 80 DPs, 55 ground on 2+ cases, 22 on exactly 1, 3 on none. First targeted cases landed: PY-13 (DP-PY-12), RS-18 (DP-RS-7), CPP-16 (DP-CPP-4).
+Priority 2026-12-11: pivot confirmed - grounding density before chapter mass-production (was 55/22/3, now 67/11/2 after five targeted rounds). Drafting resumed for cleared DPs: Python chapters 01-03 are on main and validation-clean (01 DP-PY-1 concurrency, 02 DP-PY-3 structured records, 03 DP-PY-2 building strings with fig-03 and the JV-12 cross-link).
 
 - Hunted 2026-12-11 (round 2): DP-RS-5 (RS-19: fusion verified, footgun documented), DP-WEB-5/11 (WEB-29: opt-in container queries in a real design system). DP-JS-2: the strongest candidate (a 1M-line CJS-to-ESM migration write-up) is not machine-readable; try Node.js release notes or a framework's ESM-only announcement instead.
 - Hunted 2026-12-11 (round 3): DP-PY-12 (PY-14 community survey), DP-RS-1 (RS-20 string-type comparison), DP-WEB-3 (WEB-30 WebAIM data).
