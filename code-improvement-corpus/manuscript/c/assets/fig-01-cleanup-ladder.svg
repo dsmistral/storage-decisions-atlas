@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="figc01title figc01desc">
+  <title id="figc01title">The cleanup ladder versus the nested-if pyramid</title>
+  <desc id="figc01desc">Left: nested-if error handling duplicates each release statement in every lower error branch, giving ten statements to review for four resources. Right: the goto cleanup ladder acquires resources top-down, jumps every failure to a single out label, and writes each release exactly once in reverse order.</desc>
+  <rect x="0" y="0" width="760" height="330" fill="#ffffff"/>
+  <text x="20" y="26" font-family="sans-serif" font-size="15" font-weight="bold">Cleanup paths: nested ifs vs the goto ladder</text>
+
+  <!-- left: nested pyramid -->
+  <text x="20" y="52" font-family="sans-serif" font-size="12" font-weight="bold" fill="#7a3030">nested ifs: k(k+1)/2 = 10 to review</text>
+  <rect x="20" y="62" width="330" height="26" fill="#f3d9d9"/>
+  <text x="30" y="79" font-family="sans-serif" font-size="10" fill="#555">if (!d) return -1;                       [no cleanup]</text>
+  <rect x="36" y="92" width="314" height="26" fill="#f0c9c9"/>
+  <text x="46" y="109" font-family="sans-serif" font-size="10" fill="#555">if (!c) { free(d); return -1; }          [1 stmt]</text>
+  <rect x="52" y="122" width="298" height="26" fill="#eebcbc"/>
+  <text x="62" y="139" font-family="sans-serif" font-size="10" fill="#555">if (!b) { free(c); free(d); return -1; }  [2 stmts]</text>
+  <rect x="68" y="152" width="282" height="26" fill="#eca8a8"/>
+  <text x="78" y="169" font-family="sans-serif" font-size="10" fill="#555">if (!a) { free(b); free(c); free(d); ... } [3 stmts]</text>
+  <text x="20" y="196" font-family="sans-serif" font-size="11" fill="#555">each duplicated block can free the wrong pointer,</text>
+  <text x="20" y="212" font-family="sans-serif" font-size="11" fill="#555">free twice, or forget one (case C-01's bug class)</text>
+
+  <!-- right: ladder -->
+  <text x="420" y="52" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2d5a2d">goto ladder: k = 4 releases, each written once</text>
+  <rect x="420" y="62" width="290" height="22" fill="#dfeadf"/>
+  <text x="430" y="77" font-family="sans-serif" font-size="10" fill="#333">d = alloc(); if (!d) goto out;</text>
+  <rect x="420" y="88" width="290" height="22" fill="#cfe4cf"/>
+  <text x="430" y="103" font-family="sans-serif" font-size="10" fill="#333">c = alloc(); if (!c) goto out;</text>
+  <rect x="420" y="114" width="290" height="22" fill="#cfe4cf"/>
+  <text x="430" y="129" font-family="sans-serif" font-size="10" fill="#333">b = alloc(); if (!b) goto out;</text>
+  <rect x="420" y="140" width="290" height="22" fill="#cfe4cf"/>
+  <text x="430" y="155" font-family="sans-serif" font-size="10" fill="#333">a = alloc(); if (!a) goto out;</text>
+  <rect x="420" y="168" width="290" height="26" fill="#5a9e5a"/>
+  <text x="430" y="185" font-family="sans-serif" font-size="11" fill="#ffffff">out: free(a); free(b); free(c); free(d);</text>
+  <text x="420" y="214" font-family="sans-serif" font-size="11" fill="#555">handles start NULL; a failed acquire is a no-op</text>
+  <text x="420" y="230" font-family="sans-serif" font-size="11" fill="#555">to release (free(NULL) is defined and safe)</text>
+
+  <!-- footnote -->
+  <rect x="20" y="252" width="720" height="34" fill="#eef2f6"/>
+  <text x="34" y="273" font-family="sans-serif" font-size="11" fill="#333">The ladder is a hand-written finally block (Python volume, chapter 10): cleanup on every exit path, one reviewed error destination. C makes you build it; CERT MEM12-C is the convention.</text>
+  <text x="20" y="312" font-family="sans-serif" font-size="11" fill="#555">Measured stakes: about half of curl's CVEs were plain C mistakes (C-01); Heartbleed was one unvalidated length (C-04).</text>
+</svg>
