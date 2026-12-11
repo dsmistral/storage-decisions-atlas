@@ -10,6 +10,7 @@ book:
     - 03-building-strings.md
     - 04-runtime-choice.md
     - 05-logging.md
+    - 06-error-handling.md
 
 format:
   html:

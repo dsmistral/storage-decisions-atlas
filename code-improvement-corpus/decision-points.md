@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: aae7a6b5d3f190ea5584443dedcb438050943a97)successfully downloaded text file (SHA: b7765dfdbc50231a009c68a6515dd1a48c86def0)# Language decision points: all the ways, and which when
+successfully downloaded text file (SHA: 3cae3e91f5365afa151ae11059046b55960d82a7)successfully downloaded text file (SHA: aae7a6b5d3f190ea5584443dedcb438050943a97)successfully downloaded text file (SHA: b7765dfdbc50231a009c68a6515dd1a48c86def0)# Language decision points: all the ways, and which when
 
 The per-volume skeleton. Each entry is a capability where a language offers several ways; the volumes teach all of them, then which to choose when, then connect to real-world cases in this corpus. This file is the inventory of decision points with guidance sources; it grows as the volumes are drafted.
 
@@ -228,7 +228,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: try/except (EAFP, Pythonic), if-checks before acting (LBYL), catching broad Exception vs specific types, custom exception hierarchies, exceptions as control flow, logging and re-raising.
 - Decision rule: EAFP for normal code (it avoids races and is idiomatic); catch the narrowest type that can be handled; define a small custom hierarchy per package so callers can catch one base class; never swallow exceptions silently.
 - Guidance: [Errors and Exceptions, official Python tutorial](https://docs.python.org/3/tutorial/errors.html), [Python's raise: Effectively Raising Exceptions, Real Python](https://realpython.com/python-raise-exception/)
-- Corpus grounding: PY-05 (type-checked 4M lines: error contracts become visible), DP-PY-2 (lazy logging args pair with error logging)
+- Corpus grounding: PY-17 (EAFP vs LBYL measured crossover: 88.4 vs 99.6 ns success, 313 vs 87.1 ns all-failure, convergence near 1% error rate), PY-18 (silent release failure: failure indistinguishable from success, hour-long daily busy; fixed with bool + WARN), PY-05 (type-checked 4M lines: error contracts become visible), DP-PY-2 (lazy logging args pair with error logging)
 
 ### DP-PY-8: Resource cleanup: with vs try/finally vs contextlib vs async with
 - The ways: try/finally (manual), with statement + __enter__/__exit__, contextlib decorators/generators (contextmanager, closing, ExitStack), async with for async resources, atexit (last resort).

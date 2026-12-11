@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: 31bb0fbb75696f6112ddfcabc39440612b65c2ce)successfully downloaded text file (SHA: 2368914c7ee1265e503870c7b07a606ab23024fc)# Python cases
+successfully downloaded text file (SHA: de94d51dbc3e08ebc9741cc6e6c783913c8df3da)successfully downloaded text file (SHA: 31bb0fbb75696f6112ddfcabc39440612b65c2ce)successfully downloaded text file (SHA: 2368914c7ee1265e503870c7b07a606ab23024fc)# Python cases
 
 ## PY-01: Instagram disabled the cyclic garbage collector
 - Source: [Dismissing Python Garbage Collection at Instagram](https://instagram-engineering.com/dismissing-python-garbage-collection-at-instagram-4dca40b29172) (primary); follow-up talk: [There and Back Again: Disable and re-enable garbage collector at Instagram, PyCon 2018](https://speakerdeck.com/pycon2018/zekun-li-there-and-back-again-disable-and-re-enable-garbage-collector-at-instagram) (primary)
@@ -133,3 +133,21 @@ successfully downloaded text file (SHA: 31bb0fbb75696f6112ddfcabc39440612b65c2ce
 - Measured result: Library choice accounted for about 5% improvement; processor-chain reordering about 60%.
 - Transferable rule: Where you filter matters more than which library you use: drop events before any formatting or serialization work, and sample high-volume successes while keeping every failure.
 - When not to apply: Low-volume services can log everything; chain reordering only pays at high throughput.
+
+## PY-17: EAFP vs LBYL: the measured crossover
+- Source: [When it is easier to ask for forgiveness than permission?](https://twolodzko.github.io/posts/eafp-vs-lbyl.html) (secondary)
+- Context: Microbenchmarks of the two error-handling styles on a division that fails with ZeroDivisionError.
+- Problem: Folklore says exceptions are slow, or that they are free; neither claim is tested.
+- Change: timeit comparisons on three setups: the pure success path, the pure failure path, and an error-rate sweep from 1 to 100,000 errors per million calls.
+- Measured result: Success path: EAFP 88.4 ns vs LBYL 99.6 ns per call. All-failure path: EAFP 313 ns vs LBYL 87.1 ns (about 3.6x). Sweep over 1M calls: 100% error rate EAFP ~35 ms vs LBYL ~14 ms; 10% EAFP ~17 ms; at or below 1% EAFP drops below 15 ms, converging with LBYL's flat ~14 ms.
+- Transferable rule: EAFP is free on the happy path and expensive per failure; the crossover is an error-rate question. Exceptions must be exceptional: common failures are branches, not exceptions.
+- When not to apply: Microbenchmark of one operation shape; readability and contract concerns (custom hierarchies) can outweigh nanoseconds.
+
+## PY-18: The release that failed eight times and said nothing
+- Source: [Silent Failure #27: The Release That Failed Eight Times and Said Nothing](https://dev.to/dafili/silent-failure-27-the-release-that-failed-eight-times-and-said-nothing-2k3a) (secondary)
+- Context: A Python service's gather fleet: slot release inside a `finally` block, guarded by `except Exception: pass`.
+- Problem: `release_gather_slot` lost eight compare-and-swap attempts and returned the same `None` as success. With `LEASE_TTL = 3600.0`, one lost race made a corpus answer "busy" for an hour a day, with clean logs. A first fix (a WARN at the call site) did not fire because nothing on that path raises; the full 3848-test suite was green because no test touched the release code.
+- Change: `release_gather_slot` returns a `bool` (False when the CAS loop lost all eight rounds); WARN lines name the slot, corpus, and TTL lapse; one release helper replaces three bare call sites; six new tests written against the unpatched tree failed first, then passed.
+- Measured result: The bug produced a daily hour-long busy window per lost race; after the fix the failure is visible in one log line naming the resource. The touched test files went from 6 failed (unpatched tree) to 90 passed.
+- Transferable rule: Failure paths must be distinguishable from success paths: return values that differ, plus a log line that names the resource. "A bool is better than None, but a bool gets dropped at the call site just as easily... The log line is the thing that survives."
+- When not to apply: The author's own caveat: measured on one gather fleet and one 3600-second TTL; the pattern may be narrower than it seems.

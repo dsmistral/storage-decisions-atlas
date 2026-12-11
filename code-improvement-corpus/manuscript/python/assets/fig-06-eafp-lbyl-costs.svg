@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img" aria-labelledby="fig06title fig06desc">
+  <title id="fig06title">EAFP vs LBYL: the measured costs</title>
+  <desc id="fig06desc">Left panel: per-call nanoseconds on the pure success and pure failure paths, where EAFP wins on success and loses about 3.6x on failure. Right panel: a million-call sweep across error rates, where EAFP converges to LBYL only at or below a 1% error rate. Figures as reported in case PY-17.</desc>
+  <rect x="0" y="0" width="760" height="340" fill="#ffffff"/>
+  <text x="20" y="26" font-family="sans-serif" font-size="15" font-weight="bold">EAFP vs LBYL: the measured costs (case PY-17)</text>
+
+  <!-- left panel: per-call ns -->
+  <text x="20" y="52" font-family="sans-serif" font-size="12" font-weight="bold">Per call (ns)</text>
+  <line x1="30" y1="185" x2="370" y2="185" stroke="#999" stroke-width="1"/>
+  <rect x="45"  y="147" width="55" height="38"  fill="#8ab"/>
+  <text x="47"  y="141" font-family="sans-serif" font-size="11" fill="#333">99.6</text>
+  <text x="49"  y="200" font-family="sans-serif" font-size="10" fill="#555">LBYL</text>
+  <text x="49"  y="213" font-family="sans-serif" font-size="10" fill="#555">success</text>
+
+  <rect x="125" y="151" width="55" height="34"  fill="#9c9"/>
+  <text x="127" y="145" font-family="sans-serif" font-size="11" fill="#333">88.4</text>
+  <text x="129" y="200" font-family="sans-serif" font-size="10" fill="#555">EAFP</text>
+  <text x="129" y="213" font-family="sans-serif" font-size="10" fill="#555">success</text>
+
+  <rect x="205" y="152" width="55" height="33"  fill="#8ab"/>
+  <text x="207" y="146" font-family="sans-serif" font-size="11" fill="#333">87.1</text>
+  <text x="207" y="200" font-family="sans-serif" font-size="10" fill="#555">LBYL</text>
+  <text x="207" y="213" font-family="sans-serif" font-size="10" fill="#555">failure</text>
+
+  <rect x="285" y="65"  width="55" height="120" fill="#c66"/>
+  <text x="287" y="59"  font-family="sans-serif" font-size="11" fill="#333">313</text>
+  <text x="287" y="200" font-family="sans-serif" font-size="10" fill="#555">EAFP</text>
+  <text x="287" y="213" font-family="sans-serif" font-size="10" fill="#555">failure</text>
+
+  <!-- right panel: sweep -->
+  <text x="420" y="52" font-family="sans-serif" font-size="12" font-weight="bold">1M calls (ms), by error rate</text>
+  <line x1="420" y1="185" x2="740" y2="185" stroke="#999" stroke-width="1"/>
+
+  <!-- 1% group -->
+  <rect x="440" y="134" width="38" height="51" fill="#9c9"/>
+  <text x="440" y="128" font-family="sans-serif" font-size="11" fill="#333">&lt;15</text>
+  <rect x="484" y="137" width="38" height="48" fill="#8ab"/>
+  <text x="486" y="131" font-family="sans-serif" font-size="11" fill="#333">~14</text>
+  <text x="452" y="200" font-family="sans-serif" font-size="10" fill="#555">1%</text>
+
+  <!-- 10% group -->
+  <rect x="540" y="127" width="38" height="58" fill="#9c9"/>
+  <text x="540" y="121" font-family="sans-serif" font-size="11" fill="#333">~17</text>
+  <rect x="584" y="137" width="38" height="48" fill="#8ab"/>
+  <text x="588" y="131" font-family="sans-serif" font-size="11" fill="#333">~14</text>
+  <text x="552" y="200" font-family="sans-serif" font-size="10" fill="#555">10%</text>
+
+  <!-- 100% group -->
+  <rect x="640" y="65"  width="38" height="120" fill="#9c9"/>
+  <text x="642" y="59"  font-family="sans-serif" font-size="11" fill="#333">~35</text>
+  <rect x="684" y="137" width="38" height="48" fill="#8ab"/>
+  <text x="688" y="131" font-family="sans-serif" font-size="11" fill="#333">~14</text>
+  <text x="650" y="200" font-family="sans-serif" font-size="10" fill="#555">100%</text>
+
+  <!-- legend -->
+  <rect x="30" y="236" width="14" height="14" fill="#9c9"/>
+  <text x="50" y="248" font-family="sans-serif" font-size="11" fill="#333">EAFP (try/except)</text>
+  <rect x="180" y="236" width="14" height="14" fill="#8ab"/>
+  <text x="200" y="248" font-family="sans-serif" font-size="11" fill="#333">LBYL (check first)</text>
+
+  <text x="20" y="290" font-family="sans-serif" font-size="11" fill="#555">EAFP wins the happy path, loses the failure path; the two converge only</text>
+  <text x="20" y="306" font-family="sans-serif" font-size="11" fill="#555">when exceptions are rare (at or below 1%). Figure values as reported in PY-17.</text>
+</svg>

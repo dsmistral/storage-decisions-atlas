@@ -42,3 +42,6 @@ Decision points carry DP-* IDs from the corpus inventory
 | $s$ | how many times faster the native version of the hot function runs |
 | $S$ | overall speedup of the whole program |
 | $C_{\text{call}}$ | cost of one log call: a nearly-free gate plus, only if the level is on, format + serialize + emit |
+| $p$ | rate at which an operation fails (the error rate) |
+| $C_{\text{raise}}$ | cost of raising and catching one exception |
+| $C_{\text{check}}$ | cost of one precondition check |
