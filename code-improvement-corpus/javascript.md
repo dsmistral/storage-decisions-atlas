@@ -95,3 +95,22 @@
 - Change: Built and shipped with SolidStart; documented ergonomics, performance, and ecosystem gaps versus React.
 - Measured result: Experience-level: the fine-grained model delivered the expected update efficiency; costs were ecosystem and hiring familiarity. See the post.
 - Transferable rule: Reactivity granularity (JS-09) is only half the decision; the other half is ecosystem depth. Adopt the newer model where change-frequency pays for the thinner ecosystem.
+
+## JS-13: Cloudflare Workers moved from the Service Worker API to ES modules
+- Source: [JavaScript modules are now supported on Cloudflare Workers, Cloudflare Blog](https://blog.cloudflare.com/workers-javascript-modules/) (primary)
+- Context: The Workers runtime originally borrowed the browser "Service Worker" API (global addEventListener) as its execution model.
+- Problem: Globals as the wiring mechanism scaled badly: environment variables were injected into the Worker's global scope, visible to every library in the Worker, and the event-listener style gave no module boundaries.
+- Change: Added ES module workers as the standard model: a default export with named handlers, environment bindings passed explicitly per handler instead of sprinkled into globals, and a context object for waitUntil background work. The Service Worker format stays supported - Cloudflare explicitly commits to not forcing rewrites.
+- Measured result: Decision-level: the change is a security and structure improvement, not a benchmark - the stated motivation is that explicit bindings "can prevent a compromised or nosy third-party library from enumerating all your variables or secrets".
+- Transferable rule: For DP-JS-2, modules are not just packaging: static imports create real module boundaries, and any state that used to live in globals (env, secrets) should move into explicitly passed parameters.
+- When not to apply: Legacy Service Worker-format workers on the platform keep working; migration is a choice tied to the security model, not an emergency.
+
+
+## JS-14: chalk 5 goes pure ESM: zero dependencies, install size less than half of v4
+- Source: [chalk v5.0.0 release notes, chalk/chalk GitHub](https://github.com/chalk/chalk/releases/v5.0.0) (primary)
+- Context: One of npm's most-depended-on packages switches its distribution model.
+- Problem: CJS's require-everything model and separate dependency packages bloat installs and complicate tooling.
+- Change: Published as pure ESM (with a documented migration path and the explicit statement that staying on v4 is fine), moved rarely used methods to named exports or split packages, and bundled dependencies so chalk has none.
+- Measured result: "The install size is less than half of v4"; the package went from multiple dependencies to zero.
+- Transferable rule: For DP-JS-2, ESM is where the ecosystem's distribution wins are landing (tree-shaking, bundling, smaller installs); libraries that go ESM-only do so deliberately, with major-version bumps and migration notes - the DP-JS-2 decision rule (new code ESM) is what this looks like in practice.
+- When not to apply: Consumers pinned to old Node or CJS-only toolchains can stay on the previous major, which is exactly why the release says so.

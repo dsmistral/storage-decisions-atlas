@@ -24,7 +24,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: plain class (dict-backed), `__slots__` class, dataclass (optionally slotted), namedtuple (tuple-backed), attrs, pydantic (validation), TypedDict (type-only).
 - Decision rule: many instances + fixed fields → slots; needs validation at boundaries → pydantic; internal invariants → dataclass; immutable row-like → namedtuple.
 - Guidance: [Battle of the Data Containers, Towards Data Science](https://towardsdatascience.com/battle-of-the-data-containers-which-python-typed-structure-is-the-best-6d28fde824e/), [Dataclasses vs Pydantic vs TypedDict vs NamedTuple](https://dev.to/hevalhazalkurt/dataclasses-vs-pydantic-vs-typeddict-vs-namedtuple-in-python-41gg)
-- Corpus grounding: PY-04 (`__slots__` 40-60%), RS-02 (per-entry overhead thinking, same lesson)
+- Corpus grounding: PY-04 (slots 40-60%), PY-15 (Pydantic v2: 5x faster boundary validation), RS-02 (per-entry constants, same lesson)
 
 ### DP-PY-4: Runtime choice: CPython vs PyPy vs native extensions
 - The ways: CPython (with version upgrades), PyPy (JIT), Cython/C extensions, Rust via PyO3.
@@ -132,7 +132,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: duck typing (no declaration), ABCs (nominal, registered inheritance), typing.Protocol (structural, static-checkable), runtime isinstance checks against Protocol.
 - Decision rule: internal code → duck typing + type hints; public extension seams → Protocol (checks without inheritance); when you need shared behavior implementation → ABC.
 - Guidance: [Abstract Base Classes and Protocols, Justin A. Ellis](https://jellis18.github.io/post/2022-01-11-abc-vs-protocol/), [Python Protocols: Leveraging Structural Subtyping, Real Python](https://realpython.com/python-protocol/)
-- Corpus grounding: PY-05 (gradual typing program at Dropbox)
+- Corpus grounding: PY-05 (gradual typing program at Dropbox); PY-15 (Pydantic: runtime structural validation at boundaries); Rationale, not measured: [PEP 544: Protocols, first-party design](https://peps.python.org/pep-0544/)
 
 ## C volume (continued)
 
@@ -202,7 +202,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: ESM (static, tree-shakeable, standard), CommonJS (Node legacy, dynamic require), UMD (universal legacy), dynamic import().
 - Decision rule: new code → ESM everywhere (browsers and modern Node); CommonJS only for legacy interop; dynamic import for code-splitting (JS-06).
 - Guidance: [CommonJS vs ES Modules, Better Stack](https://betterstack.com/community/guides/scaling-nodejs/commonjs-vs-esm/), [ESM vs CommonJS migration guide, SitePoint](https://www.sitepoint.com/esm-vs-commonjs-node-migration-guide/)
-- Corpus grounding: JS-06 (bundle size: static imports enable tree-shaking)
+- Corpus grounding: JS-06 (bundle size: static imports enable tree-shaking), JS-13 (Cloudflare module workers: globals to explicit bindings), JS-14 (chalk 5: pure ESM, install size less than half)
 
 ### DP-JS-3: App state: lifting state vs context vs signals vs stores (Redux/Zustand/Jotai)
 - The ways: component-local state, lifted props, Context (low-frequency global values), external stores (Redux Toolkit, Zustand, Jotai), signals (fine-grained, JS-09), server-state caches (React Query style).

@@ -115,3 +115,12 @@
 - Measured result: 88% "always" or "often" use types; mypy is the most used checker (67%) ahead of Pyright (38%, 24% use both); 62% use Pydantic and 14% *only* Pydantic, i.e., types reaching runtime use; drivers are better IDE support (59%), preventing bugs (49.8%), and documentation (49.2%); adoption is high even without CI enforcement (29.6% of those without type checking in CI still use types often/always); top friction: checker latency (mypy slow, 22 freeform mentions) and cross-checker inconsistency (21).
 - Transferable rule: The gradual-typing ladder of DP-PY-12 is how the ecosystem actually behaves - hints win through IDE feedback and bug prevention, not enforcement; checker speed (see PY-13) is a first-order adoption factor, not a nicety.
 - When not to apply: A self-selected survey is sentiment and usage data, not a controlled experiment; treat percentages as community shape, not truth about any one codebase.
+
+## PY-15: Pydantic v2: validation rewritten in Rust, 5x faster for the same schemas
+- Source: [Obtain a 5x speedup for free by upgrading to Pydantic v2, The Data Quarry](https://thedataquarry.com/blog/why-pydantic-v2-matters/) (secondary, with reproducible benchmarks; Pydantic's own announcement of the Rust core is primary)
+- Context: Pydantic is the boundary-validation layer of much of the Python data ecosystem: over 100 million downloads a month, used by 20 of the 25 largest NASDAQ companies (per the post).
+- Problem: Runtime validation in pure Python is slow, and slow validation pushes teams to skip validating at boundaries - the exact failure mode DP-PY-3 warns about.
+- Change: Pydantic v2 moved the validation core to Rust (pydantic-core, via PyO3) with a largely compatible API.
+- Measured result: The post's headline measurement is a 5x speedup from upgrading, from the rewritten core; Pydantic's own materials claim larger factors on some workloads (see the post's benchmark section).
+- Transferable rule: The boundary-validation decision of DP-PY-3 (pydantic at the edge, slotted/plain records inside) gets cheaper when the validation core is fast; but the rule itself is unchanged - pay validation cost once where data enters, never per instance in a hot loop (the 62% Pydantic adoption in PY-14 shows where the ecosystem stands).
+- When not to apply: Teams already on v1 code that rarely validates should not upgrade just for speed; the API has breaking changes and the win matters at validation-heavy scale.
