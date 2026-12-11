@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: f57979ee1d50dab7e37e171862f479b97fb638fc)successfully downloaded text file (SHA: 7341330ab5f6bef3a1296772bf966bc9a07e218b)# C++ cases
+successfully downloaded text file (SHA: 8946c1869b69852ba8f409a6f80a688bf19a9576)successfully downloaded text file (SHA: f57979ee1d50dab7e37e171862f479b97fb638fc)successfully downloaded text file (SHA: 7341330ab5f6bef3a1296772bf966bc9a07e218b)# C++ cases
 
 ## CPP-01: Chromium: let the compiler do the work
 - Source: [Chromium Blog: Faster Chrome - Let The Compiler do the work](https://blog.chromium.org/2021/12/faster-chrome-let-the-compiler-do-the-work.html) (primary)
@@ -145,3 +145,12 @@ successfully downloaded text file (SHA: f57979ee1d50dab7e37e171862f479b97fb638fc
 - Change: Two runtime fixes outside the language: glibc's _dl_find_object (Florian Weimer) makes static unwind-table lookup lock-free, and libgcc gains a lock-free B-tree for dynamically registered frames (Neumann's patch series, relevant to JIT-generated code).
 - Measured result: sqrt workload, 128 threads: 1% failure 34 ms (was 1,030 ms), 10% failure 65 ms (was 6,425 ms). Remaining gaps named in the same post: clang's own unwinder still had a global lock (DwarfFDECache) at the time of writing, and unwinding through JIT-generated code remains slower.
 - Transferable rule: Re-measure old slow verdicts: a runtime fix can flip a folk conclusion without any change in your project's code.
+
+## CPP-19: CedarDB: exceptions vs error values, like for like
+- Source: [Why I Prefer Exceptions to Error Values, CedarDB (Philipp Fent)](https://cedardb.com/blog/exceptions_vs_errors/) (primary, benchmark shown in the post)
+- Context: A C++ database team comparing exceptions, std::expected, and (for reference) Rust's Result on the same recursive workload with a depth-check failure; server-side perspective where any failure must be handled, not crash the process.
+- Problem: Error values are assumed cheap and exceptions assumed expensive; on the happy path the assumption may be backwards, and the boilerplate cost of explicit checks is rarely counted.
+- Change: One Fibonacci workload implemented as: throwing version, std::expected with a message, std::expected with a bare error code, plus a Rust Result version; plus a boilerplate census of two comparable database codebases.
+- Measured result: 10k iterations, n=15: exceptions 7.7 ms; std::expected with message 37 ms (about 5x); Rust Result about 4x slower than exceptions; bare error code still about 2x slower. Census: CockroachDB (Go, explicit errors) 24,570 'if err != nil' lines vs CedarDB (C++, exceptions) 140 'catch (' lines.
+- Transferable rule: Error-value checks are not free: they consume instruction cache, micro-op cache, and branch-predictor resources and block inlining and tail calls. Choose error values for frequent, expected failures, not as a default because exceptions are assumed slow.
+- When not to apply: single-threaded code, high failure rates, or exceptions-disabled builds change the constants; measure your own regime.
