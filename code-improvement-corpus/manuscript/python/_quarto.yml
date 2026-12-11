@@ -15,6 +15,7 @@ book:
     - 08-typing.md
     - 09-collections.md
     - 10-cleanup.md
+    - 11-testing.md
 
 format:
   html:

@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: b7e276544368f72449deb5f91a1213f31dbd832d)successfully downloaded text file (SHA: 12f558b0e41fc2e0fbf700595553e738fbc17954)successfully downloaded text file (SHA: 24e342736c175144226c5cfa98ded26d3fc2cbe2)successfully downloaded text file (SHA: 3cae3e91f5365afa151ae11059046b55960d82a7)successfully downloaded text file (SHA: aae7a6b5d3f190ea5584443dedcb438050943a97)successfully downloaded text file (SHA: b7765dfdbc50231a009c68a6515dd1a48c86def0)# Language decision points: all the ways, and which when
+successfully downloaded text file (SHA: 6b066fd39e66753ebd0a8e3fa454b6feb1eddc13)successfully downloaded text file (SHA: b7e276544368f72449deb5f91a1213f31dbd832d)successfully downloaded text file (SHA: 12f558b0e41fc2e0fbf700595553e738fbc17954)successfully downloaded text file (SHA: 24e342736c175144226c5cfa98ded26d3fc2cbe2)successfully downloaded text file (SHA: 3cae3e91f5365afa151ae11059046b55960d82a7)successfully downloaded text file (SHA: aae7a6b5d3f190ea5584443dedcb438050943a97)successfully downloaded text file (SHA: b7765dfdbc50231a009c68a6515dd1a48c86def0)# Language decision points: all the ways, and which when
 
 The per-volume skeleton. Each entry is a capability where a language offers several ways; the volumes teach all of them, then which to choose when, then connect to real-world cases in this corpus. This file is the inventory of decision points with guidance sources; it grows as the volumes are drafted.
 
@@ -252,7 +252,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: unittest (xUnit, stdlib), pytest (plain asserts, fixtures, parametrize), property-based testing (Hypothesis), doctests, mock vs real objects.
 - Decision rule: pytest for new code (less ceremony, better failure output); fixtures for setup seams; property-based for parsers and pure functions; keep the suite fast enough to run constantly.
 - Guidance: [Pytest vs unittest vs hypothesis: Python testing frameworks in 2026, DEV](https://dev.to/ayinedjimi-consultants/pytest-vs-unittest-vs-hypothesis-python-testing-frameworks-in-2026-bc2), [Hypothesis and Pytest for Property-Based Testing, Pytest with Eric](https://pytest-with-eric.com/pytest-advanced/hypothesis-testing-python/)
-- Corpus grounding: PY-05 (Dropbox reliability program), C-03/C-06 (the same test-depth lesson in C: fuzzing and MC/DC)
+- Corpus grounding: PY-23 (property-based testing at scale: 984 reports, 56-86% valid, numpy.random.wald fix), PY-18 (green 3848-test suite with an untested release path; test-first-on-the-bug protocol), PY-05 (Dropbox reliability program), C-03/C-06 (the same test-depth lesson in C: fuzzing and MC/DC)
 
 ### DP-PY-12: Typing: none vs hints vs mypy strictness ladder
 - The ways: no annotations, partial hints on boundaries, full annotations with mypy, mypy --strict, pyright, runtime-enforced types (pydantic).
