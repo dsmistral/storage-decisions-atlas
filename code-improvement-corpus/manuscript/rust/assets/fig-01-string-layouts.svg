@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="figrs01title figrs01desc">
+  <title id="figrs01title">Five string layouts, measured</title>
+  <desc id="figrs01desc">Five Rust string types drawn as memory words: String is three words, pointer, capacity, length, plus a heap copy; and-str and Box-str are two words; arcstr is a single pointer into a shared header with counts; smol-str is 24 bytes wide with up to 23 bytes stored inline. Measured sizes and clone costs from case RS-20; the scale lesson from RS-02 is that per-entry constants multiply by N.</desc>
+  <rect x="0" y="0" width="760" height="330" fill="#ffffff"/>
+  <text x="20" y="26" font-family="sans-serif" font-size="15" font-weight="bold">Five string layouts (sizes measured in case RS-20)</text>
+
+  <!-- String -->
+  <text x="20" y="54" font-family="sans-serif" font-size="12" font-weight="bold">String - 24 B, clone O(n)</text>
+  <rect x="20" y="64" width="60" height="24" fill="#8ab"/>
+  <text x="28" y="80" font-family="sans-serif" font-size="10" fill="#ffffff">ptr</text>
+  <rect x="80" y="64" width="60" height="24" fill="#8ab"/>
+  <text x="84" y="80" font-family="sans-serif" font-size="10" fill="#ffffff">cap</text>
+  <rect x="140" y="64" width="60" height="24" fill="#8ab"/>
+  <text x="146" y="80" font-family="sans-serif" font-size="10" fill="#ffffff">len</text>
+  <rect x="230" y="64" width="120" height="24" fill="#e8d28a"/>
+  <text x="238" y="80" font-family="sans-serif" font-size="10" fill="#333">heap: L bytes, copied on clone</text>
+
+  <!-- &str -->
+  <text x="20" y="112" font-family="sans-serif" font-size="12" font-weight="bold">&amp;str (borrowed) - 16 B, nothing owned</text>
+  <rect x="20" y="122" width="60" height="24" fill="#9c9"/>
+  <text x="28" y="138" font-family="sans-serif" font-size="10" fill="#123">ptr</text>
+  <rect x="80" y="122" width="60" height="24" fill="#9c9"/>
+  <text x="86" y="138" font-family="sans-serif" font-size="10" fill="#123">len</text>
+  <text x="160" y="138" font-family="sans-serif" font-size="10" fill="#555">points into someone else's memory</text>
+
+  <!-- Box<str> -->
+  <text x="20" y="170" font-family="sans-serif" font-size="12" font-weight="bold">Box&lt;str&gt; (owned, fixed) - 16 B</text>
+  <rect x="20" y="180" width="60" height="24" fill="#9c9"/>
+  <text x="28" y="196" font-family="sans-serif" font-size="10" fill="#123">ptr</text>
+  <rect x="80" y="180" width="60" height="24" fill="#9c9"/>
+  <text x="86" y="196" font-family="sans-serif" font-size="10" fill="#123">len</text>
+  <rect x="160" y="180" width="150" height="24" fill="#e8d28a"/>
+  <text x="168" y="196" font-family="sans-serif" font-size="10" fill="#333">heap: L bytes, no capacity field</text>
+
+  <!-- arcstr -->
+  <text x="420" y="112" font-family="sans-serif" font-size="12" font-weight="bold">Arc&lt;str&gt;/arcstr - 16/8 B, clone O(1)</text>
+  <rect x="420" y="122" width="60" height="24" fill="#c9a8d9"/>
+  <text x="426" y="138" font-family="sans-serif" font-size="10" fill="#3d1f0d">ptr</text>
+  <rect x="510" y="122" width="150" height="24" fill="#e3d0ee"/>
+  <text x="518" y="138" font-family="sans-serif" font-size="10" fill="#3d1f0d">shared header: counts + bytes</text>
+  <text x="670" y="138" font-family="sans-serif" font-size="10" fill="#555">8 B (arcstr)</text>
+
+  <!-- smol_str -->
+  <text x="420" y="54" font-family="sans-serif" font-size="12" font-weight="bold">smol_str - 24 B, 23-byte inline, clone O(1)</text>
+  <rect x="420" y="64" width="200" height="24" fill="#b8d8e8"/>
+  <text x="428" y="80" font-family="sans-serif" font-size="10" fill="#123">up to 23 bytes inline (SSO)</text>
+  <text x="630" y="80" font-family="sans-serif" font-size="10" fill="#555">no heap if short</text>
+
+  <!-- footnote -->
+  <rect x="20" y="222" width="720" height="34" fill="#eef4ee"/>
+  <text x="34" y="243" font-family="sans-serif" font-size="11" fill="#333">No free lunch (RS-20): SSO types are not Option-optimized; small types lack SSO. Multiply by N: per-entry constants were Cloudflare's 100 TB (RS-02). Hide the pick behind a newtype.</text>
+  <text x="20" y="282" font-family="sans-serif" font-size="11" fill="#555">The decision is the layout: who owns the bytes, who pays for the copy, and what</text>
+  <text x="20" y="298" font-family="sans-serif" font-size="11" fill="#555">the Option costs. The total is a two-term sum; pick the column your workload multiplies.</text>
+</svg>
