@@ -174,7 +174,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: while/index loops, for-in over ranges, iterator adapters (map/filter/fold), into_iter/iter/iter_mut choices.
 - Decision rule: iterators are zero-cost (the Rust Book's own measurement) and safer (no index bugs); drop to index loops only when the algorithm genuinely needs indices.
 - Guidance: [Comparing Performance: Loops vs. Iterators, The Rust Book](https://doc.rust-lang.org/book/ch13-04-performance.html), [Zero-cost abstractions: for-loop vs iterators, Stack Overflow](https://stackoverflow.com/questions/52906921/zero-cost-abstractions-performance-of-for-loop-vs-iterators)
-- Corpus grounding: RS-12 (scheduler internals are hand-tuned; the API layer stays zero-cost)
+- Corpus grounding: RS-12 (Tokio scheduler: hand-tuned where it matters), RS-19 (fusion measured at the assembly level: three spellings, one binary; plus the composition footgun)
 
 ## Java volume (continued)
 
@@ -216,7 +216,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: media queries (viewport-based), container queries (component-based), fluid layout (clamp/units), and their combination.
 - Decision rule: page-level breakpoints → media queries; reusable components that adapt to their slot → container queries (the modern default for design systems).
 - Guidance: [Media Queries vs Container Queries, freecodecamp](https://www.freecodecamp.org/news/media-queries-vs-container-queries/), [Stop Treating Container Queries Like Traditional Media Queries, Smashing Magazine](https://www.smashingmagazine.com/2026/09/stop-treating-css-container-queries-traditional-media-queries/)
-- Corpus grounding: DP-WEB-1/2 composition; WEB-03 (stable geometry at every width)
+- Corpus grounding: WEB-29 (container queries in an existing design system: opt-in convention after bake-in broke flexbox layouts), WEB-03 (stable geometry at every width)
 
 ### DP-WEB-6: Responsive images: srcset/sizes vs picture vs lazy loading
 - The ways: srcset + sizes (resolution switching), picture (art direction/format switching, WEB-20), loading=lazy (WEB-04), fetchpriority, width/height (CLS).
@@ -524,7 +524,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: grid with named areas and subgrid, auto-fit/auto-fill repetition, flexbox with wrap and gap, grid-outer + flex-inner composition, fallbacks with @supports.
 - Decision rule: two-dimensional control (rows and columns together) or alignment across items → grid; content-driven one-dimensional flow → flex; compose them (grid page, flex components) instead of fighting one into the other's job.
 - Guidance: [CSS Grid vs Flexbox: When to Use Each, decision guide](https://cssawwwards.com/blog/css-grid-vs-flexbox-when-to-use-2026), [CSS Grid vs Flexbox: Which Should You Use, csspixels](https://www.csspixels.com/blog/css-grid-vs-flexbox)
-- Corpus grounding: DP-WEB-1 (the base rule), WEB-03 (stable geometry: layout choice is a CLS decision too)
+- Corpus grounding: WEB-29 (container queries: only components that benefit get them), DP-WEB-1 (the base grid/flex rule), WEB-03 (layout choice is a CLS decision)
 
 ## Java volume (continued)
 

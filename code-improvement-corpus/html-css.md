@@ -223,3 +223,12 @@
 - Change: Migrate to Thumbor (open-source on-demand image service) with a staged deployment strategy across wikis.
 - Measured result: Deployment-level: the series documents the migration path and operational outcomes (details in the post series).
 - Transferable rule: Image pipelines are a build-vs-buy decision with a third option: adopt a proven open service and spend engineering on the deployment/caching strategy instead of the transforms (pairs with WEB-10/20/22 on format economics).
+
+## WEB-29: Container queries in an existing design system: bake-in failed, opt-in won
+- Source: [Opting in to CSS container queries for an existing design system, Hey Georgie](https://hey.georgie.nu/container-queries-existing-design-system/) (primary, first-party by the design system's maintainer)
+- Context: An established design system (cmds- prefix components, React usage) adopting container queries about a year after cross-browser support.
+- Problem: Components needed to adapt to their container (a banner: center text, stack icon above text, drop the thick border on narrow containers), but retrofitting queries into a system that consumers already use risks breaking existing layouts.
+- Change: First attempt embedded container query code inside the components themselves; that broke whenever a component sat inside a flexbox parent without an explicit width (the container collapsed), forcing consumers to patch parents. Final design: container queries are opt-in - components ship a named container convention (cmds-contain-banner, cmds-contain-toast), consumers add container-name/container-type on a wrapper element of their choosing, and only components that genuinely benefit from adaptation get queries at all.
+- Measured result: Decision-level: the bake-in approach was reverted after real breakage in flexbox layouts; the opt-in convention shipped under semantic versioning (the initial mistake forced a major version; later components went out as minor versions).
+- Transferable rule: For DP-WEB-5, the media-vs-container choice is also an API-design choice: container queries in a design system should be opt-in and named, because the component cannot know its container's layout contract; reserve queries for components that truly benefit.
+- When not to apply: Greenfield systems without existing consumers may bake behavior in, since there is no compatibility surface to break.

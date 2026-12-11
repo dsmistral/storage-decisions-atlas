@@ -144,3 +144,12 @@
 - Measured result: Disabling bindgen's default clap feature cut rust-rocksdb builds by ~13s (debug) and ~9s (release); cargo-hakari's documentation reports up to 50%+ faster consecutive builds in feature-split workspaces; a -Z time-passes example attributes 0.614s of a 3.836s build profile to the link step.
 - Transferable rule: Compile time is an architecture property: crate boundaries, feature flags, and linker choice are the levers; profile with cargo build --timings and -Z time-passes before rearranging anything (the measured version of DP-RS-7's rule).
 - When not to apply: Small single-crate projects where the tooling overhead exceeds the seconds saved.
+
+## RS-19: Iterator fusion is real, and iterator composition has a semantic footgun
+- Source: [Rust's iterators optimize nicely - and contain a footgun, Nicole Tietz-Sokolskay](https://ntietz.com/blog/rusts-iterators-optimize-footgun/) (secondary, practitioner with reproducible experiment)
+- Context: The recurring claim that map/filter "iterates twice"; tested on stable Rust, release target, via compiler explorer.
+- Problem/Question: Do composed iterators cost extra passes, or does the compiler fuse them like GHC does for Haskell? And what breaks when developers trust "iterators are more idiomatic" and mechanically convert loops to chains?
+- Change: Compiled three equivalent programs (filter+map, filter_map, and a hand-written for loop) to assembly; then examined a real debugging case where a spawn-then-join loop was mechanically rewritten as a single map(...).for_each(...) chain.
+- Measured result: The three versions compiled to the *exact same assembly* - arbitrary iterator composition is fused down to a loop by the compiler, so the abstraction is free (confirming DP-RS-5). The footgun is semantic, not performance: the rewritten chain created and joined each handle in one pass, serializing work that used to overlap, and the fix was collect() first, then join.
+- Transferable rule: Choose iterators for zero-cost and safety (DP-RS-5 holds, measured at the assembly level); but composition changes pass structure - when two passes are the point (spawn all, then join all), collect explicitly.
+- When not to apply: If you need the two-pass structure, the for-loop version is not un-idiomatic; it is the correct expression of intent.

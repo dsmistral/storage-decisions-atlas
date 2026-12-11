@@ -140,13 +140,16 @@
 | PY-13 | Python | performance/reliability | Meta rebuilt its Python type checker in Rust (Pyre to Pyrefly), checking 1.8M lines/s for IDE-time feedback | primary |
 | RS-18 | Rust | performance/tooling | Compile-time engineering: workspaces, feature pruning, hakari, faster linkers, with measured wins | secondary |
 | CPP-16 | C++ | security/API | string_view dangling views: the bug class, and the Clang static analysis that catches it | primary paper |
+| RS-19 | Rust | performance/correctness | Iterator fusion verified at the assembly level; iterator composition has a semantic footgun (spawn/join) | secondary |
+| WEB-29 | HTML/CSS | architecture | Container queries in an existing design system: bake-in broke flexbox layouts, opt-in convention won | primary |
 | DP-* | per language | decision points | decision-points.md: 80 entries (DP-PY-1..15, DP-C-1..11, DP-CPP-1..10, DP-RS-1..12, DP-JV-1..11, DP-JS-1..10, DP-WEB-1..11) | mixed |
 
 ## To hunt (next sessions)
 
 Priority 2026-12-11: pivot confirmed - grounding density before chapter mass-production. Measured today: of 80 DPs, 55 ground on 2+ cases, 22 on exactly 1, 3 on none. First targeted cases landed: PY-13 (DP-PY-12), RS-18 (DP-RS-7), CPP-16 (DP-CPP-4).
 
-- Next targeted hunts (book order, thinnest first): DP-PY-6 (second structural-typing case), DP-PY-7 (error-handling war story), DP-PY-15 (decorator-cost case), DP-WEB-3 (markup semantics), DP-WEB-5/11 (container queries/grid with numbers), DP-JV-3/4/9/10/11 (all lean on JV-03; need independent cases), DP-JV-8 (sealed interfaces: no production case found yet), DP-JS-2 (ESM migration at scale), DP-RS-1/5 (beyond Cloudflare), DP-RS-11 (module layout).
+- Hunted 2026-12-11 (round 2): DP-RS-5 (RS-19: fusion verified, footgun documented), DP-WEB-5/11 (WEB-29: opt-in container queries in a real design system). DP-JS-2: the strongest candidate (a 1M-line CJS-to-ESM migration write-up) is not machine-readable; try Node.js release notes or a framework's ESM-only announcement instead.
+- Still open (book order): DP-PY-6 (second structural-typing case), DP-PY-7 (error-handling war story), DP-PY-15 (decorator-cost case), DP-WEB-3 (markup semantics), DP-JV-3/4/9/10/11 (all lean on JV-03), DP-JS-2 (ESM migration at scale), DP-RS-1 (string types beyond Cloudflare), DP-RS-11 (module layout, rationale-only).
 - Decided 2026-12-11 (user): rationale grounding added to the contract (README rule 5). DP-JV-8 and DP-RS-11 now carry rationale, not measured lines (JEP 409; Rust API Guidelines). Chapters may cite them as design evidence, clearly distinguished from measured cases.
 - Still the most valuable book step: run `python build.py --check` + a real `quarto render` on a machine with Python + Quarto.
 - Python volume, next chapters: 03 = DP-PY-2 or DP-PY-7 (once grounding reaches 2+ cases per chapter).
