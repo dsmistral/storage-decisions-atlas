@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: 107cd6900bb8db5d0f37b9af45004b78dfaea16b)# HTML/CSS/Web platform cases
+successfully downloaded text file (SHA: 59977d543552add643c986c344a3f29752b4033e)successfully downloaded text file (SHA: 107cd6900bb8db5d0f37b9af45004b78dfaea16b)# HTML/CSS/Web platform cases
 
 ## WEB-01: Vodafone: 31% better LCP, 8% more sales
 - Source: [Vodafone: A 31% improvement in LCP increased sales by 8%](https://web.dev/case-studies/vodafone) (primary)
@@ -249,3 +249,11 @@ successfully downloaded text file (SHA: 107cd6900bb8db5d0f37b9af45004b78dfaea16b
 - Change: 200 elements (each with a nested icon element), the identical component authored once with flexbox and once with grid (including grid-side width computation via minmax), first-paint timings via the PerformanceObserver paint API over 20+ refreshes in Chrome 127 and Safari 17.6.
 - Measured result: Chrome 127: grid 52.75 ms average vs flex 54.84 ms (grid slightly faster). Safari 17.6: flex 14.6 ms vs grid 18.25 ms (flex faster). The two engines disagree; both deltas are small.
 - Transferable rule: Rendering performance does not pick the layout method; dimensionality does. Test CSS performance dogma against your own scenario before inheriting it.
+
+## WEB-32: GitHub: shipping more CSS, faster (CSS-in-JS to CSS Modules)
+- Source: [Improving site performance by shipping more CSS, The GitHub Blog](https://blog.github.com/engineering/architecture-optimization/improving-site-performance-by-shipping-more-css/) (primary)
+- Context: github.com, the Primer design system, 2023-2025: component counts on some pages exploded under CSS-in-JS.
+- Problem: Client-side style initialization slowed page loads; server-side rendering slowed as style collection moved on-server; style updates grew out of control with component count.
+- Change: Migrated every Primer component to CSS Modules (static stylesheets, no client or server style runtime), behind feature flags with visual-regression snapshots, rolled out gradually; then migrated thousands of sx props across GitHub with wrapper components in a transitional package.
+- Measured result: 55 percent less time to server-side render a page; 25 percent less time for page components to initialize (all Primer components migrated by December 2024).
+- Transferable rule: A style runtime is per-render cost that scales with component count; static styles move that cost to build time. Banked for a future styling-runtime decision point (adjacent to DP-WEB-8's style-delivery grounding).
