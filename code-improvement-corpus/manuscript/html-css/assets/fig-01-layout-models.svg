@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" width="800" height="330" role="img">
+  <title>The flexbox and grid layout models side by side</title>
+  <desc>Left: a flexbox container with four items distributed along a horizontal main axis, with the main axis arrow and the vertical cross axis labeled. Right: a grid container with a declared three-column, two-row template, column tracks labeled 1fr 2fr 1fr, and one item spanning two columns.</desc>
+  <rect x="0" y="0" width="800" height="330" fill="#ffffff"/>
+  <text x="400" y="24" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold">One axis follows; two axes are committed</text>
+
+  <!-- Flexbox panel -->
+  <text x="220" y="52" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold">flexbox: d = 1</text>
+  <rect x="60" y="70" width="320" height="150" fill="#f6f8fa" stroke="#888"/>
+  <rect x="80" y="110" width="55" height="70" fill="#dbe9ff" stroke="#4a7fbf"/>
+  <rect x="152" y="110" width="55" height="70" fill="#dbe9ff" stroke="#4a7fbf"/>
+  <rect x="224" y="110" width="55" height="70" fill="#dbe9ff" stroke="#4a7fbf"/>
+  <rect x="296" y="110" width="55" height="70" fill="#dbe9ff" stroke="#4a7fbf"/>
+  <!-- main axis arrow -->
+  <line x1="80" y1="215" x2="351" y2="215" stroke="#cc3333" stroke-width="2"/>
+  <polygon points="351,215 341,210 341,220" fill="#cc3333"/>
+  <text x="220" y="234" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#cc3333">main axis: justify-content</text>
+  <!-- cross axis arrow -->
+  <line x1="46" y1="80" x2="46" y2="210" stroke="#4a8a5a" stroke-width="2"/>
+  <polygon points="46,210 41,200 51,200" fill="#4a8a5a"/>
+  <text x="36" y="148" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#4a8a5a" transform="rotate(-90 36 148)">cross axis: align-items</text>
+  <text x="220" y="262" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#555">items flow along one axis;</text>
+  <text x="220" y="278" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#555">the other axis follows content</text>
+
+  <!-- Grid panel -->
+  <text x="590" y="52" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold">grid: d = 2</text>
+  <rect x="460" y="70" width="280" height="150" fill="#f6f8fa" stroke="#888"/>
+  <!-- column lines -->
+  <line x1="553" y1="70" x2="553" y2="220" stroke="#bbb" stroke-dasharray="4 3"/>
+  <line x1="647" y1="70" x2="647" y2="220" stroke="#bbb" stroke-dasharray="4 3"/>
+  <!-- row line -->
+  <line x1="460" y1="145" x2="740" y2="145" stroke="#bbb" stroke-dasharray="4 3"/>
+  <!-- items -->
+  <rect x="468" y="78" width="77" height="59" fill="#e6f2e6" stroke="#4a8a5a"/>
+  <text x="506" y="112" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#2d5c2d">1</text>
+  <rect x="561" y="78" width="171" height="59" fill="#e6f2e6" stroke="#4a8a5a"/>
+  <text x="646" y="112" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#2d5c2d">span 2</text>
+  <rect x="468" y="153" width="77" height="59" fill="#e6f2e6" stroke="#4a8a5a"/>
+  <text x="506" y="187" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#2d5c2d">3</text>
+  <rect x="553" y="153" width="86" height="59" fill="#e6f2e6" stroke="#4a8a5a"/>
+  <text x="596" y="187" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#2d5c2d">4</text>
+  <rect x="647" y="153" width="85" height="59" fill="#e6f2e6" stroke="#4a8a5a"/>
+  <text x="689" y="187" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#2d5c2d">5</text>
+  <!-- track labels -->
+  <text x="506" y="235" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#555">1fr</text>
+  <text x="600" y="235" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#555">2fr</text>
+  <text x="693" y="235" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#555">1fr</text>
+  <text x="590" y="262" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#555">rows and columns declared up front;</text>
+  <text x="590" y="278" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#555">items align in both directions, span cells</text>
+</svg>
