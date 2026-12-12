@@ -1,4 +1,4 @@
----
+successfully downloaded text file (SHA: d83e5a9ac2b5f6fa3aa597547bd870bd2b864c84)---
 title: "Allocating memory: stack vs heap vs arena"
 number: 2
 objectives:
@@ -20,7 +20,7 @@ allocated in 0.84 ms and reset in 42 nanoseconds, about 10x faster to
 allocate and roughly 358,000x faster to release (case C-13). In a C++
 frame benchmark, 1,000 allocations per frame cost 7.7 ns each through
 `malloc/free` and 0.8 ns through an arena, with the standard
-`pmr::monotonic_buffer_resource` in between at 2.0 ns (case CPP-17).
+`pmr::monotonic_buffer_resource` in between at 2.0 ns (case CPP-20).
 
 Ten-fold differences in the language's most basic operation deserve an
 explanation. The explanation is not "arenas are magic." It is that
@@ -81,7 +81,7 @@ on.
 ## Why they differ
 
 **What malloc buys, and what it costs.** A general-purpose allocator must
-handle any size at any time from any thread (case CPP-17 walks the
+handle any size at any time from any thread (case CPP-20 walks the
 costs): take a lock, search a free-list structure for a fitting block,
 write size metadata next to the block, unlock; and `free` reverses the
 work and coalesces. That generality is worth paying for when sizes and
@@ -126,7 +126,7 @@ worst nesting). For group-lifetime data, the arena deletes that ladder:
 there is one reset and no per-object release to interleave with error
 returns.
 
-![Where the allocation methods put memory. Left: malloc scatters blocks across the heap, each carrying allocator metadata, with free-list work on every call. Right: an arena packs objects contiguously after one reservation; reset moves one pointer. Bottom: measured cost per allocation from the frame benchmark (case CPP-17).](assets/fig-02-arena-vs-heap.svg)
+![Where the allocation methods put memory. Left: malloc scatters blocks across the heap, each carrying allocator metadata, with free-list work on every call. Right: an arena packs objects contiguously after one reservation; reset moves one pointer. Bottom: measured cost per allocation from the frame benchmark (case CPP-20).](assets/fig-02-arena-vs-heap.svg)
 
 ## Decision rule
 
@@ -156,7 +156,7 @@ Match the method to the lifetime shape, cheapest shape first:
   random-sized objects on an M4 Pro: malloc 8.77 ms plus free 15.07 ms;
   arena 0.84 ms plus a 42 ns reset. The deallocation gap (358,000x) is
   the group-lifetime trade in one number.
-- **CPP-17** (primary measurement, reproduced on Compiler Explorer):
+- **CPP-20** (primary measurement, reproduced on Compiler Explorer):
   1,000 32-byte objects per frame, GCC 14.4 at -O2: malloc/free 7.7 ns
   per object, arena 0.8 ns (9.6x), zeroed arena 0.9 ns, the standard
   `pmr::monotonic_buffer_resource` 2.0 ns (3.8x). Zeroing costs about
@@ -181,7 +181,7 @@ Match the method to the lifetime shape, cheapest shape first:
 2. Why is the arena's "no individual free" a *safety* feature for
    group-lifetime data but a footgun for long-lived caches? Name the bug
    class each way eliminates or invites.
-3. Case CPP-17 measures `pmr::monotonic_buffer_resource` at 3.8x malloc
+3. Case CPP-20 measures `pmr::monotonic_buffer_resource` at 3.8x malloc
    but 2.5x slower than the hand-rolled arena. When is the standard type
    the right choice anyway?
 4. A teammate proposes `alloca(len)` to avoid a `malloc` in a parser. Give
