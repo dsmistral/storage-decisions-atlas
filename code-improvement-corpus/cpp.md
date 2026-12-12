@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: 8946c1869b69852ba8f409a6f80a688bf19a9576)successfully downloaded text file (SHA: f57979ee1d50dab7e37e171862f479b97fb638fc)successfully downloaded text file (SHA: 7341330ab5f6bef3a1296772bf966bc9a07e218b)# C++ cases
+successfully downloaded text file (SHA: 7ce7566dd477b6b1100a210176722fa7e17c5647)successfully downloaded text file (SHA: 8946c1869b69852ba8f409a6f80a688bf19a9576)successfully downloaded text file (SHA: f57979ee1d50dab7e37e171862f479b97fb638fc)successfully downloaded text file (SHA: 7341330ab5f6bef3a1296772bf966bc9a07e218b)# C++ cases
 
 ## CPP-01: Chromium: let the compiler do the work
 - Source: [Chromium Blog: Faster Chrome - Let The Compiler do the work](https://blog.chromium.org/2021/12/faster-chrome-let-the-compiler-do-the-work.html) (primary)
@@ -154,3 +154,12 @@ successfully downloaded text file (SHA: 8946c1869b69852ba8f409a6f80a688bf19a9576
 - Measured result: 10k iterations, n=15: exceptions 7.7 ms; std::expected with message 37 ms (about 5x); Rust Result about 4x slower than exceptions; bare error code still about 2x slower. Census: CockroachDB (Go, explicit errors) 24,570 'if err != nil' lines vs CedarDB (C++, exceptions) 140 'catch (' lines.
 - Transferable rule: Error-value checks are not free: they consume instruction cache, micro-op cache, and branch-predictor resources and block inlining and tail calls. Choose error values for frequent, expected failures, not as a default because exceptions are assumed slow.
 - When not to apply: single-threaded code, high failure rates, or exceptions-disabled builds change the constants; measure your own regime.
+
+## CPP-20: The allocator frame benchmark: new, malloc, calloc, pmr, arena
+- Source: [ZII and Arena Allocators in C++: Zero Is Initialization, Benchmarked, Pavel Guzenfeld](https://pavelguzenfeld.com/posts/cpp-zii-arena-allocator/) (primary measurement, reproduced on Compiler Explorer)
+- Context: One frame of a scratch arena: 1,000 32-byte Detection structs allocated, two fields written, all released; GCC 14.4 at -O2 -std=c++23, an i7-12700H pinned to one core, nanobench, median of three runs.
+- Problem: Per-object new/delete pays the general-purpose allocator's costs (lock, search, metadata) plus a destructor call per object, even when the whole group shares one lifetime.
+- Change: Same frame measured five ways: new/delete, malloc/free, calloc/free, hand-rolled arena_push/arena_reset (with and without zeroing), and the standard pmr::monotonic_buffer_resource over a fixed buffer.
+- Measured result: per object: malloc/free 7.7 ns, new/delete 9.8 ns, calloc/free 9.2 ns, arena 0.8 ns (9.6x vs malloc), zeroed arena 0.9 ns (zeroing costs about 0.13 ns), pmr::monotonic_buffer_resource 2.0 ns (3.8x vs malloc, 2.5x slower than the hand-rolled arena). On Compiler Explorer's shared machines the arena led by about 4x; the ordering held. Caveats noted by the author: single thread, one size class, warm per-thread cache, the best case for malloc; none of the worse cases help malloc.
+- Transferable rule: Measure the allocator against the workload's lifetime shape: group lifetimes make the bump allocator about an order of magnitude cheaper per object; the standard library resource is a portable middle point.
+- When not to apply: mixed sizes, multiple threads, and fragmented heaps are harder for malloc than for the arena, but individual-free workloads still require the general allocator or a pool.
