@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: 65c633563d918b0f3ede35714fa980324c130837)# Code Improvement Corpus
+successfully downloaded text file (SHA: a2163fe78ff1a348751659d9c9a2bb23ece5e365)successfully downloaded text file (SHA: 65c633563d918b0f3ede35714fa980324c130837)# Code Improvement Corpus
 
 Real-world, source-backed cases of software being made measurably better: faster, leaner, safer, cheaper. The raw material for a book on *how to program better* and *how to choose the best way and when*.
 
@@ -48,4 +48,4 @@ Source types: engineering blogs, conference talks, official release notes, post-
 
 ## Status
 
-Seed set gathered 2026-12-02; sweeps through 2026-12-02 brought the corpus past 115 cases; targeted decision-point grounding hunts (2026-12-11) brought it past 128, each new case keyed to a thin decision point; rounds 6-13 (2026-12-11/12) lifted it past 139 and five volumes have manuscripts started (Python 11 chapters + front matter, C, Rust, Java, and C++ chapter 01 each). Book shape decided 2026-12-02: multi-volume (one volume per language, Feynman-spirited, "all the ways and which when" per capability), with decision-points.md as the per-volume skeleton. Toolchain decided 2026-12-02: Markdown chapters + Quarto book project + a Python build script (build.py); FORMAT.md is the binding standard (chapter arc, SVG and math rules, build contract).
+Seed set gathered 2026-12-02; sweeps through 2026-12-02 brought the corpus past 115 cases; targeted decision-point grounding hunts (2026-12-11) brought it past 128, each new case keyed to a thin decision point; rounds 6-14 (2026-12-11/12) lifted it past 142 and six volumes have manuscripts started (Python 11 chapters + front matter; C, Rust, Java, C++, and JavaScript chapter 01 each). Book shape decided 2026-12-02: multi-volume (one volume per language, Feynman-spirited, "all the ways and which when" per capability), with decision-points.md as the per-volume skeleton. Toolchain decided 2026-12-02: Markdown chapters + Quarto book project + a Python build script (build.py); FORMAT.md is the binding standard (chapter arc, SVG and math rules, build contract).
