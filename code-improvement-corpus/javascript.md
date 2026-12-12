@@ -1,4 +1,4 @@
-# JavaScript cases
+successfully downloaded text file (SHA: 46823d672d501ad593b4c4467f147f329df76fa5)# JavaScript cases
 
 ## JS-01: Writing JavaScript the V8 optimizer can keep optimized
 - Source: [Writing JavaScript that V8 can actually optimize](https://dev.to/dre-drey/writing-javascript-that-v8-can-actually-optimize-3en3) (secondary); deeper background: [A deep dive into the inner workings of JavaScript engines](https://www.audreydoyen.com/blog/en/js-engines-and-v8-en) (secondary)
@@ -114,3 +114,11 @@
 - Measured result: "The install size is less than half of v4"; the package went from multiple dependencies to zero.
 - Transferable rule: For DP-JS-2, ESM is where the ecosystem's distribution wins are landing (tree-shaking, bundling, smaller installs); libraries that go ESM-only do so deliberately, with major-version bumps and migration notes - the DP-JS-2 decision rule (new code ESM) is what this looks like in practice.
 - When not to apply: Consumers pinned to old Node or CJS-only toolchains can stay on the previous major, which is exactly why the release says so.
+
+## JS-15: The V8 campaign that made async/await cheap
+- Source: [Faster async functions and promises, V8 blog](https://v8.dev/blog/fast-async) (primary, by the V8 team, with benchmarks)
+- Context: The engine-level campaign between V8 v5.5 (Node 7) and V8 v6.8 (Node 10) to make promises and async functions fast.
+- Problem: Async code had a reputation for being slow; per-`await` overhead was real: two extra promise allocations and at least three microtask ticks per await, per the then-current specification.
+- Change: TurboFan, the Orinoco GC, and two specification-level fixes: reuse the awaited promise instead of wrapping it (three microticks to one), and drop the internal throwaway promise.
+- Measured result: Promise.all improved 8x between Node 7 and Node 10; promise-heavy HTTP middleware frameworks served measurably more requests per second; after the optimization async/await outperforms hand-written promise chains.
+- Transferable rule: The overhead of a language abstraction is a dated fact, not a law; engines and specs move. The shape you express (how many operations run at once) is a different cost, and no engine will fix it for you.
