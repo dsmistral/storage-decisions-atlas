@@ -1,4 +1,4 @@
-# HTML/CSS/Web platform cases
+successfully downloaded text file (SHA: 107cd6900bb8db5d0f37b9af45004b78dfaea16b)# HTML/CSS/Web platform cases
 
 ## WEB-01: Vodafone: 31% better LCP, 8% more sales
 - Source: [Vodafone: A 31% improvement in LCP increased sales by 8%](https://web.dev/case-studies/vodafone) (primary)
@@ -241,3 +241,11 @@
 - Measured result: When finding information on a lengthy page, 67.7% navigate headings first (1,047 of 1,568), vs 13.9% using Find, 8.1% reading through, 7.1% links, 3.2% landmarks; advanced users head-navigate at 76% vs beginners at 41%; 25.6% always/often use landmarks when present, but only 3.2% use them as the primary finding method; heading levels: 52.8% call them "very useful", 32.9% "somewhat useful".
 - Transferable rule: For DP-WEB-3, the priority order is measurable: a correct heading hierarchy is the highest-value semantic markup, landmark/sectioning elements are secondary but used when present, and div-soup forfeits the primary navigation mechanism.
 - When not to apply: Survey answers describe stated behavior of a self-selected sample; pair with usability testing on your own audience (WEB-16's engagement numbers show the business side of the same structure).
+
+## WEB-31: Is CSS Grid really slower than Flexbox? Measured
+- Source: [Is CSS Grid really slower than Flexbox?, Ben Frain](https://benfrain.com/is-css-grid-really-slower-than-flexbox/) (primary measurement, test files published)
+- Context: The long-standing folk rule that grid layout is slower than flexbox, tested head to head on the same component.
+- Problem: Teams inherit layout-method dogma ("grid is slow") without measuring their own scenario.
+- Change: 200 elements (each with a nested icon element), the identical component authored once with flexbox and once with grid (including grid-side width computation via minmax), first-paint timings via the PerformanceObserver paint API over 20+ refreshes in Chrome 127 and Safari 17.6.
+- Measured result: Chrome 127: grid 52.75 ms average vs flex 54.84 ms (grid slightly faster). Safari 17.6: flex 14.6 ms vs grid 18.25 ms (flex faster). The two engines disagree; both deltas are small.
+- Transferable rule: Rendering performance does not pick the layout method; dimensionality does. Test CSS performance dogma against your own scenario before inheriting it.
