@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: f9736670d0303f89ae77388db0ee9282431daa87)successfully downloaded text file (SHA: 6b066fd39e66753ebd0a8e3fa454b6feb1eddc13)successfully downloaded text file (SHA: b7e276544368f72449deb5f91a1213f31dbd832d)successfully downloaded text file (SHA: 12f558b0e41fc2e0fbf700595553e738fbc17954)successfully downloaded text file (SHA: 24e342736c175144226c5cfa98ded26d3fc2cbe2)successfully downloaded text file (SHA: 3cae3e91f5365afa151ae11059046b55960d82a7)successfully downloaded text file (SHA: aae7a6b5d3f190ea5584443dedcb438050943a97)successfully downloaded text file (SHA: b7765dfdbc50231a009c68a6515dd1a48c86def0)# Language decision points: all the ways, and which when
+successfully downloaded text file (SHA: b2bf5c3636c1da7d1777c4d9f95fd3506a25e86b)successfully downloaded text file (SHA: f9736670d0303f89ae77388db0ee9282431daa87)successfully downloaded text file (SHA: 6b066fd39e66753ebd0a8e3fa454b6feb1eddc13)successfully downloaded text file (SHA: b7e276544368f72449deb5f91a1213f31dbd832d)successfully downloaded text file (SHA: 12f558b0e41fc2e0fbf700595553e738fbc17954)successfully downloaded text file (SHA: 24e342736c175144226c5cfa98ded26d3fc2cbe2)successfully downloaded text file (SHA: 3cae3e91f5365afa151ae11059046b55960d82a7)successfully downloaded text file (SHA: aae7a6b5d3f190ea5584443dedcb438050943a97)successfully downloaded text file (SHA: b7765dfdbc50231a009c68a6515dd1a48c86def0)# Language decision points: all the ways, and which when
 
 The per-volume skeleton. Each entry is a capability where a language offers several ways; the volumes teach all of them, then which to choose when, then connect to real-world cases in this corpus. This file is the inventory of decision points with guidance sources; it grows as the volumes are drafted.
 
@@ -94,7 +94,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: callbacks (error-first), promises (composable, then/catch), async/await (sync-looking), event emitters, streams.
 - Decision rule: async/await for top-down logic; promises for concurrency combinators (all/race/allSettled); raw callbacks only at the lowest level or for event subscriptions.
 - Guidance: [Using promises, MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises), [How to use promises, MDN Learn](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Promises)
-- Corpus grounding: JS-01 (what the optimizer can keep optimized), JS-02 (move work off the JS thread)
+- Corpus grounding: JS-15 (V8: await was 3 microticks, now 1, Promise.all 8x, await beats hand-written chains), JS-16 (unbounded Promise.all crashed a migration; 10K ops: 2 min/1.2 GB vs 8 min/200 MB vs 6 min/50 MB), JS-17 (async_hooks empty hook: +69% doxbee, ~2x wikipedia, hapi -33% req/s), JS-01 (optimizer), JS-02 (JS thread budget)
 
 ## HTML/CSS volume
 
