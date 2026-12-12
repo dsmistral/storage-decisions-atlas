@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: f1cd6cd99b219e80e4f449eb82d5f213cc4ff3f9)successfully downloaded text file (SHA: 46823d672d501ad593b4c4467f147f329df76fa5)# JavaScript cases
+successfully downloaded text file (SHA: 0ba7a7f0997072d69a01c16148a31fa5fd4d1cf8)successfully downloaded text file (SHA: f1cd6cd99b219e80e4f449eb82d5f213cc4ff3f9)successfully downloaded text file (SHA: 46823d672d501ad593b4c4467f147f329df76fa5)# JavaScript cases
 
 ## JS-01: Writing JavaScript the V8 optimizer can keep optimized
 - Source: [Writing JavaScript that V8 can actually optimize](https://dev.to/dre-drey/writing-javascript-that-v8-can-actually-optimize-3en3) (secondary); deeper background: [A deep dive into the inner workings of JavaScript engines](https://www.audreydoyen.com/blog/en/js-engines-and-v8-en) (secondary)
@@ -131,3 +131,11 @@ successfully downloaded text file (SHA: f1cd6cd99b219e80e4f449eb82d5f213cc4ff3f9
 - Measured result: 10,000 operations: unbounded Promise.all 2 min but 1.2 GB of in-flight promises; cap of 10: 8 min, 200 MB; batched loops of 100: 6 min, 50 MB. Batching beat the small cap on both time and memory.
 - Transferable rule: Promise.all is for small, independent, non-shared targets. When N is large or the target is shared, the concurrency cap is a design decision: write it in code (batching or a limiter), do not let the syntax default it to N.
 - When not to apply: small N against distinct targets; there, Promise.all is exactly right and capping just adds latency.
+
+## JS-17: The async_hooks tax, quantified
+- Source: [async-hooks-performance-impact, GitHub (Benedikt Meurer)](https://github.com/bmeurer/async-hooks-performance-impact) (primary, benchmark code and README results)
+- Context: The Node.js diagnostics debate (nodejs/diagnostics#124) over the cost of async_hooks, measured by a V8 team member using the Bluebird benchmarks and the Wikipedia stream benchmark, Node 8.9.4 and 9.4.0.
+- Problem: Observability tooling (tracers, APMs, log correlation) hooks every async resource; nobody had isolated what even a no-op hook costs.
+- Change: Run promise-heavy benchmarks with no hook, with an empty init hook that does nothing, and with all hooks (init, before, after, destroy, promiseResolve).
+- Measured result: An empty init hook alone: doxbee 226 to 383 ms (+69 percent), parallel 924 to 1,380 ms (+49 percent), Wikipedia 993 to 2,025 ms (~2x). All hooks slightly worse (440/1,488/2,109 ms). A real framework (hapi) served 6,027 vs 9,024 req/s with the hook, about a third less throughput.
+- Transferable rule: Instrumentation over async code is not free: its cost scales with async volume, which is exactly the hot path. Measure tracer overhead in production-like load before adopting one, and revisit the measurement when the runtime changes.
