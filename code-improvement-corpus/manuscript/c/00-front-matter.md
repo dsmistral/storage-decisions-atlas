@@ -1,4 +1,4 @@
----
+successfully downloaded text file (SHA: 8440bc3e3fd8de7916198d2ad98e8e9a4358b554)---
 title: "The C Volume"
 number: 0
 description: "All the ways, and which to choose when."
@@ -36,3 +36,6 @@ Decision points carry DP-* IDs from the corpus inventory
 | Symbol | Meaning |
 | --- | --- |
 | $k$ | number of resources a function must release |
+| $N$ | number of allocations in one group-lifetime span (frame, request, parse) |
+| $C_{malloc}$, $C_{free}$ | cost of one heap allocation / release (lock, search, metadata) |
+| $C_{bump}$, $C_{reset}$ | cost of one arena allocation / one bulk reset |

@@ -1,4 +1,4 @@
-project:
+successfully downloaded text file (SHA: ecfdb703e7135caadeb635fbddded4e8852c6635)project:
   type: book
 
 book:
@@ -6,6 +6,7 @@ book:
   chapters:
     - 00-front-matter.md
     - 01-failure-reporting.md
+    - 02-allocation.md
 
 format:
   html:
