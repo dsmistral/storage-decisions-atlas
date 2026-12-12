@@ -1,4 +1,4 @@
-# C cases
+successfully downloaded text file (SHA: 0c39f73ec9b19eaee43b4a0db2cdf6a1e1a55841)# C cases
 
 ## C-01: Half of curl's vulnerabilities are C mistakes
 - Source: [half of curl's vulnerabilities are C mistakes](https://daniel.haxx.se/blog/2021/03/09/half-of-curls-vulnerabilities-are-c-mistakes/) (primary)
@@ -95,3 +95,12 @@
 - Change: None in this case; this is the measurement side: CVE counts and severity distributions per major version line, from the official advisory list.
 - Measured result: The analysis compares CVE counts and severities across 1.0.2/1.1.1/3.x (figures at the source); interpret with care since 3.x is younger and its advisory cadence differs.
 - Transferable rule: After a big refactor, go back and measure the bug curve against the old era, with the caveats stated; without that loop, architectural claims stay unfalsifiable (DG-11's spirit applied to security).
+
+## C-13: Arena allocator vs malloc/free, measured at a million allocations
+- Source: [Memory Magic Part 2: The Arena Allocator, Andre Leite](https://andreleite.com/posts/2025/nstl/virtual-memory-arena-allocator/) (primary measurement, implementation shown in the post)
+- Context: A stress benchmark on an M4 Pro: 1 million small, randomly-sized objects allocated, then all released; virtual-memory-backed arena (reserve, commit on demand, reset).
+- Problem: General-purpose allocators pay for flexibility (lock, free-list search, per-block metadata) on every allocation, even when the workload's lifetimes come in groups.
+- Change: Compare malloc/free per object against an arena: large upfront block, pointer-bump allocation, single reset to release everything; scoped arenas for nested lifetimes.
+- Measured result: malloc about 8.77 ms to allocate and about 15.07 ms to free; arena about 0.84 ms to allocate (10.44x faster) and about 42 ns to reset (roughly 358,000x faster). The post also argues the lifetime-grouping "limitation" is the feature: it structurally removes use-after-free and leak classes for that data.
+- Transferable rule: When a set of objects is born together and dies together, replace N individual release decisions with one reset; the general allocator is serving a need most call sites do not have.
+- When not to apply: objects with genuinely independent lifetimes (caches, long-lived shared structures) still need the heap with a documented owner.
