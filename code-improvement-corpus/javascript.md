@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: 46823d672d501ad593b4c4467f147f329df76fa5)# JavaScript cases
+successfully downloaded text file (SHA: f1cd6cd99b219e80e4f449eb82d5f213cc4ff3f9)successfully downloaded text file (SHA: 46823d672d501ad593b4c4467f147f329df76fa5)# JavaScript cases
 
 ## JS-01: Writing JavaScript the V8 optimizer can keep optimized
 - Source: [Writing JavaScript that V8 can actually optimize](https://dev.to/dre-drey/writing-javascript-that-v8-can-actually-optimize-3en3) (secondary); deeper background: [A deep dive into the inner workings of JavaScript engines](https://www.audreydoyen.com/blog/en/js-engines-and-v8-en) (secondary)
@@ -122,3 +122,12 @@ successfully downloaded text file (SHA: 46823d672d501ad593b4c4467f147f329df76fa5
 - Change: TurboFan, the Orinoco GC, and two specification-level fixes: reuse the awaited promise instead of wrapping it (three microticks to one), and drop the internal throwaway promise.
 - Measured result: Promise.all improved 8x between Node 7 and Node 10; promise-heavy HTTP middleware frameworks served measurably more requests per second; after the optimization async/await outperforms hand-written promise chains.
 - Transferable rule: The overhead of a language abstraction is a dated fact, not a law; engines and specs move. The shape you express (how many operations run at once) is a different cost, and no engine will fix it for you.
+
+## JS-16: The 8-hour migration: unbounded Promise.all vs capped and batched
+- Source: [Optimizing Async Operations: When Promise.all Destroys Your Performance, dev.to (Alex Aslam)](https://dev.to/alex_aslam/optimizing-async-operations-when-promiseall-destroys-your-performance-and-when-to-use-loops-35bo) (secondary)
+- Context: A database migration script over 50,000 records, written with one elegant line of modern async code.
+- Problem: await Promise.all(records.map(processRecord)) set the concurrency to N = 50,000; the database crashed under 500 concurrent connections and the script took 8 hours.
+- Change: Three fixes, each deciding the concurrency shape explicitly: a concurrency cap (p-limit), Promise.allSettled so one failure does not kill the batch, and streaming with for-await-of instead of loading 500 MB into memory.
+- Measured result: 10,000 operations: unbounded Promise.all 2 min but 1.2 GB of in-flight promises; cap of 10: 8 min, 200 MB; batched loops of 100: 6 min, 50 MB. Batching beat the small cap on both time and memory.
+- Transferable rule: Promise.all is for small, independent, non-shared targets. When N is large or the target is shared, the concurrency cap is a design decision: write it in code (batching or a limiter), do not let the syntax default it to N.
+- When not to apply: small N against distinct targets; there, Promise.all is exactly right and capping just adds latency.
