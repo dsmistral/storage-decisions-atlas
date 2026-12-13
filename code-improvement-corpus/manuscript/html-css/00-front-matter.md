@@ -42,3 +42,6 @@ Decision points carry DP-* IDs from the corpus inventory
 | $\text{impact}_i$ | viewport fraction affected by shift $i$ |
 | $\text{distance}_i$ | shift distance as a fraction of the viewport's largest dimension |
 | $d$ | dimensionality of a layout problem: 1 (a line of items) or 2 (rows and columns) |
+| $S(u)$ | rendered size as a function of the user's root font-size multiplier $u$ |
+| $u$ | user root font-size multiplier (1 by default) |
+| $k$ | the design size of a value, before any user preference is applied |

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 400" font-family="Helvetica, Arial, sans-serif">
+  <title>Sizing units: what each resolves against, and the measured user-preference population</title>
+  <desc>Two panels. Left: what each CSS length unit resolves against, root element font size for rem, parent font size for em, viewport for vh and vw, the zero glyph for ch, nothing user-controlled for px. Right: bar comparison showing 3.08 percent of Internet Archive visitors browse at a non-default root font size, larger than several individual browser market shares teams routinely support.</desc>
+
+  <!-- panel frames -->
+  <rect x="16" y="14" width="392" height="252" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="432" y="14" width="392" height="252" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="212" y="38" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">What each unit resolves against</text>
+  <text x="628" y="38" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">The population px ignores (WEB-33)</text>
+
+  <!-- left: unit resolution table -->
+  <text x="36" y="70" font-size="12" font-weight="bold" fill="#334155">rem</text>
+  <text x="90" y="70" font-size="11" fill="#555">root element font size = the user's preference</text>
+  <rect x="36" y="60" width="352" height="18" rx="3" fill="#dcfce7" stroke="#15803d" fill-opacity="0.25"/>
+  <text x="36" y="96" font-size="12" font-weight="bold" fill="#334155">em</text>
+  <text x="90" y="96" font-size="11" fill="#555">parent's computed font size (compounds on nesting)</text>
+  <text x="36" y="122" font-size="12" font-weight="bold" fill="#334155">px</text>
+  <text x="90" y="122" font-size="11" fill="#555">absolute CSS pixel; ignores the font-size preference</text>
+  <rect x="36" y="112" width="352" height="18" rx="3" fill="#fee2e2" stroke="#b91c1c" fill-opacity="0.25"/>
+  <text x="36" y="148" font-size="12" font-weight="bold" fill="#334155">vh / vw</text>
+  <text x="90" y="148" font-size="11" fill="#555">viewport height / width (mobile chrome caveat)</text>
+  <text x="36" y="174" font-size="12" font-weight="bold" fill="#334155">ch</text>
+  <text x="90" y="174" font-size="11" fill="#555">width of the "0" glyph; character-count targets</text>
+  <text x="212" y="212" text-anchor="middle" font-size="11" fill="#555">green rows honor the user's font-size preference;</text>
+  <text x="212" y="230" text-anchor="middle" font-size="11" fill="#555">the red row is the one that silently overrides it</text>
+  <text x="212" y="254" text-anchor="middle" font-size="10" font-style="italic" fill="#555">browser zoom scales everything, px included: the gap is the preference, not zoom</text>
+
+  <!-- right: bars -->
+  <text x="452" y="72" font-size="12" fill="#334155">Internet Archive visitors, measured root font size</text>
+  <rect x="452" y="86" width="14" height="26" rx="3" fill="#fee2e2" stroke="#b91c1c"/>
+  <text x="476" y="104" font-size="11" fill="#7f1d1d">non-default font size: 3.08%</text>
+  <rect x="452" y="126" width="9" height="26" rx="3" fill="#cbd5e1" stroke="#64748b"/>
+  <text x="476" y="144" font-size="11" fill="#475569">Internet Explorer market share (for scale)</text>
+  <rect x="452" y="166" width="8" height="26" rx="3" fill="#cbd5e1" stroke="#64748b"/>
+  <text x="476" y="184" font-size="11" fill="#475569">Edge market share (for scale)</text>
+  <rect x="452" y="206" width="7" height="26" rx="3" fill="#cbd5e1" stroke="#64748b"/>
+  <text x="476" y="224" font-size="11" fill="#475569">Opera Mini market share (for scale)</text>
+  <text x="628" y="254" text-anchor="middle" font-size="10" font-style="italic" fill="#555">bars illustrative of the reported ranking; the 3.08% figure is the measurement</text>
+
+  <!-- bottom strip -->
+  <text x="20" y="300" font-size="13" font-weight="bold" fill="#1e293b">The rule in one line</text>
+  <text x="20" y="324" font-size="12" fill="#334155">type and spacing that should track the user: rem; component-relative: em; must-not-scale (hairlines, shadows): px, documented;</text>
+  <text x="20" y="344" font-size="12" fill="#334155">full-viewport composition: vh/vw; character-count targets: ch; container fractions: %</text>
+  <text x="20" y="376" font-size="11" fill="#7f1d1d">Study conclusion (WEB-33): support the preference, or make a conscious, documented decision not to</text>
+</svg>

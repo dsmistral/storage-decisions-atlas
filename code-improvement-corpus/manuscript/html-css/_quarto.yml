@@ -6,6 +6,7 @@ book:
   chapters:
     - 00-front-matter.md
     - 01-page-layout.md
+    - 02-sizing-units.md
 
 format:
   html:
