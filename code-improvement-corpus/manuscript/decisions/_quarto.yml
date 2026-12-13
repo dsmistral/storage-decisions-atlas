@@ -8,6 +8,7 @@ book:
     - 01-rewrite-or-improve.md
     - 02-gc-ladder.md
     - 03-database-ladder.md
+    - 04-cache-bet.md
 
 format:
   html:

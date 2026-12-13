@@ -51,3 +51,7 @@ cases behind them carry per-language case IDs.
 | $C_{\text{read}}(I)$ | read cost given the index set $I$ |
 | $C_{\text{idx}}$ | per-write cost added by one index |
 | $C_{\text{base}}$ | per-write cost before any index |
+| $h$ | cache hit rate |
+| $C_{\text{rt}}$ | round-trip cost of one cache operation |
+| $C_{\text{recompute}}$ | cost of computing the value without the cache |
+| $C_{\text{fill}}$ | cost of writing a missed value back into the cache |
