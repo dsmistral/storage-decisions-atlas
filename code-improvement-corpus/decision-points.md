@@ -58,7 +58,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: raw owning pointers (legacy/dangerous), unique_ptr (sole owner), shared_ptr + weak_ptr (shared ownership), references/views (non-owning).
 - Decision rule: default to unique_ptr; shared_ptr only for genuinely shared lifetimes (and break cycles with weak_ptr); raw pointers only as non-owning views; document ownership at every boundary.
 - Guidance: [C++ Core Guidelines (R rules for pointers)](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines), [C++ Core Guidelines: Rules for Smart Pointers, modernescpp](https://www.modernescpp.com/index.php/c-core-guidelines-rules-to-smart-pointers/)
-- Corpus grounding: C-09 (MiraclePtr: what happens when ownership discipline is enforced mechanically), C-05 (the bug classes this prevents)
+- Corpus grounding: CPP-21 (measured: atomic refcount traffic per copy 3,616us vs 2us over 1M calls, make_shared halves allocations 200,003 to 100,003, cycle leak fixed by weak_ptr, make_shared+weak_ptr fused-memory caveat), C-09 (MiraclePtr: mechanical ownership enforcement), C-05 (the bug classes this prevents)
 
 ## Rust volume
 
