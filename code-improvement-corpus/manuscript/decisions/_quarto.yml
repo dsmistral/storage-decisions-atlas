@@ -1,4 +1,4 @@
-project:
+successfully downloaded text file (SHA: c3b58e95a6452f0a25d04cfdfc62d52ba1e808e4)project:
   type: book
 
 book:
@@ -6,6 +6,7 @@ book:
   chapters:
     - 00-front-matter.md
     - 01-rewrite-or-improve.md
+    - 02-gc-ladder.md
 
 format:
   html:

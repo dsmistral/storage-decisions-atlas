@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" width="800" height="340" role="img">
+  <title>The four-rung allocation and GC improvement ladder</title>
+  <desc>A ladder drawn bottom to top with four rungs: allocate less (Twitter doctrine), reshape layout and lifetime (Instagram pinning), tune or replace the collector (Netflix generational ZGC), leave GC behind (Discord Go to Rust). An arrow on the left shows the cost of intervention rising with each rung, and a note marks that most of the throughput win sits on the first two rungs.</desc>
+  <rect x="0" y="0" width="800" height="340" fill="#ffffff"/>
+  <text x="400" y="24" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold">The allocation/GC ladder (DG-02): climb only as far as the measurements say</text>
+
+  <!-- cost arrow -->
+  <line x1="70" y1="290" x2="70" y2="60" stroke="#cc3333" stroke-width="2"/>
+  <polygon points="70,60 65,70 75,70" fill="#cc3333"/>
+  <text x="58" y="180" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#cc3333" transform="rotate(-90 58 180)">cost of intervention</text>
+
+  <!-- Rung 4 -->
+  <rect x="120" y="70" width="620" height="48" fill="#fbe9e9" stroke="#cc3333" stroke-width="1.5"/>
+  <text x="140" y="90" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#7a2020">Rung 4: leave GC behind</text>
+  <text x="140" y="106" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#555">a pause profile no collector achieves; the rewrite gate of chapter 01 applies</text>
+  <text x="720" y="90" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#7a2020">RS-01: Discord, Go to Rust</text>
+
+  <!-- Rung 3 -->
+  <rect x="120" y="130" width="620" height="48" fill="#fdf3e3" stroke="#e08000" stroke-width="1.5"/>
+  <text x="140" y="150" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#7a4a00">Rung 3: tune or replace the collector</text>
+  <text x="140" y="166" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#555">attacks the pause tail and C_cycle; fleet-wide blast radius</text>
+  <text x="720" y="150" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#7a4a00">JV-01: Netflix generational ZGC</text>
+
+  <!-- Rung 2 -->
+  <rect x="120" y="190" width="620" height="48" fill="#eef6ee" stroke="#4a8a5a" stroke-width="1.5"/>
+  <text x="140" y="210" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#2d5c2d">Rung 2: reshape layout and lifetime</text>
+  <text x="140" y="226" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#555">what objects are and how long they live changes scan and copy costs</text>
+  <text x="720" y="210" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#2d5c2d">PY-01: Instagram pinning; PY-04 slots</text>
+
+  <!-- Rung 1 -->
+  <rect x="120" y="250" width="620" height="48" fill="#e6f2e6" stroke="#2a7f4f" stroke-width="1.5"/>
+  <text x="140" y="270" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1d4a1d">Rung 1: allocate less</text>
+  <text x="140" y="286" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#555">f_GC is proportional to the allocation rate A: remove churn, halve the work</text>
+  <text x="720" y="270" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#1d4a1d">JV-03: Twitter doctrine</text>
+
+  <text x="400" y="322" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#555">DG-02: most teams should stop at rungs 1 and 2; rung 4 requires a named structural limit (chapter 01, gate 2)</text>
+</svg>

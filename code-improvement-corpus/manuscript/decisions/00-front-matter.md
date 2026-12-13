@@ -1,4 +1,4 @@
----
+successfully downloaded text file (SHA: 38a26495d2037d250c0456f078dfa9d95ba0a5ca)---
 title: "The Decisions Volume"
 number: 0
 description: "The cross-cutting decisions: which way and when, proven across languages."
@@ -43,3 +43,7 @@ cases behind them carry per-language case IDs.
 | $g$ | rate at which the legacy system keeps growing |
 | $r$ | rate at which the rewrite ships capability |
 | $t_{\text{parity}}$ | time until the rewrite replaces the legacy system |
+| $A$ | allocation rate (bytes per second) |
+| $G$ | young-generation size (bytes collected per minor cycle) |
+| $C_{cycle}$ | cost of one minor collection |
+| $f_{GC}$ | GC time as a fraction of runtime |
