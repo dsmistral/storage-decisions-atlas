@@ -41,3 +41,6 @@ Decision points carry DP-* IDs from the corpus inventory
 | $c$ | the concurrency cap: how many operations run at once |
 | $T_{op}$ | duration of one operation |
 | $T_{\text{wall}}$ | wall-clock time of the whole workload |
+| $B_{\text{ship}}$ | bytes actually shipped to the client |
+| $B_{\text{used}}$ | bytes the program's live paths execute |
+| $B_{\text{dead}}$ | bytes carried along but never run |

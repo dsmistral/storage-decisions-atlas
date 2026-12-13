@@ -6,6 +6,7 @@ book:
   chapters:
     - 00-front-matter.md
     - 01-asynchrony.md
+    - 02-module-systems.md
 
 format:
   html:
