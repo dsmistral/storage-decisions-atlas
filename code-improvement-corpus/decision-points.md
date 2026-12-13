@@ -108,7 +108,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: px (absolute), em (relative to element), rem (relative to root), vh/vw (viewport), ch (character width), %.
 - Decision rule: rem for type scale and spacing (user-zoom friendly), px only for hairlines/shadows, viewport units for full-screen composition, em for component-relative padding.
 - Guidance: [CSS Units: when to use rem, em, px, freecodecamp](https://www.freecodecamp.org/news/css-units-when-to-use-each-one/), [CSS Units Guide, Saeloun](https://blog.saeloun.com/2024/07/22/css-units/)
-- Corpus grounding: WEB-18 (font metrics and fallbacks), WEB-03 (stable geometry)
+- Corpus grounding: WEB-33 (measured: 3.08% of Internet Archive users at a non-default root font size, the population px sizing excludes), WEB-18 (font metrics and fallbacks), WEB-03 (stable geometry); rationale: Comeau rem-vs-px decision model (should the value track the user type scale?)
 
 ### DP-WEB-3: Markup semantics: div vs section vs article vs nav
 - The ways: generic div/span vs landmark/sectioning elements (header, nav, main, article, section, aside, footer) vs lists/tables used correctly.
