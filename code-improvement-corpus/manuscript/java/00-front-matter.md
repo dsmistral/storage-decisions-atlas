@@ -36,3 +36,5 @@ Decision points carry DP-* IDs from the corpus inventory
 | Symbol | Meaning |
 | --- | --- |
 | $s_{\text{stack}}$ | memory reserved per thread for its stack |
+| $n$ | iteration count of an accumulation loop |
+| $c$ | per-character copy cost inside the string-building cost model |
