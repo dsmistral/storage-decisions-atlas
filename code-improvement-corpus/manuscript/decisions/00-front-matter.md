@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: 38a26495d2037d250c0456f078dfa9d95ba0a5ca)---
+---
 title: "The Decisions Volume"
 number: 0
 description: "The cross-cutting decisions: which way and when, proven across languages."
@@ -47,3 +47,7 @@ cases behind them carry per-language case IDs.
 | $G$ | young-generation size (bytes collected per minor cycle) |
 | $C_{cycle}$ | cost of one minor collection |
 | $f_{GC}$ | GC time as a fraction of runtime |
+| $R$, $W$ | read and write counts across a workload |
+| $C_{\text{read}}(I)$ | read cost given the index set $I$ |
+| $C_{\text{idx}}$ | per-write cost added by one index |
+| $C_{\text{base}}$ | per-write cost before any index |
