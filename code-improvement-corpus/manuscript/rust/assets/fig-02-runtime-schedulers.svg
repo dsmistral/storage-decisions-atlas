@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" width="800" height="340" role="img">
+  <title>Scheduler designs: global work stealing versus per-core queues with a LIFO slot</title>
+  <desc>Left: the old design, four workers all reaching into one global run queue, with contended atomics and tasks hopping between threads. Right: the redesigned scheduler, one run queue per core with a backup injector feeding empty queues, and a LIFO slot for message-passing wake-ups so the common handoff is cache-local.</desc>
+  <rect x="0" y="0" width="800" height="340" fill="#ffffff"/>
+  <text x="400" y="24" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold">Where the 10x came from: scheduling overhead is the program (case RS-12)</text>
+
+  <!-- Old design -->
+  <text x="200" y="50" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold">Before: one global queue, contended</text>
+  <rect x="120" y="66" width="160" height="44" fill="#f2c9c9" stroke="#c33" stroke-width="1.5"/>
+  <text x="200" y="93" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#7a2020">global run queue (mutex)</text>
+  <rect x="70" y="150" width="90" height="36" fill="#dbe9ff" stroke="#4a7fbf"/>
+  <text x="115" y="172" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#2d5c8a">worker 1</text>
+  <rect x="170" y="150" width="90" height="36" fill="#dbe9ff" stroke="#4a7fbf"/>
+  <text x="215" y="172" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#2d5c8a">worker 2</text>
+  <rect x="270" y="150" width="90" height="36" fill="#dbe9ff" stroke="#4a7fbf"/>
+  <text x="315" y="172" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#2d5c8a">worker 3</text>
+  <line x1="120" y1="140" x2="200" y2="114" stroke="#c33" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="205" y1="140" x2="200" y2="114" stroke="#c33" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="300" y1="140" x2="220" y2="114" stroke="#c33" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="200" y="215" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#555">every pop steals from everyone:</text>
+  <text x="200" y="231" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#555">atomic contention, cache-cold tasks</text>
+
+  <!-- New design -->
+  <text x="590" y="50" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold">After: per-core queues + LIFO slot</text>
+  <rect x="452" y="66" width="120" height="34" fill="#e6f2e6" stroke="#4a8a5a"/>
+  <text x="512" y="87" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#2d5c2d">global injector (backup)</text>
+  <rect x="452" y="150" width="86" height="36" fill="#e6f2e6" stroke="#4a8a5a"/>
+  <text x="495" y="168" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#2d5c2d">core 1 queue</text>
+  <text x="495" y="181" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#2d5c2d">+ LIFO slot</text>
+  <rect x="556" y="150" width="86" height="36" fill="#e6f2e6" stroke="#4a8a5a"/>
+  <text x="599" y="168" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#2d5c2d">core 2 queue</text>
+  <text x="599" y="181" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#2d5c2d">+ LIFO slot</text>
+  <rect x="660" y="150" width="86" height="36" fill="#e6f2e6" stroke="#4a8a5a"/>
+  <text x="703" y="168" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#2d5c2d">core 3 queue</text>
+  <text x="703" y="181" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#2d5c2d">+ LIFO slot</text>
+  <line x1="500" y1="104" x2="495" y2="146" stroke="#4a8a5a" stroke-width="1.5"/>
+  <line x1="524" y1="104" x2="599" y2="146" stroke="#4a8a5a" stroke-width="1.5"/>
+  <text x="590" y="215" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#555">common case: cache-local handoff;</text>
+  <text x="590" y="231" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#555">injector only when a queue empties</text>
+
+  <text x="400" y="278" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#333">About 10x on affected benchmarks; same futures, different scheduler (case RS-12)</text>
+  <text x="400" y="300" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#555">mechanical sympathy (JV-06) applied to a runtime</text>
+</svg>

@@ -1,4 +1,4 @@
-project:
+successfully downloaded text file (SHA: 66dccb97cf9e65baa94684d5113d08c06f6a0942)project:
   type: book
 
 book:
@@ -6,6 +6,7 @@ book:
   chapters:
     - 00-front-matter.md
     - 01-string-types.md
+    - 02-async-runtime.md
 
 format:
   html:

@@ -1,4 +1,4 @@
----
+successfully downloaded text file (SHA: 6423af3725add266efcf015c6f87c5de62ecb817)---
 title: "The Rust Volume"
 number: 0
 description: "All the ways, and which to choose when."
@@ -37,3 +37,5 @@ Decision points carry DP-* IDs from the corpus inventory
 | --- | --- |
 | $N$ | number of live values (strings, entries) |
 | $\overline{L}$ | mean length of the strings |
+| $C_{work}$ | work per async task, excluding scheduling |
+| $C_{sched}$ | per-task scheduling overhead charged by the runtime |
