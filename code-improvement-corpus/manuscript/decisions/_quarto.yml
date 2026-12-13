@@ -9,6 +9,7 @@ book:
     - 02-gc-ladder.md
     - 03-database-ladder.md
     - 04-cache-bet.md
+    - 05-memory-safety-ladder.md
 
 format:
   html:

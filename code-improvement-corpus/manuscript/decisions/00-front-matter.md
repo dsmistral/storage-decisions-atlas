@@ -55,3 +55,6 @@ cases behind them carry per-language case IDs.
 | $C_{\text{rt}}$ | round-trip cost of one cache operation |
 | $C_{\text{recompute}}$ | cost of computing the value without the cache |
 | $C_{\text{fill}}$ | cost of writing a missed value back into the cache |
+| $N_{\text{cve}}$ | vulnerabilities reaching production per year |
+| $P_{\text{mem}}$ | fraction of vulnerabilities in the memory-safety class |
+| $K$ | cost of one incident |
