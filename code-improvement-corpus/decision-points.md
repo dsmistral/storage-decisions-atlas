@@ -86,7 +86,7 @@ Book spines for the volumes (item-based "which way when" companions, cited by ti
 - The ways: `+` concatenation (fine in simple cases, terrible in big dynamic loops), StringBuilder, StringBuffer (legacy, synchronized), String.join/format.
 - Decision rule: default `+` for readability; StringBuilder when building in a loop with unknown iterations; StringBuffer only for legacy shared use.
 - Guidance: [String Performance Hints, Baeldung](https://www.baeldung.com/java-string-performance), [Why is StringBuilder much faster than String, Stack Overflow](https://stackoverflow.com/questions/22439177/why-is-stringbuilder-much-faster-than-string)
-- Corpus grounding: JV-03 (allocation doctrine), JV-12 (JEP 280: + is runtime-optimized invokedynamic, measured; StringBuilder only for build-up loops)
+- Corpus grounding: JV-12 (JEP 280: + is runtime-optimized indy concat, measured), JV-13 (JDK 16 JMH: reused builder 5.2x/11x, quadratic trap), JV-03 (allocation doctrine)
 
 ## JavaScript volume
 
