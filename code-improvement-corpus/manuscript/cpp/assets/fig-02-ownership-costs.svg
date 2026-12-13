@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 400" font-family="Helvetica, Arial, sans-serif">
+  <title>Ownership costs: two allocations vs one with make_shared, and the per-copy atomic refcount tax</title>
+  <desc>Two panels. Left: heap layout, the shared_ptr constructor allocates the object and the control block separately, two allocations per object, while make_shared allocates one contiguous block. Right: measured time to pass a shared_ptr one million times, by value 3,616 microseconds vs by const reference 2 microseconds.</desc>
+
+  <!-- panel frames -->
+  <rect x="16" y="14" width="392" height="252" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="432" y="14" width="392" height="252" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="212" y="38" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">Construction: two allocations vs one</text>
+  <text x="628" y="38" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">Passing: the per-copy atomic tax</text>
+
+  <!-- left: constructor layout -->
+  <text x="30" y="64" font-size="12" fill="#334155">shared_ptr<T>(new T)</text>
+  <rect x="30" y="74" width="120" height="34" rx="4" fill="#fee2e2" stroke="#b91c1c"/>
+  <text x="90" y="95" text-anchor="middle" font-size="11" fill="#7f1d1d">object (heap 1)</text>
+  <rect x="170" y="74" width="140" height="34" rx="4" fill="#fef3c7" stroke="#b45309"/>
+  <text x="240" y="89" text-anchor="middle" font-size="11" fill="#78350f">control block (heap 2)</text>
+  <text x="240" y="103" text-anchor="middle" font-size="10" fill="#b45309">atomic strong count, weak count</text>
+  <line x1="150" y1="91" x2="170" y2="91" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <text x="30" y="132" font-size="10" fill="#7f1d1d">200,003 allocs, 4,873,728 bytes per 100k objects</text>
+
+  <!-- left: make_shared layout -->
+  <text x="30" y="166" font-size="12" fill="#334155">std::make_shared<T>()</text>
+  <rect x="30" y="176" width="280" height="34" rx="4" fill="#dcfce7" stroke="#15803d"/>
+  <text x="80" y="197" text-anchor="middle" font-size="11" fill="#14532d">object</text>
+  <rect x="130" y="176" width="180" height="34" rx="4" fill="#bbf7d0" stroke="#15803d"/>
+  <text x="220" y="191" text-anchor="middle" font-size="11" fill="#14532d">control block</text>
+  <text x="220" y="205" text-anchor="middle" font-size="10" fill="#166534">same single allocation</text>
+  <text x="30" y="234" font-size="10" fill="#14532d">100,003 allocs, 4,073,728 bytes per 100k objects</text>
+  <text x="212" y="258" text-anchor="middle" font-size="10" font-style="italic" fill="#555">caveat: weak_ptr observers keep the fused object memory alive (CPP-21)</text>
+
+  <!-- right: bars, log-ish scale drawn for contrast with labels -->
+  <text x="452" y="70" font-size="12" fill="#334155">999,999 calls with a shared_ptr parameter</text>
+  <rect x="452" y="84" width="356" height="26" rx="4" fill="#fee2e2" stroke="#b91c1c"/>
+  <text x="460" y="102" font-size="11" fill="#7f1d1d">by value: 3,616 microseconds (atomic ++ and -- per call)</text>
+  <rect x="452" y="122" width="4" height="26" rx="2" fill="#dcfce7" stroke="#15803d"/>
+  <text x="466" y="140" font-size="11" fill="#14532d">by const reference: 2 microseconds</text>
+  <text x="452" y="176" font-size="11" fill="#555">the by-value bar is the reference counter doing its job:</text>
+  <text x="452" y="192" font-size="11" fill="#555">co-ownership means an atomic increment now, a decrement at exit</text>
+  <text x="452" y="222" font-size="11" fill="#555">unique_ptr and raw views carry no counter, so there is no per-copy bar</text>
+  <text x="628" y="254" text-anchor="middle" font-size="10" font-style="italic" fill="#555">measured in case CPP-21 (ddanilov.me, Core C++ 2022)</text>
+
+  <!-- bottom strip -->
+  <text x="20" y="300" font-size="13" font-weight="bold" fill="#1e293b">The rule in one line</text>
+  <text x="20" y="324" font-size="12" fill="#334155">automatic storage by default; one owner: unique_ptr; looking: references or documented raw views;</text>
+  <text x="20" y="344" font-size="12" fill="#334155">genuinely shared: shared_ptr with make_shared, const-ref passing, weak_ptr breaking cycles</text>
+  <text x="20" y="376" font-size="11" fill="#7f1d1d">Cycle: mutual shared_ptr members never destruct (CPP-21); one weak_ptr breaks it</text>
+</svg>

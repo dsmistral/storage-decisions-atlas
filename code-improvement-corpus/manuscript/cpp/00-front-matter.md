@@ -42,3 +42,4 @@ Decision points carry DP-* IDs from the corpus inventory
 | $C_{check}$ | cost of checking an error-value return |
 | $C_{raise}$ | cost of raising and handling one failure |
 | $T(N,p)$ | total runtime of a workload of $N$ calls with failure rate $p$ |
+| $C_{\text{inc}}$, $C_{\text{dec}}$ | atomic increment/decrement on a shared_ptr control block, paid per copy and per destruction |

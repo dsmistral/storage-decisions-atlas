@@ -6,6 +6,7 @@ book:
   chapters:
     - 00-front-matter.md
     - 01-error-reporting.md
+    - 02-ownership.md
 
 format:
   html:
