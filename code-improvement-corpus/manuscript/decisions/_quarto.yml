@@ -10,6 +10,7 @@ book:
     - 03-database-ladder.md
     - 04-cache-bet.md
     - 05-memory-safety-ladder.md
+    - 06-measure-first.md
 
 format:
   html:

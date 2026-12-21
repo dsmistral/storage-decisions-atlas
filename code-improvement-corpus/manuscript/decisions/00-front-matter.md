@@ -58,3 +58,5 @@ cases behind them carry per-language case IDs.
 | $N_{\text{cve}}$ | vulnerabilities reaching production per year |
 | $P_{\text{mem}}$ | fraction of vulnerabilities in the memory-safety class |
 | $K$ | cost of one incident |
+| $g_i$, $\rho_i$ | performance gain / regression shipped by change $i$ |
+| $P_{\text{shipped}}(n)$ | shipped performance after $n$ changes |

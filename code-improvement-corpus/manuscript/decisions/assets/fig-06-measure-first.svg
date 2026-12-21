@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 400" font-family="Helvetica, Arial, sans-serif">
+  <title>Measure first: the per-language toolchain and the tracking institution</title>
+  <desc>Two panels. Left: the trusted measurement per platform, py-spy and cProfile for Python, perf and sanitizers for C and C++, async-profiler for Java, DevTools and field Core Web Vitals for JavaScript and the web. Right: the institution, a fixed benchmark suite on an always-on runner where regressions block merges, drawn as a shipped-performance line that compounds under a gate and decays without one.</desc>
+
+  <!-- panel frames -->
+  <rect x="16" y="14" width="392" height="252" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="432" y="14" width="392" height="252" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="212" y="38" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">The toolchain: one trusted number</text>
+  <text x="628" y="38" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">The institution: the gate at merge</text>
+
+  <!-- left: toolchain rows -->
+  <text x="36" y="68" font-size="12" font-weight="bold" fill="#334155">Python</text>
+  <text x="110" y="68" font-size="11" fill="#555">py-spy attaches live; cProfile, tracemalloc (PY-10)</text>
+  <text x="36" y="96" font-size="12" font-weight="bold" fill="#334155">C / C++</text>
+  <text x="110" y="96" font-size="11" fill="#555">perf + flame graphs, sanitizers, fuzzers (C-02, C-10)</text>
+  <text x="36" y="124" font-size="12" font-weight="bold" fill="#334155">Java</text>
+  <text x="110" y="124" font-size="11" fill="#555">async-profiler, GC logs, JFR (JV-04)</text>
+  <text x="36" y="152" font-size="12" font-weight="bold" fill="#334155">JavaScript</text>
+  <text x="110" y="152" font-size="11" fill="#555">DevTools panel, --trace-deopt (JS-01)</text>
+  <text x="36" y="180" font-size="12" font-weight="bold" fill="#334155">Rust</text>
+  <text x="110" y="180" font-size="11" fill="#555">perf, allocation counters, heap profilers (RS-02)</text>
+  <text x="36" y="208" font-size="12" font-weight="bold" fill="#334155">Web</text>
+  <text x="110" y="208" font-size="11" fill="#555">field Core Web Vitals as truth (WEB-01, WEB-02)</text>
+  <text x="212" y="240" text-anchor="middle" font-size="10" font-style="italic" fill="#555">the recurring finding: the guessed bottleneck is not the real one</text>
+
+  <!-- right: compound vs decay lines -->
+  <line x1="470" y1="60" x2="470" y2="230" stroke="#94a3b8"/>
+  <line x1="470" y1="230" x2="800" y2="230" stroke="#94a3b8"/>
+  <polyline points="480,225 530,215 580,200 630,180 680,150 730,110 780,72" fill="none" stroke="#15803d" stroke-width="2"/>
+  <polyline points="480,225 530,222 580,228 630,224 680,230 730,226 780,231" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="700" y="62" font-size="11" fill="#14532d">with a gate: compounds</text>
+  <text x="700" y="252" text-anchor="end" font-size="11" fill="#7f1d1d">without: regressions eat the wins</text>
+  <text x="628" y="212" text-anchor="middle" font-size="10" fill="#475569">each merge must show its number (rustc-perf model)</text>
+  <text x="628" y="256" text-anchor="middle" font-size="10" font-style="italic" fill="#555">fixed suite + always-on runner + regressions block merges (DG-11)</text>
+
+  <!-- bottom strip -->
+  <text x="20" y="300" font-size="13" font-weight="bold" fill="#1e293b">The rule in one line</text>
+  <text x="20" y="324" font-size="12" fill="#334155">profile before optimizing; field data over lab data; build the harness before the campaign;</text>
+  <text x="20" y="344" font-size="12" fill="#334155">institutionalize so regressions die at merge; automate the optimization where profiles flow</text>
+  <text x="20" y="376" font-size="11" fill="#7f1d1d">Three days of harness out-earned a month of optimizing (CPP-12); a number-less change is a hypothesis, not a case (DG-06)</text>
+</svg>
