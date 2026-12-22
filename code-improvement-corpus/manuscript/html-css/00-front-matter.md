@@ -45,3 +45,5 @@ Decision points carry DP-* IDs from the corpus inventory
 | $S(u)$ | rendered size as a function of the user's root font-size multiplier $u$ |
 | $u$ | user root font-size multiplier (1 by default) |
 | $k$ | the design size of a value, before any user preference is applied |
+| $B_f(i, q)$ | bytes image $i$ costs in format $f$ at quality $q$ |
+| $B_{\text{img}}$ | total shipped image bytes, the per-image measured minimum |

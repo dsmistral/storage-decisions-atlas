@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 400" font-family="Helvetica, Arial, sans-serif">
+  <title>Image decisions: format bytes measured per browser, and the loading split with reserved geometry</title>
+  <desc>Two panels. Left: format bytes as a measured decision, AVIF 12 to 43 percent smaller than WebP on every tested photo, with JPEG as the universal fallback and picture serving the smallest measured format per browser. Right: the loading split, the LCP image loaded eagerly while below-the-fold images use native lazy loading, and intrinsic width and height reserving the slot so late bytes cause no layout shift.</desc>
+
+  <!-- panel frames -->
+  <rect x="16" y="14" width="392" height="252" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="432" y="14" width="392" height="252" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="212" y="38" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">Format: the measured minimum per browser</text>
+  <text x="628" y="38" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">Loading: eager for LCP, lazy below the fold</text>
+
+  <!-- left: format bars -->
+  <text x="36" y="68" font-size="12" fill="#334155">same photos, matched quality (WEB-20):</text>
+  <rect x="36" y="80" width="240" height="24" rx="3" fill="#e0e7ff" stroke="#4338ca"/>
+  <text x="286" y="97" font-size="11" fill="#312e81">WebP (the reflex default)</text>
+  <rect x="36" y="112" width="150" height="24" rx="3" fill="#dcfce7" stroke="#15803d"/>
+  <text x="196" y="129" font-size="11" fill="#14532d">AVIF: 12 to 43% smaller</text>
+  <text x="36" y="160" font-size="11" fill="#555">cross-browser study (WEB-10): WebP and AVIF</text>
+  <text x="36" y="176" font-size="11" fill="#555">substantially smaller than JPEG at equal quality</text>
+  <text x="36" y="204" font-size="11" fill="#334155">&lt;picture&gt; serves the smallest measured format</text>
+  <text x="36" y="220" font-size="11" fill="#334155">per browser, with JPEG as the universal fallback</text>
+  <text x="212" y="250" text-anchor="middle" font-size="10" font-style="italic" fill="#555">the range has a date on it: re-benchmark the default periodically</text>
+
+  <!-- right: loading split -->
+  <text x="452" y="68" font-size="12" fill="#334155">viewport position decides the policy (WEB-04)</text>
+  <rect x="452" y="80" width="356" height="40" rx="4" fill="#dcfce7" stroke="#15803d"/>
+  <text x="630" y="97" text-anchor="middle" font-size="11" font-weight="bold" fill="#14532d">hero / LCP image: eager, priority-hinted</text>
+  <text x="630" y="113" text-anchor="middle" font-size="10" fill="#166534">lazy-loading it delays the metric users feel most</text>
+  <rect x="452" y="130" width="356" height="40" rx="4" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="630" y="147" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">below the fold: native loading="lazy"</text>
+  <text x="630" y="163" text-anchor="middle" font-size="10" fill="#475569">measured data savings; retires JS lazy-loading libraries</text>
+  <rect x="452" y="180" width="356" height="40" rx="4" fill="#e0e7ff" stroke="#4338ca"/>
+  <text x="630" y="197" text-anchor="middle" font-size="11" font-weight="bold" fill="#312e81">always: intrinsic width + height</text>
+  <text x="630" y="213" text-anchor="middle" font-size="10" fill="#3730a3">reserved slot contributes zero to the CLS budget (ch 01)</text>
+  <text x="628" y="250" text-anchor="middle" font-size="10" font-style="italic" fill="#555">pipeline: on-demand variants keep the format decision renewable (WEB-28)</text>
+
+  <!-- bottom strip -->
+  <text x="20" y="300" font-size="13" font-weight="bold" fill="#1e293b">The rule in one line</text>
+  <text x="20" y="324" font-size="12" fill="#334155">serve the smallest measured format per browser; reserve geometry with intrinsic dimensions;</text>
+  <text x="20" y="344" font-size="12" fill="#334155">eager for the LCP image, native lazy below the fold; let a proven pipeline encode the variants</text>
+  <text x="20" y="376" font-size="11" fill="#7f1d1d">Defaults age: WebP was the answer, then AVIF was 12 to 43% smaller on every tested photo (WEB-20)</text>
+</svg>
