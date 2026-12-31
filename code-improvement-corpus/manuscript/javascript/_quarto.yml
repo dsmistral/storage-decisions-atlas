@@ -7,6 +7,7 @@ book:
     - 00-front-matter.md
     - 01-asynchrony.md
     - 02-module-systems.md
+    - 03-dom-updates.md
 
 format:
   html:

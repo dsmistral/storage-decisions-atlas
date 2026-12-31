@@ -44,3 +44,6 @@ Decision points carry DP-* IDs from the corpus inventory
 | $B_{\text{ship}}$ | bytes actually shipped to the client |
 | $B_{\text{used}}$ | bytes the program's live paths execute |
 | $B_{\text{dead}}$ | bytes carried along but never run |
+| $s$ | size of the subtree a virtual DOM re-renders and diffs |
+| $k$ | number of bindings a state change actually affects |
+| $C_{\text{update}}$ | total cost of applying one state change to the DOM |
