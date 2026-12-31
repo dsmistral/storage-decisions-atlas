@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: 0ba7a7f0997072d69a01c16148a31fa5fd4d1cf8)successfully downloaded text file (SHA: f1cd6cd99b219e80e4f449eb82d5f213cc4ff3f9)successfully downloaded text file (SHA: 46823d672d501ad593b4c4467f147f329df76fa5)# JavaScript cases
+# JavaScript cases
 
 ## JS-01: Writing JavaScript the V8 optimizer can keep optimized
 - Source: [Writing JavaScript that V8 can actually optimize](https://dev.to/dre-drey/writing-javascript-that-v8-can-actually-optimize-3en3) (secondary); deeper background: [A deep dive into the inner workings of JavaScript engines](https://www.audreydoyen.com/blog/en/js-engines-and-v8-en) (secondary)
@@ -71,6 +71,7 @@ successfully downloaded text file (SHA: 0ba7a7f0997072d69a01c16148a31fa5fd4d1cf8
 - Change: Fine-grained reactive graphs that update only the affected DOM nodes, plus compiler assistance.
 - Measured result: The paper and benchmarks show lower update cost and better scaling with tree size for signal-based models; figures in each.
 - Transferable rule: Choose reactivity granularity by change-size, not framework habit: when UI updates are frequent and localized, fine-grained signals avoid the VDOM tax (pairs with JS-07's compiler-based memoization).
+- Note (2026-12-31): the practitioner benchmark in this entry published full tables: continuous row updates React median 8,298 ms vs Solid 541 ms (93.5% faster) with 25,168 vs 52 DOM mutations; column sorting 101,997 vs 7 mutations; heap 70 to 75% lower in all six scenarios (idle: 2,472.70 MB vs 675.05 MB); idle React still mutated the DOM 10,005 times vs 2. Caveats stated by the author: React ran without memoization, desktop Chromium only, no virtualization; 10 runs per scenario per framework, 120 runs total.
 
 ## JS-10: Shopify: building blocks of high-performance Hydrogen storefronts
 - Source: [Building Blocks of High Performance Hydrogen-powered Storefronts, Shopify Engineering](https://shopify.engineering/high-performance-hydrogen-powered-storefronts) (primary)
@@ -139,3 +140,12 @@ successfully downloaded text file (SHA: 0ba7a7f0997072d69a01c16148a31fa5fd4d1cf8
 - Change: Run promise-heavy benchmarks with no hook, with an empty init hook that does nothing, and with all hooks (init, before, after, destroy, promiseResolve).
 - Measured result: An empty init hook alone: doxbee 226 to 383 ms (+69 percent), parallel 924 to 1,380 ms (+49 percent), Wikipedia 993 to 2,025 ms (~2x). All hooks slightly worse (440/1,488/2,109 ms). A real framework (hapi) served 6,027 vs 9,024 req/s with the hook, about a third less throughput.
 - Transferable rule: Instrumentation over async code is not free: its cost scales with async volume, which is exactly the hot path. Measure tracer overhead in production-like load before adopting one, and revisit the measurement when the runtime changes.
+
+## JS-18: What the virtual DOM costs per node, measured against direct DOM
+- Source: [Million.js: A Fast Compiler-Augmented Virtual DOM for the Web (arXiv:2202.08409, accepted at ACM SAC 2023)](https://arxiv.org/abs/2202.08409) (primary, peer-reviewed with published benchmark tables)
+- Context: A Chrome Devtools Performance benchmark that adds 5,000 DOM nodes consecutively, comparing four implementations: direct DOM updates; Delta rendering (a compiler-batched React compatibility layer); keyed rendering; default virtual DOM rendering. Chrome 94. Plus the Wyze Web View production app (Next.js, live camera feeds, thousands of unique sessions daily).
+- Problem: The virtual DOM render-and-diff cycle pays for the whole re-rendered subtree on every change; the paper isolates what that costs per node against direct DOM manipulation in the same harness.
+- Change: Benchmark direct DOM updates against three virtual-DOM-family strategies, then migrate the production React app to the compiler-augmented compatibility layer.
+- Measured result: Node append: direct DOM 149 ms, Delta rendering 172 ms (15% longer), keyed rendering 4,022 ms, virtual DOM rendering 4,036 ms (the paper reports +2,247% vs direct; the ratio is about 27x). The batched layer was 24 times faster than default virtual DOM rendering. The abstract reports 133 to 300% faster rendering against popular virtual DOM libraries and 2,347% faster load. Wyze Web View: total compute 10,126 to 6,571 ms (35.11% faster), scripting 7,497 to 1,650 ms; a ten-user informal study reported faster loads.
+- Transferable rule: The DOM itself is fast; reconciliation between your description and the DOM is the cost. Compiler precomputation (batching, skipping static regions) buys back most of the diff cost without giving up the declarative model.
+- When not to apply: the paper benchmarks one author library against its own compatibility layer; read the deltas as evidence about the mechanism (diffing cost), not as a library ranking.
